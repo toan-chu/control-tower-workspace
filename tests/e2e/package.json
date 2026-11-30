@@ -1,0 +1,13 @@
+{
+  "name": "control-tower-workspace-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "auth": "node auth.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

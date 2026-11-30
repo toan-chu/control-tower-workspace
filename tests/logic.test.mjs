@@ -83,4 +83,36 @@ assert.equal(
   ).length,
   1,
 );
-console.log("7 phép kiểm logic đạt");
+const laterRule = [
+  {
+    Active: "Yes",
+    Trigger: "Win",
+    Product: "AOG",
+    Route: "SGN-HAN",
+    MinPackages: 1,
+    EffectiveAt: "2026-11-30T10:00:00Z",
+  },
+];
+const shipment = {
+  Product: "AOG",
+  Origin: "SGN",
+  Destination: "HAN",
+  PackagesJson: "[{}]",
+};
+assert.equal(
+  matchingRules(
+    { ...shipment, CreatedAt: "2026-11-30T09:00:00Z" },
+    laterRule,
+    "Win",
+  ).length,
+  0,
+);
+assert.equal(
+  matchingRules(
+    { ...shipment, CreatedAt: "2026-11-30T11:00:00Z" },
+    laterRule,
+    "Win",
+  ).length,
+  1,
+);
+console.log("9 phép kiểm logic đạt");

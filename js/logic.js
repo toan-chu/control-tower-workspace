@@ -122,6 +122,9 @@ export function matchingRules(shipment, rules, trigger) {
   return rules.filter(
     (r) =>
       r.Active === "Yes" &&
+      (!r.EffectiveAt ||
+        (shipment.CreatedAt &&
+          new Date(shipment.CreatedAt) >= new Date(r.EffectiveAt))) &&
       r.Trigger === trigger &&
       (r.Product === "*" || r.Product === shipment.Product) &&
       (r.Route === "*" ||

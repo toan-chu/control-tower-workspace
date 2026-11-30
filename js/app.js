@@ -20,6 +20,7 @@ import {
 } from "./logic.js";
 
 const root = document.querySelector("#root");
+root.setAttribute("aria-busy", "false");
 const auth = new msal.PublicClientApplication({
   auth: {
     clientId: config.clientId,
@@ -27,7 +28,7 @@ const auth = new msal.PublicClientApplication({
     redirectUri: config.redirectUri,
     postLogoutRedirectUri: config.redirectUri,
   },
-  cache: { cacheLocation: "sessionStorage" },
+  cache: { cacheLocation: "localStorage" },
 });
 let account = null,
   authError = "",
@@ -36,6 +37,10 @@ let account = null,
   chosen = null,
   latestQuote = [],
   toastTimer;
+function setBusy(value) {
+  busy = value;
+  root.setAttribute("aria-busy", String(value));
+}
 const esc = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -93,7 +98,7 @@ const notify = (message, isError = false) => {
 const fail = (error) =>
   notify(error.message || "Thao tác chưa thành công. Vui lòng thử lại.", true);
 function loginView() {
-  root.innerHTML = `<main class="login"><section class="login-card"><div class="brand-mark">✈</div><h1>Control Tower Workspace</h1><p class="muted">Không gian điều phối hàng khẩn cấp của Trustana</p>${authError ? `<p class="error">${esc(authError)}</p>` : ""}<button data-action="login">${authError ? "Thử lại" : "Đăng nhập bằng tài khoản Trustana"}</button></section></main>`;
+  root.innerHTML = `<main class="login"><section class="login-card"><img class="login-logo" src="assets/trustana-logo.png" alt="Trustana"><h1>Control Tower Workspace</h1><p class="muted">Không gian điều phối hàng khẩn cấp của Trustana</p>${authError ? `<p class="error">${esc(authError)}</p>` : ""}<button data-action="login">${authError ? "Thử lại" : "Đăng nhập bằng tài khoản Trustana"}</button></section></main>`;
 }
 function authMessage(error) {
   const text = String(error?.message || error);
@@ -149,7 +154,7 @@ const nav = [
 ];
 function shell(content, title) {
   const current = route();
-  root.innerHTML = `<div class="app"><nav class="sidebar"><div class="logo">✈ Control Tower</div>${nav.map(([href, label]) => `<a class="${current === href || current.startsWith(href + "/") ? "active" : ""}" href="#${href}">${label}</a>`).join("")}</nav><div class="main"><header class="topbar"><h1>${esc(title)}</h1><div class="top-user"><span>${esc(account?.name || account?.username)}</span>${button("Đăng xuất", "logout", "ghost")}</div></header><main class="content">${content}</main><footer>Tải dữ liệu: ${store.loadTime()} ms · Dữ liệu SharePoint</footer></div></div>`;
+  root.innerHTML = `<div class="app"><nav class="sidebar"><div class="logo"><img src="assets/trustana-logo.png" alt="Trustana"><span>Control Tower</span></div>${nav.map(([href, label]) => `<a class="${current === href || current.startsWith(href + "/") ? "active" : ""}" href="#${href}">${label}</a>`).join("")}</nav><div class="main"><header class="topbar"><h1>${esc(title)}</h1><div class="top-user"><span>${esc(account?.name || account?.username)}</span>${button("Đăng xuất", "logout", "ghost")}</div></header><main class="content">${content}</main><footer>Tải dữ liệu: ${store.loadTime()} ms · Dữ liệu SharePoint</footer></div></div>`;
 }
 function render() {
   if (!account) {
@@ -204,13 +209,20 @@ function shipmentsView() {
   const cards = list
     .map(
       (x) =>
-        `<div class="shipment-card"><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a> <span class="pill">${esc(x.Product)}</span><p>${esc(x.Origin)} → ${esc(x.Destination)} · ${esc(x.Stage)} · ${esc(x.Status)}</p><p>${esc(x.NextMilestone || "Chưa có mốc kế tiếp")} · ${dateText(x.NextDeadline)}</p>${x.Warning ? `<span class="pill alert">${esc(x.Warning)}</span>` : ""}</div>`,
+        `<div class="shipment-card"><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a> <span class="pill">${esc(x.Product)}</span>${x.Title?.startsWith("TEST") ? ' <span class="pill test-pill">TEST</span>' : ""}<p>${esc(x.Origin)} → ${esc(x.Destination)} · ${esc(x.Stage)} · ${esc(x.Status)}</p><p>${esc(x.NextMilestone || "Chưa có mốc kế tiếp")} · ${dateText(x.NextDeadline)}</p>${x.HandoffNote ? `<p><strong>Bàn giao ca:</strong> ${esc(x.HandoffNote)}</p>` : ""}${x.Warning ? `<span class="pill alert">${esc(x.Warning)}</span>` : ""}</div>`,
     )
     .join("");
   shell(
-    `<div class="page-title"><h2>Bảng lô <span class="muted">${list.length}</span></h2><a class="button" href="#/new">+ Yêu cầu mới</a></div><section class="panel"><div class="filters">${select("Sản phẩm", "filterProduct", ["Tất cả", "AOG", "NFO", "OBC"], product)}${select("Giai đoạn", "filterStage", ["Tất cả", "Báo giá", "Làm hàng", "Giao hàng", "Đã đóng"], stage)}${select("Phụ trách", "filterOwner", ["Tất cả", ...owners], owner)}<label class="field">Ca đêm <input name="night" type="checkbox" ${night ? "checked" : ""} style="width:24px;height:24px"></label></div></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>Mã lô</th><th>Sản phẩm</th><th>Route</th><th>Giai đoạn</th><th>Trạng thái</th><th>Mốc kế tiếp</th><th>Deadline</th><th>Cảnh báo</th></tr></thead><tbody>${list.map((x) => `<tr><td><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a></td><td>${esc(x.Product)}</td><td>${esc(x.Origin)} → ${esc(x.Destination)}</td><td>${esc(x.Stage)}</td><td>${esc(x.Status)}</td><td>${esc(x.NextMilestone)}</td><td>${dateText(x.NextDeadline)}</td><td>${esc(x.Warning)}</td></tr>`).join("")}</tbody></table></div>${cards || '<p class="muted">Chưa có lô phù hợp.</p>'}</section>`,
+    `<div class="page-title"><h2>Bảng lô <span class="muted">${list.length}</span></h2><a class="button" href="#/new">+ Yêu cầu mới</a></div><section class="panel"><div class="filters">${select("Sản phẩm", "filterProduct", ["Tất cả", "AOG", "NFO", "OBC"], product)}${select("Giai đoạn", "filterStage", ["Tất cả", "Báo giá", "Làm hàng", "Giao hàng", "Đã đóng"], stage)}${select("Phụ trách", "filterOwner", ["Tất cả", ...owners], owner)}<label class="field">Ca đêm <input name="night" type="checkbox" ${night ? "checked" : ""} style="width:24px;height:24px"></label></div></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>Mã lô</th><th>Sản phẩm</th><th>Route</th><th>Giai đoạn</th><th>Trạng thái</th><th>Mốc kế tiếp</th><th>Deadline</th><th>Cảnh báo</th></tr></thead><tbody>${list.map((x) => `<tr><td><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a>${x.Title?.startsWith("TEST") ? ' <span class="pill test-pill">TEST</span>' : ""}</td><td>${esc(x.Product)}</td><td>${esc(x.Origin)} → ${esc(x.Destination)}</td><td>${esc(x.Stage)}</td><td>${esc(x.Status)}</td><td>${esc(x.NextMilestone)}</td><td>${dateText(x.NextDeadline)}</td><td>${esc(x.Warning)}</td></tr>`).join("")}</tbody></table></div>${cards || '<p class="muted">Chưa có lô phù hợp.</p>'}</section>`,
     "Bảng lô",
   );
+  if (night)
+    document
+      .querySelector(".content")
+      .insertAdjacentHTML(
+        "beforeend",
+        `<section class="panel"><h3>Bàn giao ca đêm</h3>${list.map((x) => `<p><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a> · ${esc(x.NextMilestone || x.Status)} · ${dateText(x.NextDeadline)}<br>${esc(x.HandoffNote || "Chưa có ghi chú bàn giao")}</p>`).join("") || "<p>Không có lô đang chạy.</p>"}</section>`,
+      );
 }
 const packageRow = () =>
   `<div class="grid three package-row">${field("Kg", "kg", "number", "", true, 'min="0.01" step="0.01"')}${field("Dài (cm)", "length", "number", "", true, 'min="1"')}${field("Rộng (cm)", "width", "number", "", true, 'min="1"')}${field("Cao (cm)", "height", "number", "", true, 'min="1"')}</div>`;
@@ -373,7 +385,7 @@ async function saveShipment() {
   if (!draft || !chosen) throw new Error("Cần tính và chọn phương án.");
   const code = nextCode(draft.product, rows("CT_Shipments"));
   const shipment = await add("CT_Shipments", {
-    Title: code,
+    Title: draft.customer.startsWith("TEST") ? `TEST ${code}` : code,
     Code: code,
     Product: draft.product,
     Stage: "Báo giá",
@@ -392,15 +404,9 @@ async function saveShipment() {
     NextDeadline: toUtc(draft.deadline, "Asia/Ho_Chi_Minh"),
     Customer: draft.customer,
     CustomerContact: draft.contact,
+    CreatedAt: new Date().toISOString(),
   });
-  await add("CT_ShipmentEvents", {
-    Title: `Tạo lô ${code}`,
-    ShipmentCode: code,
-    EventType: "Created",
-    Details: "Tạo báo giá",
-    Actor: account.name || account.username,
-    OccurredAt: new Date().toISOString(),
-  });
+  await event(code, "Created", `Tạo lô ${code}`, "Tạo báo giá");
   draft = null;
   chosen = null;
   location.hash = `#/shipment/${encodeURIComponent(shipment.Code)}`;
@@ -419,6 +425,13 @@ function ensureNoAlert(code) {
     )
   )
     throw new Error("Cần bấm Đã đọc ở cảnh báo trước khi đi tiếp.");
+}
+function titleForShipment(code, title) {
+  return rows("CT_Shipments")
+    .find((x) => x.Code === code)
+    ?.Title?.startsWith("TEST ")
+    ? title.startsWith("TEST ") ? title : `TEST ${title}`
+    : title;
 }
 function detailView(code) {
   const x = rows("CT_Shipments").find((s) => s.Code === code);
@@ -442,7 +455,7 @@ function detailView(code) {
     rows("CT_Airports").find((a) => a.Code === x.Origin)?.TimeZone;
   const selected = JSON.parse(x.SelectedOptionJson || "{}");
   shell(
-    `<div class="page-title"><h2>${esc(code)} <span class="pill">${esc(x.Product)}</span></h2><span class="pill">${esc(x.Stage)} · ${esc(x.Status)}</span></div>${pendingAlert ? `<div class="warning"><strong>Cần đọc trước khi tiếp tục:</strong> ${esc(pendingAlert.Details)}<div class="actions"><button data-action="ack-alert" data-id="${pendingAlert.id}">Đã đọc</button></div></div>` : ""}<section class="panel"><h3>Thông tin lô</h3><p><strong>${esc(x.Origin)} → ${esc(x.Destination)}</strong> · ${esc(x.Customer)} · Phụ trách ${esc(x.Owner)}</p><p>Hàng sẵn sàng ${dateText(x.ReadyAt)} · Deadline ${dateText(x.Deadline)}</p><p>Mốc kế tiếp: ${esc(x.NextMilestone || "—")} · ${dateText(x.NextDeadline)}</p>${x.Warning ? `<p class="warning">${esc(x.Warning)}</p>` : ""}<div class="actions">${x.Status === "Chờ khách phản hồi" ? button("Win · Bắt đầu làm hàng", "win") : ""}${button("Copy cập nhật", "copy-update", "ghost")}${navigator.share ? button("Chia sẻ", "share-update", "ghost") : ""}</div></section><section class="panel"><h3>Sửa thông tin</h3><form id="edit-form"><div class="grid three">${field("Người phụ trách", "owner", "text", x.Owner, true)}${field("Tên khách", "customer", "text", x.Customer, true)}${field("Liên hệ khách", "contact", "text", x.CustomerContact, true)}${field("Mốc kế tiếp", "milestone", "text", x.NextMilestone, true)}${field("Deadline mốc", "nextDeadline", "datetime-local", inputTime(x.NextDeadline, "Asia/Ho_Chi_Minh"), true)}${field("Deadline giao", "deadline", "datetime-local", inputTime(x.Deadline, "Asia/Ho_Chi_Minh"), true)}</div><div class="actions"><button type="submit">Lưu thay đổi</button></div></form></section>${
+    `<div class="page-title"><h2>${esc(code)} <span class="pill">${esc(x.Product)}</span></h2><span class="pill">${esc(x.Stage)} · ${esc(x.Status)}</span></div>${pendingAlert ? `<div class="warning"><strong>Cần đọc trước khi tiếp tục:</strong> ${esc(pendingAlert.Details)}<div class="actions"><button data-action="ack-alert" data-id="${pendingAlert.id}">Đã đọc</button></div></div>` : ""}<section class="panel"><h3>Thông tin lô</h3><p><strong>${esc(x.Origin)} → ${esc(x.Destination)}</strong> · ${esc(x.Customer)} · Phụ trách ${esc(x.Owner)}</p><p>Hàng sẵn sàng ${dateText(x.ReadyAt)} · Deadline ${dateText(x.Deadline)}</p><p>Mốc kế tiếp: ${esc(x.NextMilestone || "—")} · ${dateText(x.NextDeadline)}</p>${x.Warning ? `<p class="warning">${esc(x.Warning)}</p>` : ""}<div class="actions">${["Chờ khách phản hồi", "Khách đồng ý"].includes(x.Status) ? button("Win · Bắt đầu làm hàng", "win") : ""}${button("Copy cập nhật", "copy-update", "ghost")}${navigator.share ? button("Chia sẻ", "share-update", "ghost") : ""}</div></section><section class="panel"><h3>Sửa thông tin</h3><form id="edit-form"><div class="grid three">${field("Người phụ trách", "owner", "text", x.Owner, true)}${field("Tên khách", "customer", "text", x.Customer, true)}${field("Liên hệ khách", "contact", "text", x.CustomerContact, true)}${field("Mốc kế tiếp", "milestone", "text", x.NextMilestone, true)}${field("Deadline mốc", "nextDeadline", "datetime-local", inputTime(x.NextDeadline, "Asia/Ho_Chi_Minh"), true)}${field("Deadline giao", "deadline", "datetime-local", inputTime(x.Deadline, "Asia/Ho_Chi_Minh"), true)}</div><div class="actions"><button type="submit">Lưu thay đổi</button></div></form></section>${
       x.Stage !== "Báo giá"
         ? `<section class="panel"><h3>Việc cần làm</h3>${tasks.length ? tasks.map((t) => `<div class="task"><div><strong>${esc(t.Title)}</strong> <span class="pill">${esc(t.Status)}</span><p class="muted">Hạn ${dateText(t.Deadline)} ${t.EvidenceRequired === "Yes" ? "· Cần bằng chứng" : ""}</p>${t.EvidenceUrl ? `<a href="${esc(t.EvidenceUrl)}" target="_blank" rel="noopener">Xem bằng chứng</a>` : ""}</div><div class="actions">${t.EvidenceRequired === "Yes" && !t.EvidenceUrl ? `<label class="button">Chụp / tải bằng chứng<input type="file" accept="image/*" capture="environment" data-upload-task="${t.id}" hidden></label>` : ""}${t.Status !== "Done" ? `<button data-action="complete-task" data-id="${t.id}" ${t.EvidenceRequired === "Yes" && !t.EvidenceUrl ? "disabled" : ""}>Hoàn thành</button>` : ""}</div></div>`).join("") : '<p class="muted">Chưa có việc theo luật.</p>'}</section><section class="panel"><h3>Chuyến bay và giờ địa phương</h3><form id="flight-form"><div class="grid three">${field("Số hiệu chuyến", "flightNumber", "text", x.FlightNumber || selected.number, true)}${field("Giờ bay địa phương", "departure", "datetime-local", inputTime(x.DepartureAt || selected.departure, flightZone), true)}${field("Giờ đến địa phương", "arrival", "datetime-local", inputTime(x.ArrivalAt || selected.arrival, zone), true)}${select(
             "Múi giờ nơi bay",
@@ -454,6 +467,12 @@ function detailView(code) {
     }`,
     `Lô ${code}`,
   );
+  document
+    .querySelector("#edit-form .grid")
+    ?.insertAdjacentHTML(
+      "beforeend",
+      `<div class="field wide"><label for="handoff">Bàn giao ca · việc ca sau cần biết</label><textarea id="handoff" name="handoff">${esc(x.HandoffNote)}</textarea></div>`,
+    );
   const deliver = document.querySelector('[data-action="deliver"]');
   if (deliver)
     deliver.disabled =
@@ -465,7 +484,7 @@ function detailView(code) {
 }
 async function event(code, type, title, details) {
   return add("CT_ShipmentEvents", {
-    Title: title,
+    Title: titleForShipment(code, title),
     ShipmentCode: code,
     EventType: type,
     Details: details,
@@ -477,7 +496,7 @@ async function win(x) {
   const rules = matchingRules(x, rows("CT_Rules"), "Win");
   for (const r of rules)
     await add("CT_Tasks", {
-      Title: r.TaskTitle || r.Title,
+      Title: titleForShipment(x.Code, r.TaskTitle || r.Title),
       ShipmentCode: x.Code,
       RuleKey: r.RuleKey,
       Status: "Open",
@@ -517,6 +536,7 @@ async function saveEdit(form) {
     NextMilestone: x.NextMilestone,
     NextDeadline: x.NextDeadline,
     Deadline: x.Deadline,
+    HandoffNote: x.HandoffNote,
   };
   await update("CT_Shipments", x.id, {
     Owner: v.owner,
@@ -525,6 +545,7 @@ async function saveEdit(form) {
     NextMilestone: v.milestone,
     NextDeadline: toUtc(v.nextDeadline, "Asia/Ho_Chi_Minh"),
     Deadline: toUtc(v.deadline, "Asia/Ho_Chi_Minh"),
+    HandoffNote: v.handoff,
   });
   await event(
     x.Code,
@@ -539,6 +560,7 @@ async function saveEdit(form) {
         NextMilestone: v.milestone,
         NextDeadline: v.nextDeadline,
         Deadline: v.deadline,
+        HandoffNote: v.handoff,
       },
     }),
   );
@@ -623,16 +645,48 @@ function followupView() {
     (x) => x.Status === "Chờ khách phản hồi",
   );
   shell(
-    `<div class="page-title"><h2>Follow-up</h2></div><section class="panel">${list.map((x) => `<div class="task"><div><a href="#/shipment/${esc(x.Code)}">${esc(x.Code)}</a> · ${esc(x.Customer)} · chờ ${Math.max(0, Math.round((Date.now() - new Date(x.ReadyAt)) / 3600000))} giờ</div><select data-followup="${x.id}"><option value="">Ghi phản hồi</option><option>Đồng ý</option><option>Từ chối</option><option>Hỏi lại</option></select></div>`).join("") || "<p>Không có lô đang chờ.</p>"}</section>`,
+    `<div class="page-title"><h2>Follow-up</h2></div><section class="panel">${list.map((x) => `<div class="task"><div><a href="#/shipment/${esc(x.Code)}">${esc(x.Code)}</a> · ${esc(x.Customer)} · chờ ${Math.max(0, Math.round((Date.now() - new Date(x.CreatedAt || x.ReadyAt)) / 3600000))} giờ</div><select data-followup="${x.id}"><option value="">Ghi phản hồi</option><option>Đồng ý</option><option>Từ chối</option><option>Hỏi lại</option></select></div>`).join("") || "<p>Không có lô đang chờ.</p>"}</section>`,
     "Follow-up",
   );
 }
 function casesView() {
   const list = rows("CT_Cases");
   shell(
-    `<div class="page-title"><h2>Thư viện case</h2></div><section class="panel"><div class="field"><label>Tìm theo tag</label><input id="case-search" placeholder="Nhập tag"></div><div id="case-list">${list.map((x) => `<article class="option" data-tags="${esc(x.Tags)}"><h4>${esc(x.Title)}</h4><p>${esc(x.Situation)}</p><p>${esc(x.Resolution)}</p><span class="pill">${esc(x.Tags)}</span></article>`).join("")}</div></section><section class="panel"><h3>Ghi case</h3><form id="case-form"><div class="grid">${field("Tên case", "caseTitle", "text", "", true)}${field("Mã lô", "shipmentCode")}${field("Tình huống", "situation", "text", "", true)}${field("Cách xử lý", "resolution", "text", "", true)}${field("Cách tránh", "prevention", "text", "", true)}${field("Tag", "tags")}</div><button type="submit">Lưu case</button></form></section>`,
+    `<div class="page-title"><h2>Thư viện case</h2></div><section class="panel"><div class="field"><label>Tìm theo tag</label><input id="case-search" placeholder="Nhập tag"></div><div id="case-list">${list.map((x) => `<article class="option" data-tags="${esc(x.Tags)}"><h4>${esc(x.Title)} <span class="pill">${x.ApprovalStatus === "Approved" ? "Đã duyệt" : "Chờ CX duyệt"}</span></h4><p>${esc(x.Situation)}</p><p>${esc(x.Resolution)}</p><p>${esc(x.Prevention)}</p><span class="pill">${esc(x.Tags)}</span>${x.ApprovalStatus !== "Approved" ? `<div class="actions"><button data-action="approve-case" data-id="${esc(x.id)}">CX Manager duyệt thành luật</button></div>` : `<p class="muted">Luật: ${esc(x.RuleKey)} · Người duyệt: ${esc(x.ApprovedBy)}</p>`}</article>`).join("")}</div></section><section class="panel"><h3>Ghi case và đề xuất luật</h3><form id="case-form"><div class="grid">${field("Tên case", "caseTitle", "text", "", true)}${field("Mã lô", "shipmentCode")}${field("Tình huống", "situation", "text", "", true)}${field("Cách xử lý", "resolution", "text", "", true)}${field("Cách tránh", "prevention", "text", "", true)}${field("Tag", "tags")}${select("Sản phẩm áp dụng", "caseProduct", ["OBC", "AOG", "NFO", "*"])}${field("Route (ví dụ SGN-LAX hoặc *)", "caseRoute", "text", "*", true)}${field("Số kiện tối thiểu", "caseMinPackages", "number", "0", true, 'min="0"')}${field("Khi nào áp dụng (Win hoặc tên sự kiện)", "caseTrigger", "text", "Win", true)}${select("Mức cảnh báo", "caseSeverity", ["info", "warning", "danger"])}${field("Thông báo cho OPS", "caseMessage", "text", "", true)}${field("Việc cần làm", "caseTaskTitle", "text", "", true)}${select("Cần bằng chứng", "caseEvidence", ["No", "Yes"])}${field("Hạn sau Win (giờ)", "caseDueHours", "number", "2", true, 'min="0"')}</div><div class="actions"><button type="submit">Lưu case · Chờ CX duyệt</button></div></form></section>`,
     "Case",
   );
+}
+async function approveCase(id) {
+  const item = rows("CT_Cases").find((x) => x.id === id);
+  if (!item || item.ApprovalStatus === "Approved") return;
+  const key = `case-${id}`;
+  if (!rows("CT_Rules").some((x) => x.RuleKey === key)) {
+    await add("CT_Rules", {
+      Title: item.Title.startsWith("TEST")
+        ? `TEST luật ${item.Title.slice(5)}`
+        : `Luật ${item.Title}`,
+      RuleKey: key,
+      Product: item.Product,
+      Route: item.Route,
+      MinPackages: Number(item.MinPackages || 0),
+      Trigger: item.Trigger,
+      Severity: item.Severity,
+      Message: item.RuleMessage,
+      TaskTitle: item.TaskTitle,
+      EvidenceRequired: item.EvidenceRequired,
+      DueHours: Number(item.DueHours || 0),
+      Active: "Yes",
+      EffectiveAt: new Date().toISOString(),
+      SourceCaseId: id,
+    });
+  }
+  await update("CT_Cases", id, {
+    ApprovalStatus: "Approved",
+    ApprovedBy: account.name || account.username,
+    ApprovedAt: new Date().toISOString(),
+    RuleKey: key,
+  });
+  notify("Đã duyệt case và tạo luật cho lô mới.");
 }
 function remindersView() {
   const now = Date.now(),
@@ -649,8 +703,14 @@ function remindersView() {
       x.DepartureAt &&
       new Date(x.DepartureAt) < now + 6 * 3600000,
   );
+  const arrivals = shipments.filter(
+    (x) =>
+      x.Stage !== "Đã đóng" &&
+      x.ArrivalAt &&
+      new Date(x.ArrivalAt) < now + 6 * 3600000,
+  );
   shell(
-    `<div class="page-title"><h2>Nhắc việc</h2></div><section class="panel"><h3>Follow-up quá hạn (${followups.length})</h3>${followups.map((x) => `<p><a href="#/shipment/${esc(x.Code)}">${esc(x.Code)}</a> · ${dateText(x.NextDeadline)}</p>`).join("")}</section><section class="panel"><h3>Task sắp tới hạn (${tasks.length})</h3>${tasks.map((x) => `<p>${esc(x.ShipmentCode)} · ${esc(x.Title)} · ${dateText(x.Deadline)}</p>`).join("")}</section><section class="panel"><h3>Lô sắp bay (${flights.length})</h3>${flights.map((x) => `<p>${esc(x.Code)} · ${dateText(x.DepartureAt)}</p>`).join("")}<p class="muted">Sau này gửi qua Teams/email bằng Power Automate.</p></section>`,
+    `<div class="page-title"><h2>Nhắc việc</h2></div><section class="panel"><h3>Follow-up quá hạn (${followups.length})</h3>${followups.map((x) => `<p><a href="#/shipment/${esc(x.Code)}">${esc(x.Code)}</a> · ${dateText(x.NextDeadline)}</p>`).join("")}</section><section class="panel"><h3>Task sắp tới hạn (${tasks.length})</h3>${tasks.map((x) => `<p>${esc(x.ShipmentCode)} · ${esc(x.Title)} · ${dateText(x.Deadline)}</p>`).join("")}</section><section class="panel"><h3>Lô sắp bay (${flights.length})</h3>${flights.map((x) => `<p>${esc(x.Code)} · ${dateText(x.DepartureAt)}</p>`).join("")}</section><section class="panel"><h3>Lô sắp đáp (${arrivals.length})</h3>${arrivals.map((x) => `<p>${esc(x.Code)} · ${dateText(x.ArrivalAt)}</p>`).join("")}<p class="muted">Sau này gửi qua Teams/email bằng Power Automate.</p></section>`,
     "Nhắc việc",
   );
 }
@@ -672,7 +732,7 @@ document.addEventListener("click", async (e) => {
   if (!target || busy) return;
   const action = target.dataset.action;
   try {
-    busy = true;
+    setBusy(true);
     if (action === "login") {
       authError = "";
       loginView();
@@ -725,6 +785,7 @@ document.addEventListener("click", async (e) => {
       });
     else if (action === "save-shipment") await saveShipment();
     else if (action === "win") await win(activeShipment());
+    else if (action === "approve-case") await approveCase(target.dataset.id);
     else if (action === "complete-task") {
       const task = rows("CT_Tasks").find((x) => x.id === target.dataset.id);
       ensureNoAlert(task.ShipmentCode);
@@ -771,7 +832,7 @@ document.addEventListener("click", async (e) => {
       loginView();
     } else fail(error);
   } finally {
-    busy = false;
+    setBusy(false);
   }
 });
 document.addEventListener("submit", async (e) => {
@@ -789,7 +850,7 @@ document.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (busy) return;
   try {
-    busy = true;
+    setBusy(true);
     if (form.id === "edit-form") await saveEdit(form);
     else if (form.id === "flight-form") await saveFlight(form);
     else if (form.id === "event-form") await saveEvent(form);
@@ -803,12 +864,23 @@ document.addEventListener("submit", async (e) => {
         Prevention: v.prevention,
         Tags: v.tags,
         ApprovalStatus: "Pending",
+        Product: v.caseProduct,
+        Route: v.caseRoute.toUpperCase(),
+        MinPackages: Number(v.caseMinPackages),
+        Trigger: v.caseTrigger,
+        Severity: v.caseSeverity,
+        RuleMessage: v.caseMessage,
+        TaskTitle: v.caseTaskTitle,
+        EvidenceRequired: v.caseEvidence,
+        DueHours: Number(v.caseDueHours),
       });
       notify("Đã lưu case, chờ CX Manager duyệt.");
     } else {
       const v = values(form);
       await add("CT_Feedback", {
-        Title: `Góp ý ${v.page}`,
+        Title: v.comment.startsWith("TEST")
+          ? `TEST Góp ý ${v.page}`
+          : `Góp ý ${v.page}`,
         Page: v.page,
         Decision: v.decision,
         Comment: v.comment,
@@ -820,11 +892,13 @@ document.addEventListener("submit", async (e) => {
   } catch (error) {
     fail(error);
   } finally {
-    busy = false;
+    setBusy(false);
   }
 });
 document.addEventListener("change", async (e) => {
   const input = e.target;
+  if (busy) return;
+  setBusy(true);
   try {
     if (input.name === "product" && route() === "/new") {
       const obc = input.value === "OBC";
@@ -868,12 +942,16 @@ document.addEventListener("change", async (e) => {
         (s) => s.id === input.dataset.followup,
       );
       await event(x.Code, "FollowUp", "Khách phản hồi", input.value);
-      if (input.value === "Từ chối")
-        await update("CT_Shipments", x.id, { Status: "Khách từ chối" });
+      if (input.value === "Từ chối" || input.value === "Đồng ý")
+        await update("CT_Shipments", x.id, {
+          Status: input.value === "Đồng ý" ? "Khách đồng ý" : "Khách từ chối",
+        });
       notify("Đã ghi phản hồi.");
     }
   } catch (error) {
     fail(error);
+  } finally {
+    setBusy(false);
   }
 });
 document.addEventListener("input", (e) => {

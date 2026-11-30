@@ -44,15 +44,18 @@ export const store = {
   },
 };
 function errorFor(status, body) {
-  if (status === 401 || status === 403)
-    return new Error(
-      "Bạn chưa có quyền truy cập hoặc sửa dữ liệu trên site AOG. Liên hệ admin.",
-    );
-  return new Error(
-    body?.error?.message
-      ? `Không thể hoàn tất thao tác: ${body.error.message}`
-      : "Không thể kết nối SharePoint. Vui lòng thử lại.",
-  );
+  const error =
+    status === 401 || status === 403
+      ? new Error(
+          "Bạn chưa có quyền truy cập hoặc sửa dữ liệu trên site AOG. Liên hệ admin.",
+        )
+      : new Error(
+          body?.error?.message
+            ? `Không thể hoàn tất thao tác: ${body.error.message}`
+            : "Không thể kết nối SharePoint. Vui lòng thử lại.",
+        );
+  error.status = status;
+  return error;
 }
 async function request(path, options = {}) {
   if (!auth) throw new Error("Bạn cần đăng nhập trước.");
@@ -245,14 +248,12 @@ export async function update(name, id, fields) {
 }
 export async function upload(code, file) {
   await listIds();
-  const list = await request(listPath(documents) + "?$select=drive");
-  const drive =
-    list.drive?.id || (await request(`${listPath(documents)}/drive`)).id;
-  const folderName = encodeURIComponent(code);
-  let folder;
-  try {
-    folder = await request(`/drives/${drive}/root:/${folderName}`);
-  } catch {
+  const drive = (await request(`${listPath(documents)}/drive`)).id;
+  const folders = await pages(
+    `/drives/${drive}/root/children?$select=id,name,folder&$top=200`,
+  );
+  let folder = folders.find((item) => item.name === code && item.folder);
+  if (!folder) {
     folder = await request(`/drives/${drive}/root/children`, {
       method: "POST",
       body: {
@@ -262,7 +263,7 @@ export async function upload(code, file) {
       },
     });
   }
-  const safeName = file.name.replace(/[\\/:*?"<>|]/g, "_");
+  const safeName = `${crypto.randomUUID()}-${file.name.replace(/[\\/:*?"<>|]/g, "_")}`;
   const result = await request(
     `/drives/${drive}/items/${folder.id}:/${encodeURIComponent(safeName)}:/content`,
     {
@@ -272,6 +273,16 @@ export async function upload(code, file) {
     },
   );
   return result.webUrl;
+}
+export async function documentNames(code) {
+  await listIds();
+  const drive = (await request(`${listPath(documents)}/drive`)).id;
+  const folder = await request(
+    `/drives/${drive}/root:/${encodeURIComponent(code)}`,
+  );
+  return await pages(
+    `/drives/${drive}/items/${folder.id}/children?$select=name,webUrl&$top=200`,
+  );
 }
 export const settings = (key) =>
   Number(
