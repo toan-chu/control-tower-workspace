@@ -38,22 +38,7 @@ export function toUtc(local, zone) {
   }
   return new Date(guess).toISOString();
 }
-function workingDays(start, end) {
-  const from = new Date(start),
-    to = new Date(end);
-  let days = 0;
-  for (
-    let t = Date.UTC(
-      from.getUTCFullYear(),
-      from.getUTCMonth(),
-      from.getUTCDate(),
-    );
-    t <= Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), to.getUTCDate());
-    t += 86400000
-  )
-    if (![0, 6].includes(new Date(t).getUTCDay())) days++;
-  return Math.max(1, days);
-}
+import { calculateFormula, chargeDays, initialFormula } from "./price.js";
 export function routeRate(product, origin, destination, rates) {
   return rates.find(
     (x) =>
@@ -62,22 +47,16 @@ export function routeRate(product, origin, destination, rates) {
       x.Destination?.toUpperCase() === destination.toUpperCase(),
   );
 }
-export function quoteObc(input, policies, settings) {
-  const kg = input.packages.reduce((n, p) => n + Number(p.kg || 0), 0);
-  const safety = settings("TicketSafetyFactor");
-  const profit = settings("Profit");
-  const flyerDay = settings("FlyerDailyCharge");
-  const first = settings("FirstMile");
-  const last = settings("LastMile");
-  if (![safety, profit, flyerDay, first, last].every(Number.isFinite))
-    throw new Error("Thiếu cấu hình giá trong CT_Settings.");
-  return input.flights
+export function quoteObcDetails(input, policies, settings, formula = initialFormula("OBC")) {
+  const rejected = [];
+  const options = input.flights
     .map((flight, index) => {
-      if (new Date(flight.arrival) <= new Date(flight.departure)) return null;
-      if (input.readyUtc && new Date(flight.departure) < new Date(input.readyUtc))
-        return null;
-      if (input.deadlineUtc && new Date(flight.arrival) > new Date(input.deadlineUtc))
-        return null;
+      let reason = "";
+      if (new Date(flight.arrival) <= new Date(flight.departure)) reason = "Giờ đến không sau giờ bay";
+      else if (input.readyUtc && new Date(flight.departure) < new Date(input.readyUtc))
+        reason = "Bay trước giờ hàng sẵn sàng";
+      else if (input.deadlineUtc && new Date(flight.arrival) > new Date(input.deadlineUtc))
+        reason = "Đến sau deadline giao";
       const transit = Number(flight.transitHours || 0);
       const minTransit = settings(
         input.direction === "Import US"
@@ -86,33 +65,39 @@ export function quoteObc(input, policies, settings) {
       );
       if (!Number.isFinite(minTransit))
         throw new Error("Thiếu ngưỡng transit trong CT_Settings.");
-      if (flight.selfTransfer || (transit && transit < minTransit)) return null;
+      if (!reason && flight.selfTransfer) reason = "Self-transfer";
+      if (!reason && transit && transit < minTransit) reason = `Transit ${transit} giờ, cần tối thiểu ${minTransit} giờ`;
       const policy = policies.find(
         (x) =>
           x.Airline?.toUpperCase() === flight.airline.toUpperCase() &&
           x.Cabin?.toLowerCase() === flight.cabin.toLowerCase(),
       );
-      if (!policy || policy.Currency !== "USD") return null;
-      const excess =
-        Math.max(0, kg - Number(policy.IncludedKg || 0)) *
-        Number(policy.ExcessPerKg || 0);
-      const days = workingDays(flight.departure, flight.arrival);
-      const ticket = Number(flight.ticket) * safety;
-      const price =
-        Math.round(
-          (first + ticket + excess + days * flyerDay + profit + last) * 100,
-        ) / 100;
+      if (!reason && formula.blocks.some((block) => block.type === "lookup" && block.table === "BaggagePolicy") &&
+        (!policy || policy.Currency !== "USD")) reason = "Thiếu chính sách hành lý bằng USD";
+      if (reason) {
+        rejected.push({ airline: flight.airline, number: flight.number, reason });
+        return null;
+      }
+      const priced = calculateFormula(formula, { ...input, product: "OBC", flight },
+        { baggage: policies, rates: [] }, settings);
+      const dayBlock = formula.blocks.find((block) => block.type === "perDay");
+      const days = dayBlock ? chargeDays(flight.departure, flight.arrival, !!dayBlock.includeWeekends) : 0;
+      const breakdown = priced.breakdown;
+      const excess = breakdown["Excess baggage"] || 0;
       return {
         ...flight,
         inputIndex: index,
-        price,
-        ticket,
+        price: priced.total,
+        currency: priced.currency,
+        formulaVersion: priced.formulaVersion,
+        priceLines: priced.lines,
+        ticket: (breakdown["Vé máy bay"] || 0) + (breakdown["Hệ số an toàn vé"] || 0),
         excess,
-        flyer: days * flyerDay,
-        first,
-        last,
-        profit,
-        reason: `${flight.airline} ${flight.number}; ${days} ngày flyer; excess ${excess.toFixed(0)} USD`,
+        flyer: breakdown["Flyer Charges"] || 0,
+        first: breakdown["First Mile"] || 0,
+        last: breakdown["Last Mile"] || 0,
+        profit: breakdown.Profit || 0,
+        reason: `${flight.airline} ${flight.number}; ${dayBlock ? `${days} ngày flyer; ` : ""}${formula.blocks.some((block) => block.table === "BaggagePolicy") ? `excess ${excess.toFixed(0)} USD` : `công thức v${formula.version}`}`,
         warning: transit ? `Transit ${transit} giờ` : "Bay thẳng",
       };
     })
@@ -120,16 +105,21 @@ export function quoteObc(input, policies, settings) {
     .sort((a, b) => a.price - b.price)
     .slice(0, 3)
     .map((x, i) => ({ ...x, option: "ABC"[i] }));
+  return { options, rejected };
+}
+export function quoteObc(input, policies, settings, formula) {
+  return quoteObcDetails(input, policies, settings, formula).options;
 }
 export function matchingRules(shipment, rules, trigger) {
   const count = JSON.parse(shipment.PackagesJson || "[]").length;
+  const normalizedTrigger = String(trigger || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("vi");
   return rules.filter(
     (r) =>
       r.Active === "Yes" &&
       (!r.EffectiveAt ||
         (shipment.CreatedAt &&
           new Date(shipment.CreatedAt) >= new Date(r.EffectiveAt))) &&
-      r.Trigger === trigger &&
+      String(r.Trigger || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("vi") === normalizedTrigger &&
       (r.Product === "*" || r.Product === shipment.Product) &&
       (r.Route === "*" ||
         r.Route === `${shipment.Origin}-${shipment.Destination}`) &&

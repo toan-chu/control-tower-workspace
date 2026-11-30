@@ -2,8 +2,11 @@ import { config } from "../config.js";
 import { schema, documents, sample } from "../schema.js";
 
 const root = "https://graph.microsoft.com/v1.0";
-const cacheKey = "ct-data-v1";
-const idsKey = "ct-ids-v1";
+export const environment = new URLSearchParams(location.search).get("env") === "live" ? "live" : "test";
+const prefix = environment === "test" ? "CTTEST_" : "CT_";
+const physical = (name) => name.startsWith("CT_") ? prefix + name.slice(3) : name;
+const cacheKey = `ct-data-v2-${environment}`;
+const idsKey = `ct-ids-v2-${environment}`;
 let auth;
 let ids = JSON.parse(sessionStorage.getItem(idsKey) || "{}");
 let data = JSON.parse(sessionStorage.getItem(cacheKey) || "{}");
@@ -106,8 +109,8 @@ async function listIds(refresh = false) {
     );
     ids.lists = Object.fromEntries(
       result
-        .filter((x) => x.displayName?.startsWith("CT_"))
-        .map((x) => [x.displayName, x.id]),
+        .filter((x) => x.displayName?.startsWith(prefix))
+        .map((x) => [`CT_${x.displayName.slice(prefix.length)}`, x.id]),
     );
     saveIds();
   }
@@ -134,6 +137,7 @@ export async function refresh() {
   const names = Object.keys(schema).filter((name) => ids.lists[name]);
   if (!names.length) {
     loadMs = Math.round(performance.now() - start);
+    publish();
     return data;
   }
   const requests = names.map((name, i) => ({
@@ -169,7 +173,7 @@ export async function initialize(onProgress = () => {}) {
     if (!ids.lists[name]) {
       const created = await request(`/sites/${site}/lists`, {
         method: "POST",
-        body: { displayName: name, list: { template: "genericList" } },
+        body: { displayName: physical(name), list: { template: "genericList" } },
       });
       ids.lists[name] = created.id;
       saveIds();
@@ -191,7 +195,7 @@ export async function initialize(onProgress = () => {}) {
     onProgress(`Tạo ${documents}`);
     const created = await request(`/sites/${site}/lists`, {
       method: "POST",
-      body: { displayName: documents, list: { template: "documentLibrary" } },
+      body: { displayName: physical(documents), list: { template: "documentLibrary" } },
     });
     ids.lists[documents] = created.id;
     saveIds();
@@ -205,7 +209,7 @@ export async function seed(onProgress = () => {}) {
     if ((data[name] || []).length) continue;
     for (const row of rows) {
       onProgress(`Nạp ${name}`);
-      await add(name, row);
+      await add(name, environment === "test" ? { ...row, Title: `TEST ${row.Title}` } : row);
     }
   }
 }
@@ -289,3 +293,40 @@ export const settings = (key) =>
     (data.CT_Settings || []).find((x) => x.SettingKey === key)?.SettingValue,
   );
 export const rows = (name) => data[name] || [];
+export async function freshShipmentCodes(product, today = new Date()) {
+  await listIds();
+  const prefixCode = `${product}-${String(today.getFullYear()).slice(-2)}${String(today.getMonth() + 1).padStart(2, "0")}-`;
+  if (!ids.lists.CT_Shipments) return [];
+  const items = await pages(`${listPath("CT_Shipments")}/items?$expand=fields($select=Code)&$select=id,fields&$top=200`);
+  return items.map((item) => item.fields || {}).filter((fields) => fields.Code?.startsWith(prefixCode));
+}
+export async function cleanupPreview() {
+  if (environment !== "test") throw new Error("Chỉ dọn trong môi trường thử.");
+  const site = await siteId();
+  const all = await pages(`/sites/${site}/lists?$select=id,displayName&$top=200`);
+  const testLists = all.filter((item) => item.displayName?.startsWith("CTTEST_"));
+  const liveLists = all.filter((item) => item.displayName?.startsWith("CT_") && item.displayName !== "CT_Documents");
+  const liveItems = [];
+  let testRows = 0;
+  for (const list of testLists) {
+    const items = await pages(`/sites/${site}/lists/${list.id}/items?$select=id&$top=200`);
+    testRows += items.length;
+  }
+  for (const list of liveLists) {
+    const items = await pages(`/sites/${site}/lists/${list.id}/items?$expand=fields($select=Title)&$select=id,fields&$top=200`);
+    for (const item of items) if (/TEST/i.test(item.fields?.Title || ""))
+      liveItems.push({ listId: list.id, itemId: item.id, listName: list.displayName });
+  }
+  return { testLists, testRows, liveItems };
+}
+export async function cleanupTest(confirmation) {
+  if (confirmation !== "XOA") throw new Error("Cần gõ đúng XOA để xác nhận.");
+  const preview = await cleanupPreview();
+  const site = await siteId();
+  for (const item of preview.liveItems)
+    await request(`/sites/${site}/lists/${item.listId}/items/${item.itemId}`, { method: "DELETE" });
+  for (const list of preview.testLists)
+    await request(`/sites/${site}/lists/${list.id}`, { method: "DELETE" });
+  store.clear();
+  return { lists: preview.testLists.length, rows: preview.liveItems.length };
+}

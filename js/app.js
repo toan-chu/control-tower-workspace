@@ -9,10 +9,13 @@ import {
   update,
   upload,
   settings,
+  environment,
+  freshShipmentCodes,
+  cleanupPreview,
+  cleanupTest,
 } from "./data/store.js";
 import {
-  quoteObc,
-  routeRate,
+  quoteObcDetails,
   matchingRules,
   nextCode,
   localTime,
@@ -24,6 +27,7 @@ import {
   packageTemplate,
   flightTemplate,
 } from "./paste.js";
+import { calculateFormula, initialFormula } from "./price.js";
 
 const root = document.querySelector("#root");
 root.setAttribute("aria-busy", "false");
@@ -42,6 +46,10 @@ let account = null,
   draft = null,
   chosen = null,
   latestQuote = [],
+  quoteCode = "",
+  formulaDraft = null,
+  formulaProduct = "OBC",
+  formulaDirty = false,
   toastTimer;
 function setBusy(value) {
   busy = value;
@@ -79,6 +87,20 @@ const inputTime = (value, zone) =>
     : "";
 const money = (n) =>
   Number(n || 0).toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+const customerMoney = (n) => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const activeFormula = (product) => {
+  const entry = rows("CT_PriceFormulas").filter((item) => item.Product === product && item.Active === "Yes")
+    .sort((a, b) => Number(b.Version) - Number(a.Version))[0];
+  if (!entry) throw new Error(`Chưa có công thức giá ${product}. Quản trị cần nạp công thức mẫu.`);
+  const formula = JSON.parse(entry.FormulaJson);
+  formula.version = Number(entry.Version);
+  return formula;
+};
+const isAdmin = () => {
+  const setting = rows("CT_Settings").find((item) => item.SettingKey === "AdminEmails");
+  if (!setting) return environment === "test" && rows("CT_Settings").length === 0;
+  return String(setting.SettingValue || "").split(/[;,\s]+/).some((mail) => mail.toLowerCase() === account?.username?.toLowerCase());
+};
 const field = (
   label,
   name,
@@ -118,7 +140,7 @@ async function token() {
       .accessToken;
   } catch (error) {
     if (error instanceof msal.InteractionRequiredAuthError) {
-      await auth.acquireTokenRedirect({ scopes: config.scopes, account });
+      await auth.acquireTokenRedirect({ scopes: config.scopes, account, redirectStartPage: location.href });
       return "";
     }
     throw error;
@@ -139,7 +161,7 @@ async function start() {
     render();
     try {
       await refresh();
-      render();
+      renderPreserving();
     } catch (error) {
       fail(error);
     }
@@ -151,8 +173,6 @@ async function start() {
 }
 const nav = [
   ["/shipments", "Bảng lô"],
-  ["/new", "Yêu cầu mới"],
-  ["/setup", "Khởi tạo"],
   ["/followup", "Follow-up"],
   ["/cases", "Case"],
   ["/reminders", "Nhắc việc"],
@@ -160,7 +180,25 @@ const nav = [
 ];
 function shell(content, title) {
   const current = route();
-  root.innerHTML = `<div class="app"><nav class="sidebar"><div class="logo"><img src="assets/trustana-logo.png" alt="Trustana"><span>Control Tower</span></div>${nav.map(([href, label]) => `<a class="${current === href || current.startsWith(href + "/") ? "active" : ""}" href="#${href}">${label}</a>`).join("")}</nav><div class="main"><header class="topbar"><h1>${esc(title)}</h1><div class="top-user"><span>${esc(account?.name || account?.username)}</span>${button("Đăng xuất", "logout", "ghost")}</div></header><main class="content">${content}</main><footer>Tải dữ liệu: ${store.loadTime()} ms · Dữ liệu SharePoint</footer></div></div>`;
+  const links = isAdmin() ? [...nav, ["/admin", "Quản trị"]] : nav;
+  root.innerHTML = `<div class="app ${environment === "test" ? "test-env" : ""}">${environment === "test" ? '<div class="test-banner">MÔI TRƯỜNG THỬ – dữ liệu sẽ bị xoá</div>' : ""}<nav class="sidebar"><div class="logo"><img src="assets/trustana-logo.png" alt="Trustana"><span>Control Tower</span></div>${links.map(([href, label]) => `<a class="${current === href || current.startsWith(href + "/") ? "active" : ""}" href="#${href}">${label}</a>`).join("")}</nav><div class="main"><header class="topbar"><h1>${esc(title)}</h1><div class="top-actions"><a class="button primary-new" href="#/new">+ Yêu cầu mới</a>${button("Làm mới", "refresh", "ghost")}<div class="top-user"><span>${esc(account?.name || account?.username)}</span>${button("Đăng xuất", "logout", "ghost")}</div></div></header><main class="content">${content}</main><footer>Tải dữ liệu: ${store.loadTime()} ms · ${environment === "test" ? "Môi trường thử" : "Dữ liệu SharePoint thật"}</footer></div></div>`;
+}
+function renderPreserving() {
+  const path = route();
+  if (path === "/formulas") {
+    if (formulaDirty) readFormulaEditor();
+    else loadFormulaDraft(formulaProduct);
+  }
+  const shipment = path.startsWith("/shipment/") ? activeShipment() : null;
+  const stageChanged = shipment && !document.querySelector(".page-title > .pill")?.textContent.includes(`${shipment.Stage} · ${shipment.Status}`);
+  const draftFields = path.startsWith("/shipment/") ? [...document.querySelectorAll(".content input, .content select, .content textarea")]
+    .filter((node) => node.id && !(stageChanged && node.id === "update-message") && (node.type === "checkbox" ? node.checked !== node.defaultChecked : node.tagName === "SELECT" ? node.value !== ([...node.options].find((option) => option.defaultSelected)?.value || node.options[0]?.value) : node.value !== node.defaultValue))
+    .map((node) => ({ id: node.id, value: node.value, checked: node.checked })) : [];
+  render();
+  for (const item of draftFields) {
+    const node = document.getElementById(item.id);
+    if (node) { node.value = item.value; if (node.type === "checkbox") node.checked = item.checked; }
+  }
 }
 function render() {
   if (!account) {
@@ -168,7 +206,8 @@ function render() {
     return;
   }
   const path = route();
-  if (path === "/setup") setupView();
+  if (path === "/admin" || path === "/setup") isAdmin() ? adminView() : shipmentsView();
+  else if (path === "/formulas") isAdmin() ? formulasView() : shipmentsView();
   else if (path === "/new") newView();
   else if (path.startsWith("/shipment/"))
     detailView(decodeURIComponent(path.split("/")[2] || ""));
@@ -180,13 +219,88 @@ function render() {
 }
 window.addEventListener("hashchange", render);
 store.subscribe(() => {
-  if (account && route() !== "/new") render();
+  if (account && route() !== "/new") renderPreserving();
 });
-function setupView() {
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && account) refresh().catch(fail);
+});
+function adminView() {
   shell(
-    `<div class="page-title"><h2>Khởi tạo hệ thống</h2></div><section class="panel"><p>Kiểm tra các danh sách CT_ trên site AOG, chỉ tạo danh sách và cột còn thiếu. Danh sách AOG_ không bị thay đổi.</p><div class="actions">${button("Kiểm tra và khởi tạo", "initialize")}${button("Nạp dữ liệu mẫu", "seed", "ghost")}</div><p class="muted" id="progress">${busy ? "Đang xử lý…" : "Sẵn sàng"}</p></section>`,
-    "Khởi tạo hệ thống",
+    `<div class="page-title"><h2>Quản trị</h2></div><section class="panel"><h3>Khởi tạo dữ liệu ${environment === "test" ? "thử" : "thật"}</h3><p>Chỉ thêm danh sách và cột còn thiếu; không thay đổi AOG_.</p><div class="actions">${button("Kiểm tra và khởi tạo", "initialize")}${button("Nạp dữ liệu mẫu", "seed", "ghost")}</div><p class="muted" id="progress">${busy ? "Đang xử lý…" : "Sẵn sàng"}</p></section><section class="panel"><h3>Công thức giá</h3><p>Cấu hình theo sản phẩm; mỗi lần lưu tạo phiên bản mới.</p>${button("Mở công thức giá", "open-formulas", "ghost")}</section>${environment === "test" ? `<section class="panel"><h3>Dọn môi trường thử</h3><p>Chỉ người quản trị thực hiện sau khi kết thúc đợt test. Không thể hoàn tác.</p>${button("Xem trước dữ liệu sẽ xoá", "cleanup-preview", "danger")}<div id="cleanup-summary"></div></section>` : ""}`,
+    "Quản trị",
   );
+}
+const blockTypes = {
+  constant: "Hằng số", perKg: "Theo kg", perPackage: "Theo kiện", perDay: "Theo ngày",
+  lookup: "Tra bảng", multiply: "Nhân hệ số", percent: "Cộng phần trăm", if: "Nếu… thì…", round: "Làm tròn",
+};
+function formulaField(label, key, value = "", type = "text") {
+  return `<label class="field">${label}<input data-block-key="${key}" type="${type}" value="${esc(value)}"></label>`;
+}
+function blockSelect(label, key, options, selected) {
+  return `<label class="field">${label}<select data-block-key="${key}">${options.map(([value, text]) =>
+    `<option value="${esc(value)}" ${value === selected ? "selected" : ""}>${esc(text)}</option>`).join("")}</select></label>`;
+}
+function blockEditor(block, index) {
+  const setting = formulaField("Mã trong cấu hình giá (hoặc nhập số bên dưới)", "setting", block.setting || "");
+  const value = formulaField("Giá trị", "value", block.value ?? "", "number");
+  let more = "";
+  if (["constant", "perPackage", "multiply", "percent", "if", "perDay"].includes(block.type)) more += setting + value;
+  if (block.type === "lookup") more += blockSelect("Bảng tra", "table", [["Ticket", "Vé chuyến bay"], ["BaggagePolicy", "Hành lý theo hãng"], ["AFRates", "Cước tuyến Air Freight"]], block.table || "Ticket");
+  if (block.type === "perKg") {
+    more += blockSelect("Loại kg", "basis", [["real", "Kg thực"], ["volume", "Kg thể tích"], ["chargeable", "Kg tính cước"]], block.basis || "chargeable") +
+      blockSelect("Đơn giá lấy từ", "source", [["AFRates", "Bảng cước tuyến"], ["Settings", "Cấu hình giá"]], block.source || "Settings");
+    if (block.source !== "AFRates") more += setting + value;
+  }
+  if (block.type === "perDay") more += `<label class="field">Tính cả cuối tuần <input data-block-key="includeWeekends" type="checkbox" ${block.includeWeekends ? "checked" : ""}></label>`;
+  if (block.type === "percent") more += blockSelect("Tính trên", "base", [["total", "Tạm tính"], ["previous", "Khối trước"]], block.base || "total");
+  if (block.type === "if") more += blockSelect("Trường", "field", [["direction", "Chiều hàng"], ["product", "Sản phẩm"], ["packages", "Số kiện"]], block.field || "direction") + blockSelect("So sánh", "operator", [["eq", "Bằng"], ["gte", "Ít nhất"]], block.operator || "eq") + formulaField("So với", "compare", block.compare || "");
+  if (block.type === "round") more += formulaField("Số chữ số thập phân", "digits", block.digits ?? 2, "number");
+  return `<div class="formula-block" data-block-index="${index}"><div class="block-heading"><strong><span class="drag-handle" draggable="true" title="Kéo để đổi thứ tự">⋮⋮</span> ${index + 1}. ${esc(block.label)}</strong><div class="actions">${button("↑", "formula-up", "ghost")}${button("↓", "formula-down", "ghost")}${button("Xoá", "formula-delete", "ghost")}</div></div><div class="grid three">${formulaField("Tên khối", "label", block.label)}<label class="field">Loại khối<select data-block-key="type">${Object.entries(blockTypes).map(([type, label]) => `<option value="${type}" ${type === block.type ? "selected" : ""}>${label}</option>`).join("")}</select></label>${more}</div></div>`;
+}
+function loadFormulaDraft(product) {
+  formulaProduct = product;
+  const active = rows("CT_PriceFormulas").filter((entry) => entry.Product === product && entry.Active === "Yes")
+    .sort((a, b) => Number(b.Version) - Number(a.Version))[0];
+  formulaDraft = active ? JSON.parse(active.FormulaJson) : initialFormula(product);
+  formulaDraft.version = Number(active?.Version || 1);
+  formulaDirty = false;
+}
+function formulasView() {
+  if (!formulaDraft) loadFormulaDraft(formulaProduct);
+  const sampleShipments = rows("CT_Shipments").filter((item) => item.Product === formulaProduct);
+  shell(`<div class="page-title"><h2>Công thức giá · ${formulaProduct}</h2><span class="pill">Bản nháp từ v${formulaDraft.version}</span></div><div class="formula-layout"><section class="panel"><p class="warning">Công thức đang chờ Pricing chốt. Xem thử trước khi lưu; báo giá cũ giữ phiên bản đã dùng.</p>${select("Sản phẩm", "formulaProduct", ["OBC", "AOG", "NFO"], formulaProduct)}<p class="muted">Kéo khối để đổi thứ tự trên laptop; trên điện thoại dùng ↑ ↓. Không cần viết mã.</p><div id="formula-blocks">${formulaDraft.blocks.map(blockEditor).join("")}</div><div class="actions">${button("+ Thêm khối", "formula-add", "ghost")}${button("Lưu phiên bản mới", "formula-save")}</div></section><section class="panel"><h3>Xem thử trước khi lưu</h3><label class="field">Lô mẫu<select id="formula-sample"><option value="">Ví dụ có sẵn</option>${sampleShipments.map((item) => `<option value="${esc(item.Code)}">${esc(item.Code)} · ${esc(item.Origin)}–${esc(item.Destination)}</option>`).join("")}</select></label>${button("Tính thử", "formula-preview", "ghost")}<div id="formula-result"></div></section></div>`, "Công thức giá");
+}
+function readFormulaEditor() {
+  for (const card of document.querySelectorAll(".formula-block")) {
+    const index = Number(card.dataset.blockIndex);
+    const block = { type: card.querySelector('[data-block-key="type"]').value };
+    for (const field of card.querySelectorAll("[data-block-key]")) {
+      const key = field.dataset.blockKey;
+      if (key === "type") continue;
+      const value = field.type === "checkbox" ? field.checked : field.value.trim();
+      if (value !== "") block[key] = ["value", "digits"].includes(key) ? Number(value) : value;
+    }
+    formulaDraft.blocks[index] = block;
+  }
+}
+function previewFormula() {
+  readFormulaEditor();
+  const code = document.querySelector("#formula-sample").value;
+  const shipment = rows("CT_Shipments").find((item) => item.Code === code);
+  const rate = rows("CT_AFRates").find((item) => item.Product === formulaProduct);
+  const policy = rows("CT_BaggagePolicy")[0];
+  const packages = shipment ? JSON.parse(shipment.PackagesJson || "[]") : [{ kg: 30, length: 40, width: 30, height: 20 }];
+  const flight = shipment ? JSON.parse(shipment.SelectedOptionJson || "{}") : {
+    airline: policy?.Airline || "VN", cabin: policy?.Cabin || "Economy", number: "TEST1", ticket: 400,
+    departure: "2026-11-30T01:00:00Z", arrival: "2026-12-01T01:00:00Z",
+  };
+  const input = { product: formulaProduct, packages, flight,
+    origin: shipment?.Origin || rate?.Origin || "SGN", destination: shipment?.Destination || rate?.Destination || "HAN",
+    direction: shipment?.Direction || "Export" };
+  const result = calculateFormula(formulaDraft, input,
+    { rates: rows("CT_AFRates"), baggage: rows("CT_BaggagePolicy") }, settings);
+  document.querySelector("#formula-result").innerHTML = `<h4>Tổng: ${money(result.total)} ${esc(result.currency)}</h4><p>Kg thực ${result.weight.real.toFixed(2)} · thể tích ${result.weight.volume.toFixed(2)} · tính cước ${result.weight.chargeable.toFixed(2)}</p>${priceLinesHtml(result.lines, true, formulaDraft.version)}`;
 }
 function shipmentsView() {
   const params = new URLSearchParams(
@@ -219,7 +333,7 @@ function shipmentsView() {
     )
     .join("");
   shell(
-    `<div class="page-title"><h2>Bảng lô <span class="muted">${list.length}</span></h2><a class="button" href="#/new">+ Yêu cầu mới</a></div><section class="panel"><div class="filters">${select("Sản phẩm", "filterProduct", ["Tất cả", "AOG", "NFO", "OBC"], product)}${select("Giai đoạn", "filterStage", ["Tất cả", "Báo giá", "Làm hàng", "Giao hàng", "Đã đóng"], stage)}${select("Phụ trách", "filterOwner", ["Tất cả", ...owners], owner)}<label class="field">Ca đêm <input name="night" type="checkbox" ${night ? "checked" : ""} style="width:24px;height:24px"></label></div></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>Mã lô</th><th>Sản phẩm</th><th>Route</th><th>Giai đoạn</th><th>Trạng thái</th><th>Mốc kế tiếp</th><th>Deadline</th><th>Cảnh báo</th></tr></thead><tbody>${list.map((x) => `<tr><td><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a>${x.Title?.startsWith("TEST") ? ' <span class="pill test-pill">TEST</span>' : ""}</td><td>${esc(x.Product)}</td><td>${esc(x.Origin)} → ${esc(x.Destination)}</td><td>${esc(x.Stage)}</td><td>${esc(x.Status)}</td><td>${esc(x.NextMilestone)}</td><td>${dateText(x.NextDeadline)}</td><td>${esc(x.Warning)}</td></tr>`).join("")}</tbody></table></div>${cards || '<p class="muted">Chưa có lô phù hợp.</p>'}</section>`,
+    `<div class="page-title"><h2>Bảng lô <span class="muted">${list.length}</span></h2></div><section class="panel"><div class="filters">${select("Sản phẩm", "filterProduct", ["Tất cả", "AOG", "NFO", "OBC"], product)}${select("Giai đoạn", "filterStage", ["Tất cả", "Báo giá", "Làm hàng", "Giao hàng", "Đã đóng"], stage)}${select("Phụ trách", "filterOwner", ["Tất cả", ...owners], owner)}<label class="field">Ca đêm <input name="night" type="checkbox" ${night ? "checked" : ""} style="width:24px;height:24px"></label></div></section><section class="panel"><div class="table-wrap"><table><thead><tr><th>Mã lô</th><th>Sản phẩm</th><th>Route</th><th>Giai đoạn</th><th>Trạng thái</th><th>Mốc kế tiếp</th><th>Deadline</th><th>Cảnh báo</th></tr></thead><tbody>${list.map((x) => `<tr><td><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a>${x.Title?.startsWith("TEST") ? ' <span class="pill test-pill">TEST</span>' : ""}</td><td>${esc(x.Product)}</td><td>${esc(x.Origin)} → ${esc(x.Destination)}</td><td>${esc(x.Stage)}</td><td>${esc(x.Status)}</td><td>${esc(x.NextMilestone)}</td><td>${dateText(x.NextDeadline)}</td><td>${esc(x.Warning)}</td></tr>`).join("")}</tbody></table></div>${cards || '<p class="muted">Chưa có lô phù hợp.</p>'}</section>`,
     "Bảng lô",
   );
   if (night)
@@ -328,7 +442,7 @@ function calculate() {
   chosen = null;
   const output = document.querySelector("#quote-result");
   if (input.product === "OBC") {
-    latestQuote = quoteObc(
+    const result = quoteObcDetails(
       {
         ...input,
         readyUtc: toUtc(input.ready, "Asia/Ho_Chi_Minh"),
@@ -348,33 +462,34 @@ function calculate() {
       },
       rows("CT_BaggagePolicy"),
       settings,
+      activeFormula("OBC"),
     );
-    if (!latestQuote.length)
-      throw new Error(
-        "Không có chuyến hợp lệ hoặc thiếu chính sách hành lý. Kiểm tra giờ ready/deadline, transit, self-transfer và CT_BaggagePolicy.",
-      );
-    output.innerHTML = `<h3>3 phương án phù hợp nhất</h3>${latestQuote.map((x) => `<div class="option" data-option="${x.option}"><h4>Phương án ${x.option} · ${esc(x.airline)} ${esc(x.number)}</h4><div class="option-price">${money(x.price)} USD</div><p>${esc(x.reason)} · ${esc(x.warning)}</p><p class="muted">First Mile ${money(x.first)} + Vé ${money(x.ticket)} + Excess ${money(x.excess)} + Flyer ${money(x.flyer)} + Profit ${money(x.profit)} + Last Mile ${money(x.last)}</p>${button("Chọn phương án " + x.option, "choose-option", "ghost")}</div>`).join("")}<div class="actions">${button("Copy bảng phương án", "copy-option-table", "ghost")}</div>`;
+    latestQuote = result.options;
+    const rejected = result.rejected.length ? `<section class="rejected-flights"><h4>Chuyến không phù hợp</h4>${result.rejected.map((item) => `<p>${esc(item.airline)} ${esc(item.number)}: ${esc(item.reason)}</p>`).join("")}</section>` : "";
+    output.innerHTML = `${latestQuote.length ? `<h3>3 phương án phù hợp nhất</h3>${latestQuote.map((x) => `<div class="option" data-option="${x.option}"><h4>Phương án ${x.option} · ${esc(x.airline)} ${esc(x.number)}</h4><div class="option-price">${money(x.price)} USD</div><p>${esc(x.reason)} · ${esc(x.warning)}</p>${priceLinesHtml(x.priceLines)}${button("Chọn phương án " + x.option, "choose-option", "ghost")}</div>`).join("")}<div class="actions">${button("Copy bảng phương án", "copy-option-table", "ghost")}</div>` : '<p class="warning">Không có chuyến hợp lệ. Xem lý do bên dưới và sửa chuyến ứng viên.</p>'}${rejected}`;
   } else {
-    const rate = routeRate(
-      input.product,
-      input.origin,
-      input.destination,
-      rows("CT_AFRates"),
-    );
-    if (!rate) throw new Error("Chưa có cước cho route này trong CT_AFRates.");
+    const priced = calculateFormula(activeFormula(input.product), { ...input, product: input.product },
+      { rates: rows("CT_AFRates"), baggage: rows("CT_BaggagePolicy") }, settings);
+    const rate = priced.rate;
     latestQuote = [
       {
         option: "A",
-        price: Number(rate.Rate),
-        reason: `${rate.Carrier || ""} · ${rate.Unit || "kg"}`,
+        price: priced.total,
+        currency: priced.currency,
+        formulaVersion: priced.formulaVersion,
+        priceLines: priced.lines,
+        reason: `${rate?.Carrier || ""} · ${priced.weight.chargeable.toFixed(2)} kg tính cước`,
         warning: "Cần OPS xác nhận cước và điều kiện trước khi gửi",
         rate,
       },
     ];
     chosen = latestQuote[0];
-    output.innerHTML = `<div class="option selected"><h4>Cước tham chiếu ${esc(input.product)}</h4><div class="option-price">${money(rate.Rate)} ${esc(rate.Currency)}</div><p>${esc(chosen.warning)}</p></div><div class="actions">${button("Copy bảng phương án", "copy-option-table", "ghost")}</div>`;
+    output.innerHTML = `<div class="option selected"><h4>Cước tham chiếu ${esc(input.product)}</h4><div class="option-price">${money(priced.total)} ${esc(priced.currency)}</div>${priceLinesHtml(priced.lines)}<p>${esc(chosen.warning)}</p></div><div class="actions">${button("Copy bảng phương án", "copy-option-table", "ghost")}</div>`;
     showMessage(quoteMessage(), true);
   }
+}
+function priceLinesHtml(lines = [], open = false, version = null) {
+  return `<details class="price-lines" ${open ? "open" : ""}><summary>Xem cách tính · công thức v${esc(version || chosen?.formulaVersion || "1")}</summary>${lines.map((line) => `<p><strong>${esc(line.label)}</strong>: ${money(line.amount)} · ${esc(line.detail)}</p>`).join("")}</details>`;
 }
 function optionsTsv() {
   const clean = (value) => String(value ?? "").replace(/[\t\r\n]+/g, " ");
@@ -386,7 +501,7 @@ function optionsTsv() {
         item.airline || item.rate?.Carrier,
         item.number,
         item.price,
-        item.rate?.Currency || "USD",
+        item.currency || item.rate?.Currency || "USD",
         item.reason,
         item.warning,
       ].map(clean).join("\t"),
@@ -417,8 +532,8 @@ function template(key, shipment, option) {
         customer: shipment.Customer,
         origin: shipment.Origin,
         destination: shipment.Destination,
-        price: money(option?.price),
-        currency: option?.rate?.Currency || "USD",
+        price: customerMoney(option?.price),
+        currency: option?.currency || option?.rate?.Currency || "USD",
         option: option?.option,
         milestone: shipment.NextMilestone || shipment.Status,
         deadline: dateText(shipment.NextDeadline),
@@ -428,6 +543,7 @@ function template(key, shipment, option) {
 function quoteMessage() {
   if (!chosen || !draft) throw new Error("Hãy chọn phương án trước.");
   const code = nextCode(draft.product, rows("CT_Shipments"));
+  quoteCode = code;
   return template(
     "quote",
     {
@@ -448,10 +564,13 @@ function showMessage(message, save = false) {
 }
 async function saveShipment() {
   if (!draft || !chosen) throw new Error("Cần tính và chọn phương án.");
-  const quoteText = document.querySelector("#customer-message")?.value.trim();
+  let quoteText = document.querySelector("#customer-message")?.value.trim();
   if (!quoteText) throw new Error("Cần có tin báo giá trước khi lưu lô.");
-  const code = nextCode(draft.product, rows("CT_Shipments"));
-  const shipment = await add("CT_Shipments", {
+  let shipment, code;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const fresh = await freshShipmentCodes(draft.product);
+    code = nextCode(draft.product, fresh);
+    const fields = {
     Title: draft.customer.startsWith("TEST") ? `TEST ${code}` : code,
     Code: code,
     Product: draft.product,
@@ -474,7 +593,18 @@ async function saveShipment() {
     CreatedAt: new Date().toISOString(),
     RequestText: draft.requestText,
     QuoteMessage: quoteText,
-  });
+    FormulaVersion: Number(chosen.formulaVersion || 1),
+    PriceExplanationJson: JSON.stringify(chosen.priceLines || []),
+    };
+    fields.Code = code;
+    fields.Title = draft.customer.startsWith("TEST") ? `TEST ${code}` : code;
+    fields.QuoteMessage = quoteCode ? quoteText.replaceAll(quoteCode, code) : quoteText;
+    try { shipment = await add("CT_Shipments", fields); break; }
+    catch (error) {
+      if (attempt === 2 || ![400, 409].includes(error.status) || !/duplicat|unique|trùng/i.test(error.message)) throw error;
+    }
+  }
+  if (quoteCode && quoteCode !== code) notify(`Mã lô đã đổi thành ${code} vì có người vừa tạo lô cùng lúc.`);
   await event(code, "Created", `Tạo lô ${code}`, "Tạo báo giá");
   draft = null;
   chosen = null;
@@ -520,6 +650,7 @@ function titleForShipment(code, title) {
     : title;
 }
 function eventDetailsForDisplay(item) {
+  if (item.EventType === "POD") return "POD đã lưu trong hồ sơ lô.";
   if (item.EventType !== "Edit") return item.Details;
   let history;
   try {
@@ -573,6 +704,8 @@ function detailView(code) {
     x.FlightTimeZone ||
     rows("CT_Airports").find((a) => a.Code === x.Origin)?.TimeZone;
   const selected = JSON.parse(x.SelectedOptionJson || "{}");
+  const eventTriggers = [...new Set(rows("CT_Rules").filter((rule) => rule.Active === "Yes" && rule.Trigger?.trim().toLowerCase() !== "win")
+    .map((rule) => rule.Trigger?.trim()).filter(Boolean))];
   shell(
     `<div class="page-title"><h2>${esc(code)} <span class="pill">${esc(x.Product)}</span></h2><span class="pill">${esc(x.Stage)} · ${esc(x.Status)}</span></div>${pendingAlert ? `<div class="warning"><strong>Cần đọc trước khi tiếp tục:</strong> ${esc(pendingAlert.Details)}<div class="actions"><button data-action="ack-alert" data-id="${pendingAlert.id}">Đã đọc</button></div></div>` : ""}<section class="panel"><h3>Thông tin lô</h3><p><strong>${esc(x.Origin)} → ${esc(x.Destination)}</strong> · ${esc(x.Customer)} · Phụ trách ${esc(x.Owner)}</p><p>Hàng sẵn sàng ${dateText(x.ReadyAt)} · Deadline ${dateText(x.Deadline)}</p><p>Mốc kế tiếp: ${esc(x.NextMilestone || "—")} · ${dateText(x.NextDeadline)}</p>${x.Warning ? `<p class="warning">${esc(x.Warning)}</p>` : ""}<div class="actions">${["Chờ khách phản hồi", "Khách đồng ý"].includes(x.Status) ? button("Win · Bắt đầu làm hàng", "win") : ""}${button("Copy cập nhật", "copy-update", "ghost")}${navigator.share ? button("Chia sẻ", "share-update", "ghost") : ""}</div></section><section class="panel"><h3>Sửa thông tin</h3><form id="edit-form"><div class="grid three">${field("Người phụ trách", "owner", "text", x.Owner, true)}${field("Tên khách", "customer", "text", x.Customer, true)}${field("Liên hệ khách", "contact", "text", x.CustomerContact, true)}${field("Mốc kế tiếp", "milestone", "text", x.NextMilestone, true)}${field("Deadline mốc", "nextDeadline", "datetime-local", inputTime(x.NextDeadline, "Asia/Ho_Chi_Minh"), true)}${field("Deadline giao", "deadline", "datetime-local", inputTime(x.Deadline, "Asia/Ho_Chi_Minh"), true)}</div><div class="actions"><button type="submit">Lưu thay đổi</button></div></form></section>${
       x.Stage !== "Báo giá"
@@ -581,7 +714,7 @@ function detailView(code) {
             "flightZone",
             rows("CT_Airports").map((a) => a.TimeZone),
             flightZone,
-          )}</div><p>Giờ Việt Nam: ${localTime(x.DepartureAt, "Asia/Ho_Chi_Minh") || "—"} · Giờ nơi đến: ${localTime(x.ArrivalAt, zone) || "—"}</p><button type="submit">Lưu chuyến bay</button></form></section><section class="panel"><h3>Sự kiện phát sinh</h3><form id="event-form"><div class="grid">${field("Sự kiện", "eventTitle", "text", "", true)}<div class="field wide"><label for="eventDetails">Chi tiết</label><textarea id="eventDetails" name="eventDetails"></textarea></div></div><button type="submit">Ghi sự kiện</button></form><hr>${events.map((e) => `<p><strong>${esc(e.Title)}</strong> · ${dateText(e.OccurredAt)} · ${esc(e.Actor)}<br>${esc(e.Details)}</p>`).join("")}</section><section class="panel"><h3>Giao hàng, đóng lô</h3>${x.PODUrl ? `<p><a href="${esc(x.PODUrl)}" target="_blank" rel="noopener">Xem POD</a></p>` : `<label class="button">Chụp / tải POD<input type="file" accept="image/*" capture="environment" id="pod-file" hidden></label>`}<div class="actions">${button("Delivered · Đóng lô", "deliver", pendingAlert || !x.PODUrl || tasks.some((t) => t.Status !== "Done") ? "ghost" : "")}</div><p class="muted">Cần POD, hoàn tất việc và đọc cảnh báo trước khi đóng lô.</p></section>`
+          )}</div><p>Giờ Việt Nam: ${localTime(x.DepartureAt, "Asia/Ho_Chi_Minh") || "—"} · Giờ nơi đến: ${localTime(x.ArrivalAt, zone) || "—"}</p><button type="submit">Lưu chuyến bay</button></form></section><section class="panel"><h3>Sự kiện phát sinh</h3><form id="event-form"><div class="grid">${select("Sự kiện", "eventTitle", [...eventTriggers, "Khác"])}<div class="field wide"><label for="eventDetails">Chi tiết · bắt buộc nếu chọn Khác</label><textarea id="eventDetails" name="eventDetails"></textarea></div></div><button type="submit">Ghi sự kiện</button></form><hr>${events.map((e) => `<p><strong>${esc(e.Title)}</strong> · ${dateText(e.OccurredAt)} · ${esc(e.Actor)}<br>${esc(e.Details)}</p>`).join("")}</section><section class="panel"><h3>Giao hàng, đóng lô</h3>${x.PODUrl ? `<p><a href="${esc(x.PODUrl)}" target="_blank" rel="noopener">Xem POD</a></p>` : `<label class="button">Chụp / tải POD<input type="file" accept="image/*" capture="environment" id="pod-file" hidden></label>`}<div class="actions">${button("Delivered · Đóng lô", "deliver", pendingAlert || !x.PODUrl || tasks.some((t) => t.Status !== "Done") ? "ghost" : "")}</div><p class="muted">Cần POD, hoàn tất việc và đọc cảnh báo trước khi đóng lô.</p></section>`
         : ""
     }`,
     `Lô ${code}`,
@@ -622,6 +755,12 @@ function detailView(code) {
     document.querySelector("#event-form")?.remove();
     document.querySelectorAll('[data-action="complete-task"], input[data-upload-task]')
       .forEach((control) => (control.closest("label") || control).remove());
+    const deliveryPanel = deliver?.closest("section");
+    if (deliveryPanel) {
+      deliveryPanel.querySelector("h3").textContent = "Đã giao hàng";
+      deliveryPanel.querySelector(".actions")?.remove();
+      deliveryPanel.querySelector(".muted")?.remove();
+    }
   }
 }
 async function event(code, type, title, details) {
@@ -754,7 +893,8 @@ async function saveEvent(form) {
     v = values(form),
     matching = matchingRules(x, rows("CT_Rules"), v.eventTitle);
   if (x.Stage === "Đã đóng") throw new Error("Lô đã đóng, hãy ghi case nếu cần rút kinh nghiệm.");
-  await event(x.Code, "Event", v.eventTitle, v.eventDetails);
+  if (v.eventTitle === "Khác" && !v.eventDetails?.trim()) throw new Error("Hãy ghi tên và chi tiết sự kiện khác.");
+  await event(x.Code, "Event", v.eventTitle === "Khác" ? v.eventDetails.trim() : v.eventTitle, v.eventDetails);
   for (const r of matching)
     await event(x.Code, "Alert", v.eventTitle, r.Message);
   if (matching.length) notify("Có cảnh báo cần đọc trước khi đi tiếp.");
@@ -877,18 +1017,20 @@ function feedbackView() {
 }
 document.addEventListener("click", async (e) => {
   const target = e.target.closest("[data-action]");
-  if (!target || busy) return;
+  if (!target) return;
+  if (busy) { notify("Đang xử lý, vui lòng bấm lại sau giây lát."); return; }
   const action = target.dataset.action;
   try {
     setBusy(true);
     if (action === "login") {
       authError = "";
       loginView();
-      await auth.loginRedirect({ scopes: config.scopes });
+      await auth.loginRedirect({ scopes: config.scopes, redirectStartPage: location.href });
     } else if (action === "logout") {
       store.clear();
       await auth.logoutRedirect({ account });
     } else if (action === "initialize") {
+      if (!isAdmin()) throw new Error("Chỉ quản trị viên được khởi tạo dữ liệu.");
       const progress = document.querySelector("#progress");
       await initialize((message) => {
         if (progress) progress.textContent = message;
@@ -896,11 +1038,56 @@ document.addEventListener("click", async (e) => {
       notify("Đã kiểm tra và khởi tạo hệ thống.");
       render();
     } else if (action === "seed") {
+      if (!isAdmin()) throw new Error("Chỉ quản trị viên được nạp dữ liệu mẫu.");
       const progress = document.querySelector("#progress");
       await seed((message) => {
         if (progress) progress.textContent = message;
       });
+      if (environment === "test" && !rows("CT_Settings").some((item) => item.SettingKey === "AdminEmails"))
+        await add("CT_Settings", { Title: "TEST AdminEmails", SettingKey: "AdminEmails", SettingValue: account.username, Unit: "email" });
       notify("Đã nạp dữ liệu mẫu vào các list trống.");
+      render();
+    } else if (action === "refresh") {
+      await refresh();
+      notify("Đã làm mới dữ liệu từ SharePoint.");
+    } else if (action === "open-formulas") {
+      if (!isAdmin()) throw new Error("Chỉ quản trị viên được sửa công thức.");
+      formulaDraft = null;
+      location.hash = "#/formulas";
+    } else if (action.startsWith("formula-")) {
+      if (!isAdmin()) throw new Error("Chỉ quản trị viên được sửa công thức.");
+      if (action === "formula-preview") previewFormula();
+      else if (action === "formula-save") {
+        previewFormula();
+        const previous = rows("CT_PriceFormulas").filter((item) => item.Product === formulaProduct && item.Active === "Yes");
+        const version = Math.max(0, ...rows("CT_PriceFormulas").filter((item) => item.Product === formulaProduct).map((item) => Number(item.Version || 0))) + 1;
+        await add("CT_PriceFormulas", { Title: `${environment === "test" ? "TEST " : ""}${formulaProduct} công thức giá v${version}`,
+          Product: formulaProduct, Version: version, FormulaJson: JSON.stringify({ ...formulaDraft, product: formulaProduct, version }),
+          EditedBy: account.username, EditedAt: new Date().toISOString(), Active: "Yes" });
+        for (const item of previous) await update("CT_PriceFormulas", item.id, { Active: "No" });
+        loadFormulaDraft(formulaProduct);
+        formulasView();
+        notify(`Đã lưu công thức ${formulaProduct} v${version}.`);
+      } else {
+        readFormulaEditor();
+        formulaDirty = true;
+        const index = Number(target.closest(".formula-block")?.dataset.blockIndex);
+        if (action === "formula-add") formulaDraft.blocks.push({ type: "constant", label: "Khối mới", value: 0 });
+        if (action === "formula-delete") formulaDraft.blocks.splice(index, 1);
+        if (action === "formula-up" && index > 0)
+          [formulaDraft.blocks[index - 1], formulaDraft.blocks[index]] = [formulaDraft.blocks[index], formulaDraft.blocks[index - 1]];
+        if (action === "formula-down" && index < formulaDraft.blocks.length - 1)
+          [formulaDraft.blocks[index + 1], formulaDraft.blocks[index]] = [formulaDraft.blocks[index], formulaDraft.blocks[index + 1]];
+        document.querySelector("#formula-blocks").innerHTML = formulaDraft.blocks.map(blockEditor).join("");
+      }
+    } else if (action === "cleanup-preview") {
+      if (!isAdmin()) throw new Error("Chỉ quản trị viên được dọn môi trường thử.");
+      const result = await cleanupPreview();
+      document.querySelector("#cleanup-summary").innerHTML = `<p>Sẽ xoá ${result.testLists.length} list CTTEST_ (${result.testRows} dòng) và ${result.liveItems.length} dòng có TEST trong Title ở list CT_. Không đụng AOG_.</p><label class="field">Gõ XOA để xác nhận<input id="cleanup-confirm" autocomplete="off"></label>${button("Dọn môi trường test", "cleanup-run", "danger")}`;
+    } else if (action === "cleanup-run") {
+      if (!isAdmin()) throw new Error("Chỉ quản trị viên được dọn môi trường thử.");
+      const result = await cleanupTest(document.querySelector("#cleanup-confirm")?.value);
+      notify(`Đã dọn ${result.lists} list thử và ${result.rows} dòng TEST ở môi trường thật.`);
       render();
     } else if (action === "add-package") {
       document
@@ -1084,6 +1271,16 @@ document.addEventListener("change", async (e) => {
         .querySelectorAll("#obc-section input, #obc-section select")
         .forEach((el) => (el.disabled = !obc));
       invalidateQuote();
+    } else if (input.name === "formulaProduct" && route() === "/formulas") {
+      loadFormulaDraft(input.value);
+      formulasView();
+    } else if (["type", "source"].includes(input.dataset.blockKey) && route() === "/formulas") {
+      readFormulaEditor();
+      formulaDirty = true;
+      const index = Number(input.closest(".formula-block").dataset.blockIndex);
+      if (input.dataset.blockKey === "type")
+        formulaDraft.blocks[index] = { type: input.value, label: formulaDraft.blocks[index].label || "Khối mới" };
+      document.querySelector("#formula-blocks").innerHTML = formulaDraft.blocks.map(blockEditor).join("");
     } else if (input.name?.startsWith("filter") || input.name === "night") {
       const params = new URLSearchParams();
       params.set(
@@ -1134,6 +1331,7 @@ document.addEventListener("change", async (e) => {
   }
 });
 document.addEventListener("input", (e) => {
+  if (e.target.dataset.blockKey && route() === "/formulas") formulaDirty = true;
   if (e.target.dataset.pasteTable) previewPaste(e.target.dataset.pasteTable);
   if (e.target.closest("#new-form") && e.target.id !== "customer-message")
     invalidateQuote();
@@ -1145,5 +1343,24 @@ document.addEventListener("input", (e) => {
         (el) => (el.hidden = !el.dataset.tags.toLowerCase().includes(query)),
       );
   }
+});
+document.addEventListener("dragstart", (event) => {
+  const card = event.target.closest(".formula-block");
+  if (card) event.dataTransfer.setData("text/plain", card.dataset.blockIndex);
+});
+document.addEventListener("dragover", (event) => {
+  if (event.target.closest(".formula-block")) event.preventDefault();
+});
+document.addEventListener("drop", (event) => {
+  const target = event.target.closest(".formula-block");
+  if (!target || route() !== "/formulas") return;
+  event.preventDefault();
+  readFormulaEditor();
+  formulaDirty = true;
+  const from = Number(event.dataTransfer.getData("text/plain"));
+  const to = Number(target.dataset.blockIndex);
+  if (!Number.isInteger(from) || from < 0 || from >= formulaDraft.blocks.length) return;
+  formulaDraft.blocks.splice(to, 0, formulaDraft.blocks.splice(from, 1)[0]);
+  document.querySelector("#formula-blocks").innerHTML = formulaDraft.blocks.map(blockEditor).join("");
 });
 start();

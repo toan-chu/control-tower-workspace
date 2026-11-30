@@ -3,9 +3,22 @@ import { test, expect } from "@playwright/test";
 test("CW-04: dán Excel thật và bỏ giá cũ khi sửa yêu cầu", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
-  await expect(page.locator("footer")).toContainText(/Tải dữ liệu: [1-9]\d* ms/);
-  await page.getByRole("link", { name: "Yêu cầu mới", exact: true }).click();
+  await page.goto("/?env=test");
+  await expect(page.locator("footer")).toBeVisible();
+  await page.getByRole("button", { name: "Làm mới" }).click();
+  await expect(page.locator("#root")).toHaveAttribute("aria-busy", "false");
+  const configured = await page.evaluate(async () => {
+    const { rows } = await import("/js/data/store.js");
+    return rows("CT_PriceFormulas").length > 0;
+  });
+  if (!configured) {
+    await page.getByRole("link", { name: "Quản trị" }).click();
+    await page.getByRole("button", { name: "Kiểm tra và khởi tạo" }).click();
+    await expect(page.locator("#root")).toHaveAttribute("aria-busy", "false", { timeout: 180000 });
+    await page.getByRole("button", { name: "Nạp dữ liệu mẫu" }).click();
+    await expect(page.locator("#root")).toHaveAttribute("aria-busy", "false", { timeout: 180000 });
+  }
+  await page.getByRole("link", { name: /Yêu cầu mới/ }).click();
   await page.locator(".paste-area").first().locator("summary").click();
   await page.getByRole("button", { name: "Copy mẫu cột" }).first().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Kg\tDài\tRộng\tCao");

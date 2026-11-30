@@ -20,6 +20,8 @@ function tableRows(text, isHeader) {
 
 function requiredNumber(value, label, line, allowZero = false) {
   const compact = value.replace(/\s/g, "");
+  if (/^[1-9]\d{0,2}[,.]\d{3}$/.test(compact))
+    throw new Error(`Dòng ${line}: ${label} có thể dùng dấu phân cách hàng nghìn. Hãy viết lại không có dấu phân cách.`);
   if (!/^\d+(?:[.,]\d+)?$/.test(compact))
     throw new Error(`Dòng ${line}: ${label} phải là số dùng dấu chấm hoặc phẩy thập phân.`);
   const result = Number(compact.replace(",", "."));

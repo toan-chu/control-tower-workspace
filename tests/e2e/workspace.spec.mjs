@@ -17,6 +17,7 @@ const soon = (days, hour) => {
 async function loaded(page) {
   await expect(page.locator("footer")).toContainText(
     /Tải dữ liệu: [1-9]\d* ms/,
+    { timeout: 30000 },
   );
   return Number(
     (await page.locator("footer").innerText()).match(/(\d+) ms/)[1],
@@ -51,7 +52,7 @@ async function usable(page, label) {
   expect(result.short, `${label}: nút thấp hơn 44px`).toEqual([]);
 }
 async function navigate(page, name) {
-  await page.getByRole("link", { name, exact: true }).click();
+  await page.getByRole("link", { name: name === "Yêu cầu mới" ? /Yêu cầu mới/ : name, exact: name !== "Yêu cầu mới" }).click();
   await expect(page.locator(".content h2").first()).toBeVisible();
   await usable(page, name);
 }
@@ -79,8 +80,12 @@ async function saveQuote(page, product) {
   await page.getByRole("button", { name: "Tính phương án" }).click();
   if (product === "OBC") {
     await expect(page.locator(".option[data-option]")).toHaveCount(3);
+    await expect(page.locator(".rejected-flights")).toContainText("Self-transfer");
     await page.getByRole("button", { name: "Chọn phương án A" }).click();
+  } else {
+    await expect(page.locator("#quote-result")).toContainText("Cước theo trọng lượng tính cước");
   }
+  await expect(page.locator("#customer-message")).toHaveValue(/[\d,]+\.\d{2} USD/);
   await page.getByRole("button", { name: "Copy bảng phương án" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Phương án\tHãng\tChuyến\tGiá");
   await page.locator("#customer-message").fill(
@@ -201,9 +206,21 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
   page.on("console", (msg) => {
     if (msg.type() === "error") errors.push(msg.text());
   });
-  await page.goto("/");
-  const first = await loaded(page);
+  await page.goto("/?env=test");
+  await expect(page.locator("footer")).toBeVisible();
   await usable(page, "Bảng lô lần đầu");
+
+  await navigate(page, "Quản trị");
+  await page.getByRole("button", { name: "Kiểm tra và khởi tạo" }).click();
+  await settled(page, 90000);
+  await expect(page.getByText("Đã kiểm tra và khởi tạo hệ thống.")).toBeVisible(
+    { timeout: 90000 },
+  );
+  await page.getByRole("button", { name: "Nạp dữ liệu mẫu" }).click();
+  await settled(page, 90000);
+  await usable(page, "Quản trị");
+  await page.reload();
+  const first = await loaded(page);
   await page.reload();
   const subsequent = await loaded(page);
   const all = existsSync(metricsFile)
@@ -211,17 +228,7 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
     : {};
   all[test.info().project.name] = { first, subsequent };
   writeFileSync(metricsFile, JSON.stringify(all, null, 2));
-  console.log(
-    `TẢI ${test.info().project.name}: đầu ${first} ms; sau ${subsequent} ms`,
-  );
-
-  await navigate(page, "Khởi tạo");
-  await page.getByRole("button", { name: "Kiểm tra và khởi tạo" }).click();
-  await settled(page, 90000);
-  await expect(page.getByText("Đã kiểm tra và khởi tạo hệ thống.")).toBeVisible(
-    { timeout: 90000 },
-  );
-  await usable(page, "Khởi tạo");
+  console.log(`TẢI ${test.info().project.name}: đầu ${first} ms; sau ${subsequent} ms`);
 
   await base(page, "OBC", "LAX");
   await page.locator("#obc-section .paste-area summary").click();
@@ -232,13 +239,13 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
   await expect(page.locator(".flight-row")).toHaveCount(1);
   await flightPaste.fill(
     "Hãng\tSố hiệu\tHạng vé\tBay địa phương\tĐến địa phương\tTransit giờ\tVé USD\tSelf-transfer\n" +
-    [800, 850, 900].map((ticket, index) =>
-      `VN\tVN${100 + index}\tEconomy\t${soon(2, "09:00")}\t${soon(2, `${15 + index * 2}:00`)}\t0\t${ticket}\tKhông`,
+    [800, 850, 900, 950].map((ticket, index) =>
+      `VN\tVN${100 + index}\tEconomy\t${soon(2, "09:00")}\t${soon(2, `${15 + index * 2}:00`)}\t0\t${ticket}\t${index === 3 ? "Có" : "Không"}`,
     ).join("\n"),
   );
-  await expect(page.locator('[data-paste-preview="flights"]')).toContainText("3 dòng hợp lệ");
+  await expect(page.locator('[data-paste-preview="flights"]')).toContainText("4 dòng hợp lệ");
   await page.getByRole("button", { name: "Dùng bảng chuyến bay" }).click();
-  await expect(page.locator(".flight-row")).toHaveCount(3);
+  await expect(page.locator(".flight-row")).toHaveCount(4);
   await usable(page, "Dán bảng OBC");
   await page.screenshot({
     path: resolve(import.meta.dirname, `../../handoff/shots/20261130_CW-04_${test.info().project.name}_paste.png`),
@@ -256,12 +263,12 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
     .locator("select[data-followup]")
     .selectOption({ label: "Đồng ý" });
   await settled(page);
-  await page.goto(`/#/shipment/${obc}`);
+  await page.goto(`/?env=test#/shipment/${obc}`);
   await page.getByRole("button", { name: /Win · Bắt đầu làm hàng/ }).click();
   await settled(page);
   await expect(page.getByText("Làm hàng · Đang làm hàng")).toBeVisible();
   await finishTasks(page);
-  await page.locator("#eventTitle").fill("Tờ khai luồng đỏ");
+  await page.locator("#eventTitle").selectOption("Tờ khai luồng đỏ");
   await page.locator("#eventDetails").fill("TEST kiểm tra cảnh báo");
   await page.getByRole("button", { name: "Ghi sự kiện" }).click();
   await settled(page);
@@ -304,6 +311,10 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
 
   await base(page, "AOG", "HAN");
   const aog = await saveQuote(page, "AOG");
+  await page.locator("#handoff").fill("TEST bản nháp bàn giao chưa lưu");
+  await page.getByRole("button", { name: "Làm mới" }).click();
+  await settled(page, 30000);
+  await expect(page.locator("#handoff")).toHaveValue("TEST bản nháp bàn giao chưa lưu");
   await page.getByRole("button", { name: /Win · Bắt đầu làm hàng/ }).click();
   await settled(page);
   await expect(page.getByText(taskTitle).first()).toBeVisible();

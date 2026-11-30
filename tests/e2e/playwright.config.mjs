@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 export default defineConfig({
   testDir: ".",
   testMatch: "*.spec.mjs",
-  timeout: 120000,
+  timeout: 300000,
   retries: 0,
   workers: 1,
   reporter: [["list"]],

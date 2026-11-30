@@ -1,3 +1,4 @@
+import { initialFormula } from "./price.js";
 const text = (name, required = false) => ({
   name,
   text: { allowMultipleLines: false },
@@ -37,6 +38,8 @@ export const schema = {
     note("HandoffNote"),
     note("RequestText"),
     note("QuoteMessage"),
+    number("FormulaVersion"),
+    note("PriceExplanationJson"),
   ],
   CT_ShipmentEvents: [
     text("ShipmentCode"),
@@ -98,6 +101,7 @@ export const schema = {
     text("Origin"),
     text("Destination"),
     number("Rate"),
+    number("MinimumCharge"),
     text("Currency"),
     text("Unit"),
     text("Carrier"),
@@ -111,6 +115,7 @@ export const schema = {
   ],
   CT_Airports: [text("Code"), text("TimeZone"), text("Country")],
   CT_MessageTemplates: [text("TemplateKey"), text("Product"), note("Body")],
+  CT_PriceFormulas: [text("Product"), number("Version"), note("FormulaJson"), text("EditedBy"), date("EditedAt"), text("Active")],
   CT_Feedback: [
     text("Page"),
     text("Decision"),
@@ -121,6 +126,15 @@ export const schema = {
 };
 export const documents = "CT_Documents";
 export const sample = {
+  CT_PriceFormulas: ["OBC", "AOG", "NFO"].map((product) => ({
+    Title: `MẪU ${product} công thức giá v1`,
+    Product: product,
+    Version: 1,
+    FormulaJson: JSON.stringify(initialFormula(product)),
+    EditedBy: "MẪU",
+    EditedAt: new Date().toISOString(),
+    Active: "Yes",
+  })),
   CT_Settings: [
     ["Profit", "200", "USD"],
     ["TicketSafetyFactor", "1.10", "ratio"],

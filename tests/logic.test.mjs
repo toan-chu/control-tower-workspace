@@ -99,6 +99,11 @@ assert.equal(
   ).length,
   1,
 );
+assert.equal(matchingRules(
+  { Product: "OBC", Origin: "SGN", Destination: "LAX", PackagesJson: "[{}]" },
+  [{ Active: "Yes", Trigger: " TỜ KHAI  LUỒNG ĐỎ ", Product: "OBC", Route: "*", MinPackages: 0 }],
+  "tờ khai luồng đỏ",
+).length, 1);
 const laterRule = [
   {
     Active: "Yes",
@@ -131,4 +136,4 @@ assert.equal(
   ).length,
   1,
 );
-console.log("11 phép kiểm logic đạt");
+console.log("12 phép kiểm logic đạt");

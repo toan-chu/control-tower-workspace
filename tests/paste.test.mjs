@@ -5,6 +5,8 @@ const packages = parsePackageTable("Kg\tDài\tRộng\tCao\r\n12,5\t40\t30\t20\r\
 assert.equal(packages.length, 2);
 assert.equal(packages[0].kg, "12.5");
 assert.equal(packages[1].height, "10");
+for (const ambiguous of ["1,200", "1.200", "12,500"])
+  assert.throws(() => parsePackageTable(`${ambiguous}\t40\t30\t20`), /phân cách hàng nghìn/);
 assert.throws(
   () => parsePackageTable("Kg\tDài\tRộng\tCao\n5\t40\t30\t20\n0\t10\t10\t10"),
   /Dòng 3: Kg phải lớn hơn 0/,
@@ -32,4 +34,4 @@ assert.throws(
   () => parsePackageTable(Array.from({ length: 101 }, () => "1\t1\t1\t1").join("\n")),
   /tối đa 100 dòng/,
 );
-console.log("10 phép kiểm dán bảng đạt");
+console.log("13 phép kiểm dán bảng đạt");
