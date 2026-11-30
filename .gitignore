@@ -1,0 +1,4 @@
+azure-msal-browser-*.tgz
+.local/
+__pycache__/
+.pytest_cache/
