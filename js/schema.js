@@ -35,6 +35,8 @@ export const schema = {
     date("DeliveredAt"),
     date("CreatedAt"),
     note("HandoffNote"),
+    note("RequestText"),
+    note("QuoteMessage"),
   ],
   CT_ShipmentEvents: [
     text("ShipmentCode"),
@@ -234,13 +236,25 @@ export const sample = {
       Title: "MẪU Báo giá",
       TemplateKey: "quote",
       Product: "*",
-      Body: "Báo giá {code}: {origin} → {destination}, {price} USD. Phương án {option}. Vui lòng xác nhận.",
+      Body: "Báo giá {code}: {origin} → {destination}, {price} {currency}. Phương án {option}. Vui lòng xác nhận.",
     },
     {
       Title: "MẪU Cập nhật",
       TemplateKey: "update",
       Product: "*",
       Body: "Cập nhật lô {code}: {milestone}. Dự kiến {deadline}.",
+    },
+    {
+      Title: "MẪU Follow-up",
+      TemplateKey: "followup",
+      Product: "*",
+      Body: "Chào {customer}, Trustana xin hỏi phản hồi về báo giá lô {code} ({origin} → {destination}). Xin cảm ơn.",
+    },
+    {
+      Title: "MẪU Delivered",
+      TemplateKey: "delivered",
+      Product: "*",
+      Body: "Lô {code} đã giao hàng. POD đã lưu trong hồ sơ lô. Cảm ơn quý khách.",
     },
   ],
 };

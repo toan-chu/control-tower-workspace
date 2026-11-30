@@ -68,6 +68,22 @@ assert.equal(options[0].number, "VN2");
 assert.equal(options[0].excess, 84);
 assert.equal(options[0].price, 1224);
 assert.equal(
+  quoteObc(
+    { ...input, readyUtc: "2026-11-30T02:00:00Z" },
+    [{ Airline: "VN", Cabin: "Economy", IncludedKg: 23, ExcessPerKg: 12, Currency: "USD" }],
+    (key) => ({ TicketSafetyFactor: 1.1, Profit: 200, FlyerDailyCharge: 200, FirstMile: 50, LastMile: 50, TransitMinHours: 3, USImportTransitMinHours: 6 })[key],
+  ).length,
+  0,
+);
+assert.equal(
+  quoteObc(
+    { ...input, deadlineUtc: "2026-11-30T10:00:00Z" },
+    [{ Airline: "VN", Cabin: "Economy", IncludedKg: 23, ExcessPerKg: 12, Currency: "USD" }],
+    (key) => ({ TicketSafetyFactor: 1.1, Profit: 200, FlyerDailyCharge: 200, FirstMile: 50, LastMile: 50, TransitMinHours: 3, USImportTransitMinHours: 6 })[key],
+  ).length,
+  0,
+);
+assert.equal(
   matchingRules(
     { Product: "OBC", Origin: "SGN", Destination: "LAX", PackagesJson: "[{}]" },
     [
@@ -115,4 +131,4 @@ assert.equal(
   ).length,
   1,
 );
-console.log("9 phép kiểm logic đạt");
+console.log("11 phép kiểm logic đạt");

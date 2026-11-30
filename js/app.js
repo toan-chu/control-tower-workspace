@@ -18,6 +18,12 @@ import {
   localTime,
   toUtc,
 } from "./logic.js";
+import {
+  parsePackageTable,
+  parseFlightTable,
+  packageTemplate,
+  flightTemplate,
+} from "./paste.js";
 
 const root = document.querySelector("#root");
 root.setAttribute("aria-busy", "false");
@@ -224,14 +230,16 @@ function shipmentsView() {
         `<section class="panel"><h3>Bàn giao ca đêm</h3>${list.map((x) => `<p><a href="#/shipment/${encodeURIComponent(x.Code)}">${esc(x.Code)}</a> · ${esc(x.NextMilestone || x.Status)} · ${dateText(x.NextDeadline)}<br>${esc(x.HandoffNote || "Chưa có ghi chú bàn giao")}</p>`).join("") || "<p>Không có lô đang chạy.</p>"}</section>`,
       );
 }
-const packageRow = () =>
-  `<div class="grid three package-row">${field("Kg", "kg", "number", "", true, 'min="0.01" step="0.01"')}${field("Dài (cm)", "length", "number", "", true, 'min="1"')}${field("Rộng (cm)", "width", "number", "", true, 'min="1"')}${field("Cao (cm)", "height", "number", "", true, 'min="1"')}</div>`;
-const flightRow = () =>
-  `<div class="panel flight-row"><div class="grid three">${field("Hãng (mã IATA)", "airline", "text", "", true)}${field("Số hiệu", "number", "text", "", true)}${select("Hạng vé", "cabin", ["Economy", "Premium Economy", "Business"])}${field("Giờ bay địa phương", "departure", "datetime-local", "", true)}${field("Giờ đến địa phương", "arrival", "datetime-local", "", true)}${field("Transit (giờ, 0 nếu bay thẳng)", "transitHours", "number", "0", false, 'min="0" step="0.5"')}${field("Giá vé (USD)", "ticket", "number", "", true, 'min="0" step="0.01"')}<label class="field">Self-transfer <input type="checkbox" name="selfTransfer" style="width:24px;height:24px"></label></div></div>`;
+const packageRow = (item = {}) =>
+  `<div class="grid three package-row">${field("Kg", "kg", "number", item.kg, true, 'min="0.01" step="0.01"')}${field("Dài (cm)", "length", "number", item.length, true, 'min="0.01" step="0.01"')}${field("Rộng (cm)", "width", "number", item.width, true, 'min="0.01" step="0.01"')}${field("Cao (cm)", "height", "number", item.height, true, 'min="0.01" step="0.01"')}</div>`;
+const flightRow = (item = {}) =>
+  `<div class="panel flight-row"><div class="grid three">${field("Hãng (mã IATA)", "airline", "text", item.airline, true)}${field("Số hiệu", "number", "text", item.number, true)}${select("Hạng vé", "cabin", ["Economy", "Premium Economy", "Business"], item.cabin)}${field("Giờ bay địa phương", "departure", "datetime-local", item.departure, true)}${field("Giờ đến địa phương", "arrival", "datetime-local", item.arrival, true)}${field("Transit (giờ, 0 nếu bay thẳng)", "transitHours", "number", item.transitHours ?? "0", false, 'min="0" step="0.01"')}${field("Giá vé (USD)", "ticket", "number", item.ticket, true, 'min="0" step="0.01"')}<label class="field">Self-transfer <input type="checkbox" name="selfTransfer" ${item.selfTransfer ? "checked" : ""} style="width:24px;height:24px"></label></div></div>`;
+const pasteArea = (kind, columns) =>
+  `<details class="paste-area"><summary>Dán bảng ${kind === "packages" ? "kiện" : "chuyến bay"} từ Excel</summary><p class="muted">Copy các cột theo thứ tự: ${columns}. Có thể dán cả dòng tiêu đề. Xem trước rồi bấm áp dụng; bảng lỗi sẽ không thay form đang nhập.</p><textarea data-paste-table="${kind}" rows="5" aria-label="Bảng ${kind === "packages" ? "kiện" : "chuyến bay"} từ Excel" placeholder="Dán các ô Excel vào đây"></textarea><p class="paste-preview" data-paste-preview="${kind}" aria-live="polite">Chưa có bảng để xem trước.</p><div class="actions">${button("Dùng bảng " + (kind === "packages" ? "kiện" : "chuyến bay"), `apply-${kind}`)}${button("Copy mẫu cột", `copy-template-${kind}`, "ghost")}</div></details>`;
 function newView() {
   const product = document.querySelector("#product")?.value || "OBC";
   shell(
-    `<div class="page-title"><h2>Yêu cầu mới</h2></div><form id="new-form"><section class="panel"><h3>Thông tin lô</h3><div class="grid three">${select("Sản phẩm", "product", ["OBC", "AOG", "NFO"], product)}${field("Điểm đi (IATA)", "origin", "text", "", true, 'maxlength="3"')}${field("Điểm đến (IATA)", "destination", "text", "", true, 'maxlength="3"')}${field("Tên khách hàng", "customer", "text", "", true)}${field("Liên hệ khách", "contact", "text", "", true)}${select("Chiều hàng", "direction", ["Export", "Import", "Import US"])}${field("Giờ hàng sẵn sàng", "ready", "datetime-local", "", true)}${field("Deadline giao", "deadline", "datetime-local", "", true)}</div></section><section class="panel"><h3>Kiện hàng</h3><div id="packages">${packageRow()}</div><div class="actions">${button("+ Thêm kiện", "add-package", "ghost")}</div></section><section class="panel" id="obc-section" ${product !== "OBC" ? "hidden" : ""}><h3>Chuyến bay ứng viên</h3><p class="muted">Dán thông tin chuyến từ nguồn OPS đã kiểm tra. Chuyến transit ngắn và self-transfer sẽ bị loại.</p><div id="flights">${flightRow()}</div><div class="actions">${button("+ Thêm chuyến", "add-flight", "ghost")}</div></section><section class="panel"><h3>Chi phí và phương án</h3><div id="rate-result"></div><div id="quote-result"></div><div class="actions">${button("Tính phương án", "calculate")}</div></section></form>`,
+    `<div class="page-title"><h2>Yêu cầu mới</h2></div><form id="new-form"><section class="panel"><h3>Thông tin lô</h3><div class="grid three">${select("Sản phẩm", "product", ["OBC", "AOG", "NFO"], product)}${field("Điểm đi (IATA)", "origin", "text", "", true, 'maxlength="3"')}${field("Điểm đến (IATA)", "destination", "text", "", true, 'maxlength="3"')}${field("Tên khách hàng", "customer", "text", "", true)}${field("Liên hệ khách", "contact", "text", "", true)}${select("Chiều hàng", "direction", ["Export", "Import", "Import US"])}${field("Giờ hàng sẵn sàng", "ready", "datetime-local", "", true)}${field("Deadline giao", "deadline", "datetime-local", "", true)}<div class="field wide"><label for="requestText">Yêu cầu gốc · ghi tự do</label><textarea id="requestText" name="requestText" rows="5" placeholder="Dán nguyên văn email, WhatsApp hoặc ghi chú khách gửi"></textarea></div></div></section><section class="panel"><h3>Kiện hàng</h3>${pasteArea("packages", "Kg · Dài · Rộng · Cao")}<div id="packages">${packageRow()}</div><div class="actions">${button("+ Thêm kiện", "add-package", "ghost")}</div></section><section class="panel" id="obc-section" ${product !== "OBC" ? "hidden" : ""}><h3>Chuyến bay ứng viên</h3><p class="muted">Chuyến transit ngắn và self-transfer sẽ bị loại. Giờ bay/đến là giờ địa phương của sân bay.</p>${pasteArea("flights", "Hãng · Số hiệu · Hạng vé · Bay · Đến · Transit giờ · Vé USD · Self-transfer")}<div id="flights">${flightRow()}</div><div class="actions">${button("+ Thêm chuyến", "add-flight", "ghost")}</div></section><section class="panel"><h3>Chi phí và phương án</h3><div id="rate-result"></div><div id="quote-result"></div><div class="actions">${button("Tính phương án", "calculate")}</div></section></form>`,
     "Yêu cầu mới",
   );
 }
@@ -249,6 +257,36 @@ function collectRows(selector, fields) {
       ]),
     ),
   );
+}
+function pastedRows(kind) {
+  const text = document.querySelector(`[data-paste-table="${kind}"]`)?.value;
+  return kind === "packages" ? parsePackageTable(text) : parseFlightTable(text);
+}
+function previewPaste(kind) {
+  const preview = document.querySelector(`[data-paste-preview="${kind}"]`);
+  if (!preview) return;
+  try {
+    const result = pastedRows(kind);
+    preview.textContent = `${result.length} dòng hợp lệ. Bấm “Dùng bảng” để thay các dòng đang nhập.`;
+    preview.classList.remove("invalid");
+  } catch (error) {
+    preview.textContent = error.message;
+    preview.classList.add("invalid");
+  }
+}
+function applyPaste(kind) {
+  const result = pastedRows(kind);
+  document.querySelector(kind === "packages" ? "#packages" : "#flights").innerHTML =
+    result.map(kind === "packages" ? packageRow : flightRow).join("");
+  invalidateQuote();
+  notify(`Đã đưa ${result.length} ${kind === "packages" ? "kiện" : "chuyến"} vào form.`);
+}
+function invalidateQuote() {
+  if (!document.querySelector("#new-form")) return;
+  document.querySelector("#quote-result").innerHTML = "";
+  draft = null;
+  chosen = null;
+  latestQuote = [];
 }
 function validateNew() {
   const form = document.querySelector("#new-form");
@@ -293,6 +331,8 @@ function calculate() {
     latestQuote = quoteObc(
       {
         ...input,
+        readyUtc: toUtc(input.ready, "Asia/Ho_Chi_Minh"),
+        deadlineUtc: toUtc(input.deadline, "Asia/Ho_Chi_Minh"),
         flights: input.flights.map((f) => ({
           ...f,
           departure: toUtc(
@@ -311,9 +351,9 @@ function calculate() {
     );
     if (!latestQuote.length)
       throw new Error(
-        "Không có chuyến hợp lệ hoặc thiếu chính sách hành lý. Kiểm tra transit, self-transfer và CT_BaggagePolicy.",
+        "Không có chuyến hợp lệ hoặc thiếu chính sách hành lý. Kiểm tra giờ ready/deadline, transit, self-transfer và CT_BaggagePolicy.",
       );
-    output.innerHTML = `<h3>3 phương án phù hợp nhất</h3>${latestQuote.map((x) => `<div class="option" data-option="${x.option}"><h4>Phương án ${x.option} · ${esc(x.airline)} ${esc(x.number)}</h4><div class="option-price">${money(x.price)} USD</div><p>${esc(x.reason)} · ${esc(x.warning)}</p><p class="muted">First Mile ${money(x.first)} + Vé ${money(x.ticket)} + Excess ${money(x.excess)} + Flyer ${money(x.flyer)} + Profit ${money(x.profit)} + Last Mile ${money(x.last)}</p>${button("Chọn phương án " + x.option, "choose-option", "ghost")}</div>`).join("")}`;
+    output.innerHTML = `<h3>3 phương án phù hợp nhất</h3>${latestQuote.map((x) => `<div class="option" data-option="${x.option}"><h4>Phương án ${x.option} · ${esc(x.airline)} ${esc(x.number)}</h4><div class="option-price">${money(x.price)} USD</div><p>${esc(x.reason)} · ${esc(x.warning)}</p><p class="muted">First Mile ${money(x.first)} + Vé ${money(x.ticket)} + Excess ${money(x.excess)} + Flyer ${money(x.flyer)} + Profit ${money(x.profit)} + Last Mile ${money(x.last)}</p>${button("Chọn phương án " + x.option, "choose-option", "ghost")}</div>`).join("")}<div class="actions">${button("Copy bảng phương án", "copy-option-table", "ghost")}</div>`;
   } else {
     const rate = routeRate(
       input.product,
@@ -332,28 +372,53 @@ function calculate() {
       },
     ];
     chosen = latestQuote[0];
-    output.innerHTML = `<div class="option selected"><h4>Cước tham chiếu ${esc(input.product)}</h4><div class="option-price">${money(rate.Rate)} ${esc(rate.Currency)}</div><p>${esc(chosen.warning)}</p></div>`;
+    output.innerHTML = `<div class="option selected"><h4>Cước tham chiếu ${esc(input.product)}</h4><div class="option-price">${money(rate.Rate)} ${esc(rate.Currency)}</div><p>${esc(chosen.warning)}</p></div><div class="actions">${button("Copy bảng phương án", "copy-option-table", "ghost")}</div>`;
     showMessage(quoteMessage(), true);
   }
 }
+function optionsTsv() {
+  const clean = (value) => String(value ?? "").replace(/[\t\r\n]+/g, " ");
+  return [
+    "Phương án\tHãng\tChuyến\tGiá\tTiền tệ\tLý do\tCảnh báo",
+    ...latestQuote.map((item) =>
+      [
+        item.option,
+        item.airline || item.rate?.Carrier,
+        item.number,
+        item.price,
+        item.rate?.Currency || "USD",
+        item.reason,
+        item.warning,
+      ].map(clean).join("\t"),
+    ),
+  ].join("\n");
+}
 function template(key, shipment, option) {
+  const fallback = {
+    quote: "Báo giá {code}: {origin} → {destination}, {price} {currency}. Phương án {option}.",
+    update: "Cập nhật lô {code}: {milestone}. Dự kiến {deadline}.",
+    delivered: "Lô {code} đã giao hàng. POD đã lưu trong hồ sơ lô. Cảm ơn quý khách.",
+    followup: "Chào {customer}, Trustana xin hỏi phản hồi về báo giá lô {code} ({origin} → {destination}). Xin cảm ơn.",
+  };
   const raw =
     rows("CT_MessageTemplates").find(
       (x) =>
         x.TemplateKey === key &&
         (x.Product === "*" || x.Product === shipment.Product),
-    )?.Body ||
-    (key === "quote"
-      ? "Báo giá {code}: {origin} → {destination}, {price} USD. Phương án {option}."
-      : "Cập nhật lô {code}: {milestone}. Dự kiến {deadline}.");
-  return raw.replace(
+    )?.Body || fallback[key] || "";
+  const body = key === "quote"
+    ? raw.replace(/\{price\}\s*USD\b/, "{price} {currency}")
+    : raw;
+  return body.replace(
     /\{(\w+)\}/g,
     (_, x) =>
       ({
         code: shipment.Code,
+        customer: shipment.Customer,
         origin: shipment.Origin,
         destination: shipment.Destination,
         price: money(option?.price),
+        currency: option?.rate?.Currency || "USD",
         option: option?.option,
         milestone: shipment.NextMilestone || shipment.Status,
         deadline: dateText(shipment.NextDeadline),
@@ -378,11 +443,13 @@ function showMessage(message, save = false) {
   const out = document.querySelector("#quote-result");
   out.insertAdjacentHTML(
     "beforeend",
-    `<div class="panel"><h3>Tin nhắn gửi khách</h3><textarea id="customer-message" rows="4" style="width:100%">${esc(message)}</textarea><div class="actions">${button("Copy", "copy-message")}${navigator.share ? button("Chia sẻ", "share-message", "ghost") : ""}${save ? button("Lưu lô · Chờ khách phản hồi", "save-shipment") : ""}</div></div>`,
+    `<div class="panel"><h3>Tin báo giá để gửi khách</h3><textarea id="customer-message" class="message-draft" rows="4">${esc(message)}</textarea><p class="muted">Có thể sửa lời nhắn trước khi copy. Nội dung này sẽ được lưu cùng lô.</p><div class="actions">${button("Copy", "copy-message")}${navigator.share ? button("Chia sẻ", "share-message", "ghost") : ""}${save ? button("Lưu lô · Chờ khách phản hồi", "save-shipment") : ""}</div></div>`,
   );
 }
 async function saveShipment() {
   if (!draft || !chosen) throw new Error("Cần tính và chọn phương án.");
+  const quoteText = document.querySelector("#customer-message")?.value.trim();
+  if (!quoteText) throw new Error("Cần có tin báo giá trước khi lưu lô.");
   const code = nextCode(draft.product, rows("CT_Shipments"));
   const shipment = await add("CT_Shipments", {
     Title: draft.customer.startsWith("TEST") ? `TEST ${code}` : code,
@@ -405,6 +472,8 @@ async function saveShipment() {
     Customer: draft.customer,
     CustomerContact: draft.contact,
     CreatedAt: new Date().toISOString(),
+    RequestText: draft.requestText,
+    QuoteMessage: quoteText,
   });
   await event(code, "Created", `Tạo lô ${code}`, "Tạo báo giá");
   draft = null;
@@ -416,6 +485,23 @@ function activeShipment() {
   return rows("CT_Shipments").find(
     (x) => x.Code === decodeURIComponent(route().split("/")[2] || ""),
   );
+}
+function handoffText(x) {
+  const pendingTasks = rows("CT_Tasks").filter(
+    (task) => task.ShipmentCode === x.Code && task.Status !== "Done",
+  );
+  const unreadAlerts = rows("CT_ShipmentEvents").filter(
+    (item) => item.ShipmentCode === x.Code && item.EventType === "Alert" && !item.AcknowledgedAt,
+  );
+  return [
+    `Bàn giao ca · ${x.Code} · ${x.Product}`,
+    `${x.Origin} → ${x.Destination} · ${x.Stage} · ${x.Status}`,
+    x.Stage === "Đã đóng"
+      ? "Mốc kế tiếp: không còn · đã đóng lô"
+      : `Mốc kế tiếp: ${x.NextMilestone || "Chưa có"} · ${dateText(x.NextDeadline)}`,
+    `Việc đang mở: ${pendingTasks.length} · Cảnh báo chưa đọc: ${unreadAlerts.length}`,
+    x.HandoffNote ? `Ghi chú OPS: ${x.HandoffNote}` : "",
+  ].filter(Boolean).join("\n");
 }
 function ensureNoAlert(code) {
   if (
@@ -433,6 +519,37 @@ function titleForShipment(code, title) {
     ? title.startsWith("TEST ") ? title : `TEST ${title}`
     : title;
 }
+function eventDetailsForDisplay(item) {
+  if (item.EventType !== "Edit") return item.Details;
+  let history;
+  try {
+    history = JSON.parse(item.Details);
+  } catch {
+    return item.Details;
+  }
+  const names = {
+    Owner: "người phụ trách",
+    Customer: "tên khách",
+    CustomerContact: "liên hệ khách",
+    NextMilestone: "mốc kế tiếp",
+    NextDeadline: "deadline mốc",
+    Deadline: "deadline giao",
+    HandoffNote: "bàn giao ca",
+    RequestText: "yêu cầu gốc",
+  };
+  const changed = Object.entries(history.after || {})
+    .filter(([key, value]) => {
+      const previous = history.before?.[key];
+      if (["NextDeadline", "Deadline"].includes(key) && value && previous) {
+        try {
+          return new Date(previous).getTime() !== new Date(toUtc(value, "Asia/Ho_Chi_Minh")).getTime();
+        } catch { /* Compare original text below. */ }
+      }
+      return String(previous ?? "") !== String(value ?? "");
+    })
+    .map(([key]) => names[key] || key);
+  return changed.length ? `Đã sửa: ${changed.join(", ")}.` : "Đã kiểm tra thông tin lô.";
+}
 function detailView(code) {
   const x = rows("CT_Shipments").find((s) => s.Code === code);
   if (!x) {
@@ -443,7 +560,9 @@ function detailView(code) {
     return;
   }
   const tasks = rows("CT_Tasks").filter((t) => t.ShipmentCode === code),
-    events = rows("CT_ShipmentEvents").filter((e) => e.ShipmentCode === code);
+    events = rows("CT_ShipmentEvents")
+      .filter((e) => e.ShipmentCode === code)
+      .map((e) => ({ ...e, Details: eventDetailsForDisplay(e) }));
   const pendingAlert = events.find(
     (e) => e.EventType === "Alert" && !e.AcknowledgedAt,
   );
@@ -467,11 +586,27 @@ function detailView(code) {
     }`,
     `Lô ${code}`,
   );
+  const infoActions = document.querySelector('.content [data-action="copy-update"]')?.parentElement;
+  if (x.Stage === "Đã đóng") {
+    const milestone = infoActions?.closest("section")?.querySelectorAll(":scope > p")[2];
+    if (milestone) milestone.textContent = "Mốc kế tiếp: không còn (đã đóng lô).";
+  }
+  infoActions?.insertAdjacentHTML(
+    "beforebegin",
+    `<div class="field"><label for="update-message">Tin cập nhật cho khách · có thể sửa trước khi copy</label><textarea id="update-message" class="message-draft" rows="4">${esc(template(x.Stage === "Đã đóng" ? "delivered" : "update", x))}</textarea><p class="muted">Copy hoặc chia sẻ chỉ chuẩn bị nội dung, chưa ghi nhận là đã gửi.</p></div>`,
+  );
+  infoActions?.insertAdjacentHTML("beforeend", button("Copy bàn giao ca", "copy-handoff", "ghost"));
+  const editSection = document.querySelector("#edit-form")?.closest("section");
+  if (x.RequestText || x.QuoteMessage)
+    editSection?.insertAdjacentHTML(
+      "beforebegin",
+      `${x.RequestText ? `<section class="panel"><h3>Yêu cầu gốc</h3><pre class="original-text">${esc(x.RequestText)}</pre>${button("Copy yêu cầu gốc", "copy-request", "ghost")}</section>` : ""}${x.QuoteMessage ? `<section class="panel"><h3>Tin báo giá đã lưu</h3><pre class="original-text">${esc(x.QuoteMessage)}</pre>${button("Copy báo giá", "copy-saved-quote", "ghost")}</section>` : ""}`,
+    );
   document
     .querySelector("#edit-form .grid")
     ?.insertAdjacentHTML(
       "beforeend",
-      `<div class="field wide"><label for="handoff">Bàn giao ca · việc ca sau cần biết</label><textarea id="handoff" name="handoff">${esc(x.HandoffNote)}</textarea></div>`,
+      `<div class="field wide"><label for="handoff">Bàn giao ca · việc ca sau cần biết</label><textarea id="handoff" name="handoff">${esc(x.HandoffNote)}</textarea></div><div class="field wide"><label for="requestText">Yêu cầu gốc · ghi tự do</label><textarea id="requestText" name="requestText" rows="5">${esc(x.RequestText)}</textarea></div>`,
     );
   const deliver = document.querySelector('[data-action="deliver"]');
   if (deliver)
@@ -481,6 +616,13 @@ function detailView(code) {
       !x.PODUrl ||
       tasks.some((t) => t.Status !== "Done") ||
       x.Stage === "Đã đóng";
+  if (x.Stage === "Đã đóng") {
+    editSection?.remove();
+    document.querySelector("#flight-form")?.replaceWith(document.createTextNode("Lô đã đóng. Giờ chuyến bay được giữ để tra cứu."));
+    document.querySelector("#event-form")?.remove();
+    document.querySelectorAll('[data-action="complete-task"], input[data-upload-task]')
+      .forEach((control) => (control.closest("label") || control).remove());
+  }
 }
 async function event(code, type, title, details) {
   return add("CT_ShipmentEvents", {
@@ -529,6 +671,7 @@ async function saveEdit(form) {
   if (!form.reportValidity()) return;
   const x = activeShipment(),
     v = values(form);
+  if (x.Stage === "Đã đóng") throw new Error("Lô đã đóng, không thể sửa thông tin.");
   const before = {
     Owner: x.Owner,
     Customer: x.Customer,
@@ -537,6 +680,7 @@ async function saveEdit(form) {
     NextDeadline: x.NextDeadline,
     Deadline: x.Deadline,
     HandoffNote: x.HandoffNote,
+    RequestText: x.RequestText,
   };
   await update("CT_Shipments", x.id, {
     Owner: v.owner,
@@ -546,6 +690,7 @@ async function saveEdit(form) {
     NextDeadline: toUtc(v.nextDeadline, "Asia/Ho_Chi_Minh"),
     Deadline: toUtc(v.deadline, "Asia/Ho_Chi_Minh"),
     HandoffNote: v.handoff,
+    RequestText: v.requestText,
   });
   await event(
     x.Code,
@@ -561,6 +706,7 @@ async function saveEdit(form) {
         NextDeadline: v.nextDeadline,
         Deadline: v.deadline,
         HandoffNote: v.handoff,
+        RequestText: v.requestText,
       },
     }),
   );
@@ -570,6 +716,7 @@ async function saveFlight(form) {
   if (!form.reportValidity()) return;
   const x = activeShipment(),
     v = values(form);
+  if (x.Stage === "Đã đóng") throw new Error("Lô đã đóng, không thể đổi chuyến bay.");
   ensureNoAlert(x.Code);
   if (
     rows("CT_Tasks").some(
@@ -606,6 +753,7 @@ async function saveEvent(form) {
   const x = activeShipment(),
     v = values(form),
     matching = matchingRules(x, rows("CT_Rules"), v.eventTitle);
+  if (x.Stage === "Đã đóng") throw new Error("Lô đã đóng, hãy ghi case nếu cần rút kinh nghiệm.");
   await event(x.Code, "Event", v.eventTitle, v.eventDetails);
   for (const r of matching)
     await event(x.Code, "Alert", v.eventTitle, r.Message);
@@ -645,7 +793,7 @@ function followupView() {
     (x) => x.Status === "Chờ khách phản hồi",
   );
   shell(
-    `<div class="page-title"><h2>Follow-up</h2></div><section class="panel">${list.map((x) => `<div class="task"><div><a href="#/shipment/${esc(x.Code)}">${esc(x.Code)}</a> · ${esc(x.Customer)} · chờ ${Math.max(0, Math.round((Date.now() - new Date(x.CreatedAt || x.ReadyAt)) / 3600000))} giờ</div><select data-followup="${x.id}"><option value="">Ghi phản hồi</option><option>Đồng ý</option><option>Từ chối</option><option>Hỏi lại</option></select></div>`).join("") || "<p>Không có lô đang chờ.</p>"}</section>`,
+    `<div class="page-title"><h2>Follow-up</h2></div><section class="panel">${list.map((x) => `<div class="task"><div><a href="#/shipment/${esc(x.Code)}">${esc(x.Code)}</a> · ${esc(x.Customer)} · chờ ${Math.max(0, Math.round((Date.now() - new Date(x.CreatedAt || x.ReadyAt)) / 3600000))} giờ</div><div class="actions"><button type="button" data-action="copy-followup" data-id="${esc(x.id)}">Copy tin nhắc khách</button>${navigator.share ? `<button type="button" class="ghost" data-action="share-followup" data-id="${esc(x.id)}">Chia sẻ</button>` : ""}<select data-followup="${x.id}" aria-label="Ghi phản hồi ${esc(x.Code)}"><option value="">Ghi phản hồi</option><option>Đồng ý</option><option>Từ chối</option><option>Hỏi lại</option></select></div></div>`).join("") || "<p>Không có lô đang chờ.</p>"}</section>`,
     "Follow-up",
   );
 }
@@ -754,15 +902,22 @@ document.addEventListener("click", async (e) => {
       });
       notify("Đã nạp dữ liệu mẫu vào các list trống.");
       render();
-    } else if (action === "add-package")
+    } else if (action === "add-package") {
       document
         .querySelector("#packages")
         .insertAdjacentHTML("beforeend", packageRow());
-    else if (action === "add-flight")
+      invalidateQuote();
+    } else if (action === "add-flight") {
       document
         .querySelector("#flights")
         .insertAdjacentHTML("beforeend", flightRow());
-    else if (action === "calculate") calculate();
+      invalidateQuote();
+    } else if (action === "apply-packages") applyPaste("packages");
+    else if (action === "apply-flights") applyPaste("flights");
+    else if (action === "copy-template-packages" || action === "copy-template-flights") {
+      await navigator.clipboard.writeText(action.endsWith("packages") ? packageTemplate : flightTemplate);
+      notify("Đã copy mẫu cột để dán vào Excel.");
+    } else if (action === "calculate") calculate();
     else if (action === "choose-option") {
       chosen = latestQuote.find(
         (x) => x.option === target.closest("[data-option]")?.dataset.option,
@@ -779,6 +934,9 @@ document.addEventListener("click", async (e) => {
         document.querySelector("#customer-message").value,
       );
       notify("Đã copy tin nhắn.");
+    } else if (action === "copy-option-table") {
+      await navigator.clipboard.writeText(optionsTsv());
+      notify("Đã copy bảng phương án để dán vào Excel.");
     } else if (action === "share-message")
       await navigator.share({
         text: document.querySelector("#customer-message").value,
@@ -788,6 +946,8 @@ document.addEventListener("click", async (e) => {
     else if (action === "approve-case") await approveCase(target.dataset.id);
     else if (action === "complete-task") {
       const task = rows("CT_Tasks").find((x) => x.id === target.dataset.id);
+      if (rows("CT_Shipments").find((x) => x.Code === task.ShipmentCode)?.Stage === "Đã đóng")
+        throw new Error("Lô đã đóng, không thể sửa việc.");
       ensureNoAlert(task.ShipmentCode);
       if (task.EvidenceRequired === "Yes" && !task.EvidenceUrl)
         throw new Error("Task này cần bằng chứng trước khi hoàn thành.");
@@ -803,11 +963,28 @@ document.addEventListener("click", async (e) => {
       });
       notify("Đã ghi nhận cảnh báo.");
     } else if (action === "copy-update") {
-      await navigator.clipboard.writeText(template("update", activeShipment()));
+      await navigator.clipboard.writeText(document.querySelector("#update-message").value);
       notify("Đã copy tin cập nhật.");
     } else if (action === "share-update")
-      await navigator.share({ text: template("update", activeShipment()) });
-    else if (action === "deliver") await deliver(activeShipment());
+      await navigator.share({ text: document.querySelector("#update-message").value });
+    else if (action === "copy-request") {
+      await navigator.clipboard.writeText(activeShipment().RequestText);
+      notify("Đã copy yêu cầu gốc.");
+    } else if (action === "copy-saved-quote") {
+      await navigator.clipboard.writeText(activeShipment().QuoteMessage);
+      notify("Đã copy báo giá đã lưu.");
+    } else if (action === "copy-handoff") {
+      await navigator.clipboard.writeText(handoffText(activeShipment()));
+      notify("Đã copy tóm tắt bàn giao ca.");
+    } else if (action === "copy-followup" || action === "share-followup") {
+      const shipment = rows("CT_Shipments").find((item) => item.id === target.dataset.id);
+      if (!shipment) throw new Error("Không tìm thấy lô đang chờ phản hồi.");
+      const message = template("followup", shipment);
+      if (action === "copy-followup") {
+        await navigator.clipboard.writeText(message);
+        notify("Đã copy tin nhắc khách.");
+      } else await navigator.share({ text: message });
+    } else if (action === "deliver") await deliver(activeShipment());
     else if (action === "export-feedback") {
       const columns = ["Page", "Decision", "Comment", "Actor", "CreatedAt"];
       const csv = [
@@ -906,8 +1083,7 @@ document.addEventListener("change", async (e) => {
       document
         .querySelectorAll("#obc-section input, #obc-section select")
         .forEach((el) => (el.disabled = !obc));
-      document.querySelector("#quote-result").innerHTML = "";
-      chosen = null;
+      invalidateQuote();
     } else if (input.name?.startsWith("filter") || input.name === "night") {
       const params = new URLSearchParams();
       params.set(
@@ -925,6 +1101,7 @@ document.addEventListener("change", async (e) => {
     } else if (input.dataset.uploadTask) {
       const x = activeShipment(),
         file = input.files?.[0];
+      if (x.Stage === "Đã đóng") throw new Error("Lô đã đóng, không thể tải bằng chứng mới.");
       if (!file) return;
       const url = await upload(x.Code, file);
       await update("CT_Tasks", input.dataset.uploadTask, { EvidenceUrl: url });
@@ -932,6 +1109,7 @@ document.addEventListener("change", async (e) => {
     } else if (input.id === "pod-file") {
       const x = activeShipment(),
         file = input.files?.[0];
+      if (x.Stage === "Đã đóng") throw new Error("Lô đã đóng, không thể thay POD.");
       if (!file) return;
       const url = await upload(x.Code, file);
       await update("CT_Shipments", x.id, { PODUrl: url });
@@ -947,7 +1125,8 @@ document.addEventListener("change", async (e) => {
           Status: input.value === "Đồng ý" ? "Khách đồng ý" : "Khách từ chối",
         });
       notify("Đã ghi phản hồi.");
-    }
+    } else if (input.closest("#new-form") && input.id !== "customer-message")
+      invalidateQuote();
   } catch (error) {
     fail(error);
   } finally {
@@ -955,6 +1134,9 @@ document.addEventListener("change", async (e) => {
   }
 });
 document.addEventListener("input", (e) => {
+  if (e.target.dataset.pasteTable) previewPaste(e.target.dataset.pasteTable);
+  if (e.target.closest("#new-form") && e.target.id !== "customer-message")
+    invalidateQuote();
   if (e.target.id === "case-search") {
     const query = e.target.value.toLowerCase();
     document

@@ -225,6 +225,55 @@ footer {
 .panel h3 {
   margin: 0 0 16px;
 }
+.paste-area {
+  border: 1px solid #ded7e4;
+  border-radius: 12px;
+  padding: 0 14px 14px;
+  margin-bottom: 18px;
+  background: #faf9fb;
+}
+.paste-area summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #4d148c;
+  font-weight: 700;
+  cursor: pointer;
+}
+.paste-area summary::before {
+  content: "▸";
+  margin-right: 8px;
+}
+.paste-area[open] summary::before {
+  content: "▾";
+}
+.paste-area textarea,
+.message-draft {
+  width: 100%;
+  min-height: 112px;
+  padding: 11px;
+  border: 1px solid #bfb5c4;
+  border-radius: 9px;
+  color: #241d2b;
+  background: white;
+  resize: vertical;
+}
+.paste-preview {
+  white-space: pre-line;
+  color: #1d7a4d;
+  font-size: 13px;
+}
+.paste-preview.invalid {
+  color: #a5251c;
+}
+.original-text {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  border-radius: 9px;
+  background: #faf9fb;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

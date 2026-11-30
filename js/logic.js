@@ -74,6 +74,10 @@ export function quoteObc(input, policies, settings) {
   return input.flights
     .map((flight, index) => {
       if (new Date(flight.arrival) <= new Date(flight.departure)) return null;
+      if (input.readyUtc && new Date(flight.departure) < new Date(input.readyUtc))
+        return null;
+      if (input.deadlineUtc && new Date(flight.arrival) > new Date(input.deadlineUtc))
+        return null;
       const transit = Number(flight.transitHours || 0);
       const minTransit = settings(
         input.direction === "Import US"

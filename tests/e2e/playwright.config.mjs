@@ -13,6 +13,7 @@ export default defineConfig({
     browserName: "chromium",
     channel: "msedge",
     storageState: resolve(import.meta.dirname, "../../.local/auth.json"),
+    permissions: ["clipboard-read", "clipboard-write"],
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
   },

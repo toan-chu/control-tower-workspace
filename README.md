@@ -35,7 +35,9 @@ Yêu cầu → Báo giá → Chờ khách → Win → Làm hàng → Giao hàng 
 - Chưa đăng nhập chỉ hiện nút đăng nhập. Sau khi vào, mở **Khởi tạo**, bấm **Kiểm tra và khởi tạo**. Thao tác chỉ thêm list/cột thiếu, không đụng `AOG_`.
 - **Nạp dữ liệu mẫu** chỉ nạp vào list trống. Mọi Title mẫu có chữ `MẪU`. Thay giá mẫu bằng mức đã duyệt trước khi gửi khách.
 - **Yêu cầu mới**: OBC cần kiện và chuyến OPS đã kiểm tra. Giờ ready/deadline nhập theo giờ Việt Nam; giờ bay/đến nhập theo giờ địa phương sân bay. Chuyến self-transfer, transit dưới 3 giờ, hoặc dưới 6 giờ với hàng nhập Mỹ sẽ bị loại. Chính sách hành lý của hãng/hạng vé phải có trong `CT_BaggagePolicy` bằng USD. AOG/NFO tìm cước theo route ở `CT_AFRates`.
+- Dán nguyên văn email/tin nhắn vào **Yêu cầu gốc**. Với OBC, copy vùng ô Excel và dán vào **Dán bảng kiện** theo thứ tự `Kg | Dài | Rộng | Cao`, hoặc **Dán bảng chuyến** theo `Hãng | Số hiệu | Hạng vé | Bay địa phương | Đến địa phương | Transit giờ | Giá vé | Self-transfer`. Dòng tiêu đề có thể có hoặc không; giờ dùng `yyyy-MM-dd HH:mm` hoặc `dd/MM/yyyy HH:mm`; số thập phân dùng dấu chấm hoặc phẩy. Xem trước rồi bấm **Áp dụng bảng**. Nếu một dòng lỗi, form giữ nguyên để sửa và dán lại. Nút **Copy mẫu cột** tạo tiêu đề sẵn để dán vào Excel.
 - Chọn phương án, **Copy** hoặc **Chia sẻ** tin nhắn, rồi lưu. **Follow-up** ghi đồng ý, từ chối hoặc hỏi lại. Trong chi tiết lô, **Win** sinh to-do. Việc bắt buộc bằng chứng cần file trong `CT_Documents`; **Delivered** cần mọi việc xong, cảnh báo đã đọc và POD. Ghi chú bàn giao ca nằm trên từng lô và hiện trong chế độ Ca đêm.
+- Có thể sửa bản báo giá trước khi lưu. **Copy bảng phương án** cho văn bản phân cột bằng tab để dán ngược vào Excel. Trong chi tiết lô có nút copy yêu cầu gốc, báo giá đã lưu và tóm tắt bàn giao. Tin cập nhật khách và nhắc follow-up có vùng soạn tự do cùng nút Copy/Chia sẻ. Copy/Chia sẻ chỉ chuẩn bị nội dung, không tự ghi nhận đã gửi. Lô Delivered đóng các form sửa nghiệp vụ.
 - **Case**: CX ghi tình huống và đề xuất luật. Nút **CX Manager duyệt thành luật** thêm luật vào `CT_Rules`; luật chỉ áp dụng cho lô tạo sau thời điểm duyệt.
 - Điện thoại có menu dưới, thẻ lô và form một cột. Nút chụp ảnh mở camera khi trình duyệt hỗ trợ; có thể thêm trang vào màn hình chính.
 
@@ -58,7 +60,7 @@ Yêu cầu → Báo giá → Chờ khách → Win → Làm hàng → Giao hàng 
 
 | List | Cột | Nội dung |
 |---|---|---|
-| CT_Shipments | Code, Product, Stage, Status, Owner, Origin, Destination, Direction, ReadyAt, Deadline, PackagesJson, FlightsJson, QuoteJson, SelectedOptionJson, NextMilestone, NextDeadline, Warning, Customer, CustomerContact, FlightNumber, DepartureAt, ArrivalAt, FlightTimeZone, PODUrl, DeliveredAt, CreatedAt, HandoffNote | Lô, báo giá và bàn giao ca |
+| CT_Shipments | Code, Product, Stage, Status, Owner, Origin, Destination, Direction, ReadyAt, Deadline, PackagesJson, FlightsJson, QuoteJson, SelectedOptionJson, NextMilestone, NextDeadline, Warning, Customer, CustomerContact, FlightNumber, DepartureAt, ArrivalAt, FlightTimeZone, PODUrl, DeliveredAt, CreatedAt, HandoffNote, RequestText, QuoteMessage | Lô, yêu cầu gốc, bản báo giá đã soạn và bàn giao ca |
 | CT_ShipmentEvents | ShipmentCode, EventType, Details, Actor, OccurredAt, AcknowledgedBy, AcknowledgedAt | Mốc, lịch sử sửa, cảnh báo |
 | CT_Tasks | ShipmentCode, RuleKey, Status, Owner, Deadline, EvidenceRequired, EvidenceUrl, CompletedAt | Việc và bằng chứng |
 | CT_Rules | RuleKey, Product, Route, MinPackages, Trigger, Severity, Message, TaskTitle, EvidenceRequired, DueHours, Active, EffectiveAt, SourceCaseId | Luật Win, sự kiện và nguồn duyệt |
@@ -83,11 +85,11 @@ Site/list ID và bản sao dữ liệu nằm trong `sessionStorage`; khi mở l�
 
 ## 🧪 Kiểm tra
 
-`node tests/logic.test.mjs` — 9 phép kiểm về múi giờ, mã lô, lọc chuyến, excess/giá và luật. `node --check` kiểm tra cú pháp module.
+`node tests/logic.test.mjs` — 11 phép kiểm về múi giờ, mã lô, lọc chuyến, excess/giá và luật. `node tests/paste.test.mjs` — 10 phép kiểm nhập bảng Excel và dữ liệu lỗi. `node --check` kiểm tra cú pháp module.
 
 Kiểm giao diện và Graph: chạy server ở gốc repo bằng `python -m http.server 8080`; trong `tests/e2e` chạy `npm ci` rồi `npm run auth` để đăng nhập một lần trong Edge có giao diện, sau đó `npm test`. Playwright lưu phiên trong `.local/auth.json`, đã bị Git bỏ qua. Kịch bản tạo Title chứa `TEST`, dùng ảnh ở `tests/fixtures`, kiểm cả 1366×768 và 390×844. Sau khi kiểm thành công, luật TEST mới tạo được tắt để không áp dụng cho lô thật. Các lô TEST và file bằng chứng/POD vẫn được giữ lại trên SharePoint; bảng lô gắn nhãn TEST.
 
-## Trạng thái CW-02
+## Trạng thái CW-04
 
-P1/P2 đã được triển khai, gồm duyệt case thành luật. Lần kiểm cuối qua **2/2** bài Playwright trên Graph thật: OBC và AOG đến Delivered, case tạo luật và lô mới thấy luật, file bằng chứng/POD đúng thư mục, màn điện thoại không tràn ngang, nút tối thiểu 44 px, console không lỗi. Tải đầu/tải lại: laptop **1569/792 ms**, điện thoại **3054/682 ms** trên máy phát triển. Các lần chạy trước để lại lô TEST trên SharePoint; 7 luật TEST cũ đã tắt và kịch bản tự tắt luật TEST mới sau mỗi lần đạt. Không dựng Power Automate theo phạm vi yêu cầu. Chi tiết và ảnh ở `handoff/20261130_CW-02_hoan-thien-va-tu-kiem.md`.
+P1/P2 đã được triển khai, gồm duyệt case thành luật. Lần kiểm cuối qua **4/4** bài Playwright trên Graph thật: hai luồng OBC/AOG đến Delivered và hai bài dán Excel bằng Ctrl+V trên laptop/điện thoại. Bài kiểm xác nhận copy vào clipboard, lưu nguyên văn yêu cầu/báo giá, file bằng chứng/POD đúng thư mục, màn điện thoại không tràn ngang, nút tối thiểu 44 px và console không lỗi. Tải đầu/tải lại: laptop **1420/884 ms**, điện thoại **1626/1070 ms** trên máy phát triển. Các lô TEST và file bằng chứng/POD TEST được giữ trên SharePoint; kịch bản tự tắt luật TEST mới sau mỗi lần đạt. Màn Nhắc việc chỉ hiện nhắc trong ứng dụng khi mở; chưa gửi Teams/email nền và không dựng Power Automate. Chi tiết và ảnh ở `handoff/20261130_CW-04_nhap-nhanh-va-ban-giao.md`.
 

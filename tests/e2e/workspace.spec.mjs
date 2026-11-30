@@ -66,11 +66,14 @@ async function base(page, product, destination) {
   await page.locator("#contact").fill("TEST nội bộ");
   await page.locator("#ready").fill(soon(1, "09:00"));
   await page.locator("#deadline").fill(soon(5, "17:00"));
-  const pack = page.locator(".package-row").first();
-  await pack.locator("[name=kg]").fill("30");
-  await pack.locator("[name=length]").fill("40");
-  await pack.locator("[name=width]").fill("30");
-  await pack.locator("[name=height]").fill("20");
+  await page.locator("#requestText").fill(`TEST yêu cầu gốc ${product} từ email khách`);
+  await page.locator(".paste-area").first().locator("summary").click();
+  await page.locator('[data-paste-table="packages"]').fill(
+    "Kg\tDài\tRộng\tCao\n12,5\t40\t30\t20\n17,5\t30\t20\t10",
+  );
+  await expect(page.locator('[data-paste-preview="packages"]')).toContainText("2 dòng hợp lệ");
+  await page.getByRole("button", { name: "Dùng bảng kiện" }).click();
+  await expect(page.locator(".package-row")).toHaveCount(2);
 }
 async function saveQuote(page, product) {
   await page.getByRole("button", { name: "Tính phương án" }).click();
@@ -78,8 +81,14 @@ async function saveQuote(page, product) {
     await expect(page.locator(".option[data-option]")).toHaveCount(3);
     await page.getByRole("button", { name: "Chọn phương án A" }).click();
   }
+  await page.getByRole("button", { name: "Copy bảng phương án" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Phương án\tHãng\tChuyến\tGiá");
+  await page.locator("#customer-message").fill(
+    `${await page.locator("#customer-message").inputValue()}\nTEST lời nhắn OPS`,
+  );
   await page.getByRole("button", { name: "Copy", exact: true }).click();
   await expect(page.getByText("Đã copy tin nhắn.")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("TEST lời nhắn OPS");
   await page
     .getByRole("button", { name: /Lưu lô · Chờ khách phản hồi/ })
     .click();
@@ -90,6 +99,22 @@ async function saveQuote(page, product) {
     return rows("CT_Shipments").find((x) => x.Code === key);
   }, code);
   expect(item.Title).toMatch(/^TEST /);
+  expect(item.RequestText).toContain(`TEST yêu cầu gốc ${product}`);
+  expect(item.QuoteMessage).toContain("TEST lời nhắn OPS");
+  await page.getByRole("button", { name: "Copy yêu cầu gốc" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`TEST yêu cầu gốc ${product}`);
+  await page.getByRole("button", { name: "Copy báo giá", exact: true }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("TEST lời nhắn OPS");
+  await page.locator("#update-message").fill(`TEST cập nhật riêng cho ${code}`);
+  await page.getByRole("button", { name: "Copy cập nhật" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`TEST cập nhật riêng cho ${code}`);
+  if (product === "OBC") {
+    await page.locator("#handoff").fill("TEST ca sau gọi khách trước giờ bay");
+    await page.locator("#edit-form").getByRole("button", { name: "Lưu thay đổi" }).click();
+    await settled(page);
+    await page.getByRole("button", { name: "Copy bàn giao ca" }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("TEST ca sau gọi khách trước giờ bay");
+  }
   await usable(page, `${product} chi tiết`);
   return code;
 }
@@ -137,6 +162,9 @@ async function flyAndDeliver(page, code, product) {
   await page.getByRole("button", { name: "Delivered · Đóng lô" }).click();
   await settled(page);
   await expect(page.getByText("Đã đóng · Delivered")).toBeVisible();
+  await expect(page.locator("#edit-form, #flight-form, #event-form")).toHaveCount(0);
+  await expect(page.locator("#update-message")).toHaveValue(/đã giao hàng/);
+  await expect(page.locator(".content")).not.toContainText('{"before"');
   const files = await page.evaluate(async (key) => {
     const { documentNames } = await import("/js/data/store.js");
     return (await documentNames(key)).map((x) => x.name);
@@ -196,20 +224,32 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
   await usable(page, "Khởi tạo");
 
   await base(page, "OBC", "LAX");
-  await page.getByRole("button", { name: "+ Thêm chuyến" }).click();
-  await page.getByRole("button", { name: "+ Thêm chuyến" }).click();
-  for (const [index, ticket] of [800, 850, 900].entries()) {
-    const flight = page.locator(".flight-row").nth(index);
-    await flight.locator("[name=airline]").fill("VN");
-    await flight.locator("[name=number]").fill(`VN${100 + index}`);
-    await flight.locator("[name=departure]").fill(soon(2, "09:00"));
-    await flight
-      .locator("[name=arrival]")
-      .fill(soon(2, `${15 + index * 2}:00`));
-    await flight.locator("[name=ticket]").fill(String(ticket));
-  }
+  await page.locator("#obc-section .paste-area summary").click();
+  const flightPaste = page.locator('[data-paste-table="flights"]');
+  await flightPaste.fill("VN\tVN100\tEconomy\t31/11/2026 09:00\t2026-12-02 15:00\t0\t800");
+  await expect(page.locator('[data-paste-preview="flights"]')).toContainText("Dòng 1: giờ bay");
+  await page.getByRole("button", { name: "Dùng bảng chuyến bay" }).click();
+  await expect(page.locator(".flight-row")).toHaveCount(1);
+  await flightPaste.fill(
+    "Hãng\tSố hiệu\tHạng vé\tBay địa phương\tĐến địa phương\tTransit giờ\tVé USD\tSelf-transfer\n" +
+    [800, 850, 900].map((ticket, index) =>
+      `VN\tVN${100 + index}\tEconomy\t${soon(2, "09:00")}\t${soon(2, `${15 + index * 2}:00`)}\t0\t${ticket}\tKhông`,
+    ).join("\n"),
+  );
+  await expect(page.locator('[data-paste-preview="flights"]')).toContainText("3 dòng hợp lệ");
+  await page.getByRole("button", { name: "Dùng bảng chuyến bay" }).click();
+  await expect(page.locator(".flight-row")).toHaveCount(3);
+  await usable(page, "Dán bảng OBC");
+  await page.screenshot({
+    path: resolve(import.meta.dirname, `../../handoff/shots/20261130_CW-04_${test.info().project.name}_paste.png`),
+    mask: [page.locator(".top-user span")],
+    fullPage: true,
+  });
   const obc = await saveQuote(page, "OBC");
   await navigate(page, "Follow-up");
+  await page.locator(".task").filter({ hasText: obc })
+    .getByRole("button", { name: "Copy tin nhắc khách" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(obc);
   await page
     .locator(".task")
     .filter({ hasText: obc })
