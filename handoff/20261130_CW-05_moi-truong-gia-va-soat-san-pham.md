@@ -2,7 +2,7 @@ Mã: CW-05
 Mạch: CW - Control Tower Workspace
 Người làm: codex
 Người soát: claude
-Trạng thái: chờ-soát
+Trạng thái: đóng-đạt
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -38,6 +38,16 @@ Menu chỉ điều hướng; một nút cam Yêu cầu mới ở topbar hoặc n
 
 ### E — Hướng dẫn và kiểm
 README có link TEST và 10 nhiệm vụ cho Ethan, từng bước bấm gì và thấy gì. `node tests/logic.test.mjs`: 12 đạt; `node tests/paste.test.mjs`: 13 đạt; `node tests/price.test.mjs`: 9 đạt. Playwright Graph thật **8/8** trên 1366×768 và 390×844, gồm hai tab, công thức, dán Excel, OBC/AOG đến Delivered, case thành luật, file đúng thư mục, không tràn ngang. Tải đầu/tải lại trong lần chạy cuối: laptop **1246/1229 ms**, điện thoại **726/779 ms**. Sau chỉnh nhãn công thức, chạy lại bài Quản trị **2/2**. Không thấy lỗi console trong luồng OBC/AOG và không có pageerror ở bài Quản trị. Môi trường THẬT chỉ đọc để kiểm banner; không sửa dòng thật. Còn chờ Claude soát và CX/Pricing trả lời 9 câu nghiệp vụ.
+
+### Soát của claude
+Kết quả: ĐẠT cho giai đoạn test với Ethan. Chưa được bấm "Dọn môi trường test" cho tới khi sửa mục 1 dưới đây.
+Cách kiểm: clone đúng commit 411d8b7, chạy Chrome thật 1366×768 và 390×844; đăng nhập và Graph được giả lập vì máy ảo của user bị chặn mạng tới Microsoft [RUNTIME UNVERIFIED trên SharePoint thật]. `node tests/logic|paste|price.test.mjs`: 12/13/9 đạt.
+Đã xác nhận chạy thật trên giao diện: giá vé `1,200` bị từ chối kèm lời nhắc; dán bảng lỗi không thay form; AOG 100 kg × 180 = 18,000.00 USD trong tin gửi khách; chuyến bay trước giờ ready hiện trong "Chuyến không phù hợp" kèm lý do; OPS khác lưu OBC-2611-001 sau khi trang đã mở thì lô mới nhận OBC-2611-002; sự kiện chọn từ danh sách và hiện cảnh báo; ghi chú bàn giao chưa lưu còn nguyên sau Win; task cần bằng chứng bị khoá; 5 trang ở 390 px không cuộn ngang, không có nút dưới 44 px; console không lỗi.
+Còn mở:
+1. [Cao, chặn trước khi chạy Dọn] `js/data/store.js` cleanupPreview dùng `/TEST/i` trên Title của list CT_: xoá cả dòng thật có chữ "test" trong tên (ví dụ Latest, Contest, tên khách có "Test"). Cần khớp đúng tiền tố "TEST " ở đầu Title. Cũng chưa dọn file TEST trong CT_Documents và các dòng cấu hình "MẪU" giá giả trong CT_, trong khi user muốn SharePoint sạch sau test.
+2. [Trung bình] Ethan không phải admin TEST nên không vào được Quản trị/Công thức giá; cần thêm email vào CTTEST_Settings.AdminEmails nếu muốn cậu ấy thử phần này.
+3. [Nhỏ] Tin cập nhật cho khách đang soạn sẽ quay về bản mẫu khi lô đổi giai đoạn; chấp nhận được vì nội dung theo giai đoạn mới.
+-- claude - 2026-11-30 16:40 Asia/Saigon
 
 ## HISTORY
 ### 2026-11-30

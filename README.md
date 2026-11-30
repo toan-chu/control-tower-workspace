@@ -116,5 +116,9 @@ Khi thấy điều lạ, bấm **Góp ý** trên menu, chọn Giữ/Bỏ/Sửa, 
 
 ## Trạng thái CW-05
 
-CW-05 đã tách TEST/THẬT, thêm công thức giá theo phiên bản, sửa lỗi review và làm gọn điều hướng. Lần kiểm đầy đủ đạt **8/8** Playwright trên Graph thật: ở cả laptop/điện thoại có hai tab tạo lô cùng lúc không trùng mã, xem/sửa/lưu công thức, xem trước dọn TEST mà không chạy dọn, dán Excel, OBC/AOG đến Delivered, case thành luật, file đúng thư mục, nút ≥44 px và không tràn ngang. Tải đầu/tải lại: laptop **1246/1229 ms**, điện thoại **726/779 ms** trên máy phát triển. Sau thay đổi nhãn công thức, bài Quản trị chạy lại **2/2**. Phiếu đang **chờ Claude soát**; chưa coi giá mẫu hoặc quyền CX Manager là nghiệp vụ đã chốt. Chi tiết, ảnh và giới hạn ở `handoff/20261130_CW-05_moi-truong-gia-va-soat-san-pham.md`.
+CW-05 đã tách TEST/THẬT, thêm công thức giá theo phiên bản, sửa lỗi review và làm gọn điều hướng. Lần kiểm đầy đủ đạt **8/8** Playwright trên Graph thật: ở cả laptop/điện thoại có hai tab tạo lô cùng lúc không trùng mã, xem/sửa/lưu công thức, xem trước dọn TEST mà không chạy dọn, dán Excel, OBC/AOG đến Delivered, case thành luật, file đúng thư mục, nút ≥44 px và không tràn ngang. Tải đầu/tải lại: laptop **1246/1229 ms**, điện thoại **726/779 ms** trên máy phát triển. Phiếu CW-05 đã được Claude soát đạt; giá mẫu và quyền CX Manager vẫn cần CX/Pricing chốt. Chi tiết, ảnh và giới hạn ở `handoff/20261130_CW-05_moi-truong-gia-va-soat-san-pham.md`.
+
+## Giao diện công thức CW-06
+
+Trang **Công thức giá** hiển thị các bước tính trong một danh sách gọn. Bấm **Sửa** ở một bước để mở phần nhập của bước đó; chỉ một bước mở cùng lúc. Kéo tay cầm hoặc dùng nút **Đưa lên/Đưa xuống** để đổi thứ tự. Các giá trị trong cấu hình giá hiện bằng tên tiếng Việt và số đang áp dụng. Cột **Bản xem thử** cho thấy tổng tiền, trọng lượng và từng bước; trên điện thoại cột này nằm dưới danh sách. Việc lưu vẫn tạo phiên bản mới, giữ nguyên báo giá cũ.
 

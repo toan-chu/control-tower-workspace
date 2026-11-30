@@ -50,6 +50,9 @@ let account = null,
   formulaDraft = null,
   formulaProduct = "OBC",
   formulaDirty = false,
+  formulaEditingIndex = -1,
+  formulaSampleCode = "",
+  formulaPreviewTimer,
   toastTimer;
 function setBusy(value) {
   busy = value;
@@ -181,7 +184,7 @@ const nav = [
 function shell(content, title) {
   const current = route();
   const links = isAdmin() ? [...nav, ["/admin", "Quản trị"]] : nav;
-  root.innerHTML = `<div class="app ${environment === "test" ? "test-env" : ""}">${environment === "test" ? '<div class="test-banner">MÔI TRƯỜNG THỬ – dữ liệu sẽ bị xoá</div>' : ""}<nav class="sidebar"><div class="logo"><img src="assets/trustana-logo.png" alt="Trustana"><span>Control Tower</span></div>${links.map(([href, label]) => `<a class="${current === href || current.startsWith(href + "/") ? "active" : ""}" href="#${href}">${label}</a>`).join("")}</nav><div class="main"><header class="topbar"><h1>${esc(title)}</h1><div class="top-actions"><a class="button primary-new" href="#/new">+ Yêu cầu mới</a>${button("Làm mới", "refresh", "ghost")}<div class="top-user"><span>${esc(account?.name || account?.username)}</span>${button("Đăng xuất", "logout", "ghost")}</div></div></header><main class="content">${content}</main><footer>Tải dữ liệu: ${store.loadTime()} ms · ${environment === "test" ? "Môi trường thử" : "Dữ liệu SharePoint thật"}</footer></div></div>`;
+  root.innerHTML = `<div class="app ${environment === "test" ? "test-env" : ""}">${environment === "test" ? '<div class="test-banner">MÔI TRƯỜNG THỬ – dữ liệu sẽ bị xoá</div>' : ""}<nav class="sidebar"><div class="logo"><img src="assets/trustana-logo.png" alt="Trustana"><span>Control Tower</span></div>${links.map(([href, label]) => `<a class="${current === href || current.startsWith(href + "/") ? "active" : ""}" href="#${href}">${label}</a>`).join("")}</nav><div class="main"><header class="topbar"><h1>${esc(title)}</h1><div class="top-actions">${current === "/formulas" ? "" : '<a class="button primary-new" href="#/new">+ Yêu cầu mới</a>'}${button("Làm mới", "refresh", "ghost")}<div class="top-user"><span>${esc(account?.name || account?.username)}</span>${button("Đăng xuất", "logout", "ghost")}</div></div></header><main class="content">${content}</main><footer>Tải dữ liệu: ${store.loadTime()} ms · ${environment === "test" ? "Môi trường thử" : "Dữ liệu SharePoint thật"}</footer></div></div>`;
 }
 function renderPreserving() {
   const path = route();
@@ -234,6 +237,18 @@ const blockTypes = {
   constant: "Hằng số", perKg: "Theo kg", perPackage: "Theo kiện", perDay: "Theo ngày",
   lookup: "Tra bảng", multiply: "Nhân hệ số", percent: "Cộng phần trăm", if: "Nếu… thì…", round: "Làm tròn",
 };
+const settingNames = {
+  FirstMile: "Chặng lấy hàng", LastMile: "Chặng giao cuối", Profit: "Lợi nhuận",
+  TicketSafetyFactor: "Hệ số an toàn vé", FlyerDailyCharge: "Phí flyer mỗi ngày",
+  TransitMinHours: "Transit tối thiểu", USImportTransitMinHours: "Transit tối thiểu khi nhập Mỹ",
+};
+const displayBlockName = (block) => ({
+  "First Mile": "Chặng lấy hàng", "Excess baggage": "Hành lý vượt mức",
+  "Flyer Charges": "Phí flyer", Profit: "Lợi nhuận", "Last Mile": "Chặng giao cuối",
+})[block.label] || block.label;
+function previewDetail(detail) {
+  return Object.entries(settingNames).reduce((text, [key, name]) => text.replaceAll(key, name), detail || "");
+}
 function formulaField(label, key, value = "", type = "text") {
   return `<label class="field">${label}<input data-block-key="${key}" type="${type}" value="${esc(value)}"></label>`;
 }
@@ -241,22 +256,50 @@ function blockSelect(label, key, options, selected) {
   return `<label class="field">${label}<select data-block-key="${key}">${options.map(([value, text]) =>
     `<option value="${esc(value)}" ${value === selected ? "selected" : ""}>${esc(text)}</option>`).join("")}</select></label>`;
 }
-function blockEditor(block, index) {
-  const setting = formulaField("Mã trong cấu hình giá (hoặc nhập số bên dưới)", "setting", block.setting || "");
-  const value = formulaField("Giá trị", "value", block.value ?? "", "number");
-  let more = "";
-  if (["constant", "perPackage", "multiply", "percent", "if", "perDay"].includes(block.type)) more += setting + value;
-  if (block.type === "lookup") more += blockSelect("Bảng tra", "table", [["Ticket", "Vé chuyến bay"], ["BaggagePolicy", "Hành lý theo hãng"], ["AFRates", "Cước tuyến Air Freight"]], block.table || "Ticket");
-  if (block.type === "perKg") {
-    more += blockSelect("Loại kg", "basis", [["real", "Kg thực"], ["volume", "Kg thể tích"], ["chargeable", "Kg tính cước"]], block.basis || "chargeable") +
-      blockSelect("Đơn giá lấy từ", "source", [["AFRates", "Bảng cước tuyến"], ["Settings", "Cấu hình giá"]], block.source || "Settings");
-    if (block.source !== "AFRates") more += setting + value;
+function blockSetting(block) {
+  const numeric = rows("CT_Settings").filter((item) => item.SettingKey && Number.isFinite(Number(item.SettingValue)));
+  const options = numeric.map((item) => [item.SettingKey,
+    `${settingNames[item.SettingKey] || item.SettingKey} · ${item.SettingValue}${item.Unit === "USD" ? " USD" : ""}`]);
+  if (block.setting && !options.some(([key]) => key === block.setting)) options.unshift([block.setting, block.setting]);
+  return blockSelect("Nguồn giá trị", "setting", [["", "Nhập số trực tiếp"], ...options], block.setting || "") +
+    (block.setting ? "" : formulaField(block.type === "multiply" ? "Hệ số" : block.type === "percent" ? "Phần trăm" : "Số tiền", "value", block.value ?? "", "number"));
+}
+function blockSummary(block) {
+  const source = block.setting ? settingNames[block.setting] || "Giá trị từ cấu hình" : "Số nhập trực tiếp";
+  if (block.type === "constant") {
+    const configured = rows("CT_Settings").find((item) => item.SettingKey === block.setting);
+    return `Số tiền cố định · ${configured?.SettingValue ?? block.value ?? "—"}${configured?.Unit === "USD" ? " USD" : ""}`;
   }
-  if (block.type === "perDay") more += `<label class="field">Tính cả cuối tuần <input data-block-key="includeWeekends" type="checkbox" ${block.includeWeekends ? "checked" : ""}></label>`;
+  if (block.type === "lookup") return ({ Ticket: "Lấy giá vé từ chuyến bay", BaggagePolicy: "Tra mức hành lý theo hãng và hạng vé", AFRates: "Tra đơn giá theo tuyến" })[block.table] || "Tra bảng dữ liệu";
+  if (block.type === "perKg") return `${({ real: "Kg thực", volume: "Kg thể tích", chargeable: "Kg tính cước" })[block.basis] || "Kg tính cước"} × ${block.source === "AFRates" ? "đơn giá tuyến" : source.toLowerCase()}`;
+  if (block.type === "perDay") return `${block.includeWeekends ? "Mọi ngày" : "Ngày làm việc"} × ${source.toLowerCase()}`;
+  if (block.type === "perPackage") return `Số kiện × ${source.toLowerCase()}`;
+  if (block.type === "multiply") return `Điều chỉnh khối trước theo ${source.toLowerCase()}`;
+  if (block.type === "percent") return `${source} trên ${block.base === "previous" ? "khối trước" : "tạm tính"}`;
+  if (block.type === "if") return `Áp dụng khi ${block.field || "điều kiện"} ${block.operator === "gte" ? "ít nhất" : "bằng"} ${block.compare || "…"}`;
+  if (block.type === "round") return `Làm tròn ${block.digits ?? 2} chữ số thập phân`;
+  return source;
+}
+function blockEditor(block, index) {
+  const open = formulaEditingIndex === index;
+  let more = "";
+  if (["constant", "perPackage", "multiply", "percent", "if", "perDay"].includes(block.type)) more += blockSetting(block);
+  if (block.type === "lookup") more += blockSelect("Bảng dữ liệu", "table", [["Ticket", "Vé chuyến bay"], ["BaggagePolicy", "Hành lý theo hãng"], ["AFRates", "Cước AF theo tuyến"]], block.table || "Ticket");
+  if (block.type === "perKg") {
+    more += blockSelect("Trọng lượng", "basis", [["real", "Kg thực"], ["volume", "Kg thể tích"], ["chargeable", "Kg tính cước"]], block.basis || "chargeable") +
+      blockSelect("Đơn giá", "source", [["AFRates", "Từ bảng cước tuyến"], ["Settings", "Từ cấu hình giá"]], block.source || "Settings");
+    if (block.source !== "AFRates") more += blockSetting(block);
+  }
+  if (block.type === "perDay") more += `<label class="field formula-check"><input data-block-key="includeWeekends" type="checkbox" ${block.includeWeekends ? "checked" : ""}> Tính cả cuối tuần</label>`;
   if (block.type === "percent") more += blockSelect("Tính trên", "base", [["total", "Tạm tính"], ["previous", "Khối trước"]], block.base || "total");
   if (block.type === "if") more += blockSelect("Trường", "field", [["direction", "Chiều hàng"], ["product", "Sản phẩm"], ["packages", "Số kiện"]], block.field || "direction") + blockSelect("So sánh", "operator", [["eq", "Bằng"], ["gte", "Ít nhất"]], block.operator || "eq") + formulaField("So với", "compare", block.compare || "");
-  if (block.type === "round") more += formulaField("Số chữ số thập phân", "digits", block.digits ?? 2, "number");
-  return `<div class="formula-block" data-block-index="${index}"><div class="block-heading"><strong><span class="drag-handle" draggable="true" title="Kéo để đổi thứ tự">⋮⋮</span> ${index + 1}. ${esc(block.label)}</strong><div class="actions">${button("↑", "formula-up", "ghost")}${button("↓", "formula-down", "ghost")}${button("Xoá", "formula-delete", "ghost")}</div></div><div class="grid three">${formulaField("Tên khối", "label", block.label)}<label class="field">Loại khối<select data-block-key="type">${Object.entries(blockTypes).map(([type, label]) => `<option value="${type}" ${type === block.type ? "selected" : ""}>${label}</option>`).join("")}</select></label>${more}</div></div>`;
+  if (block.type === "round") more += formulaField("Chữ số thập phân", "digits", block.digits ?? 2, "number");
+  return `<article class="formula-block ${open ? "is-open" : ""}" data-block-index="${index}">
+    <div class="block-heading"><span class="drag-handle" draggable="true" title="Kéo đổi thứ tự">⋮⋮</span><span class="step-index">${String(index + 1).padStart(2, "0")}</span>
+      <div class="block-copy"><strong>${esc(displayBlockName(block))}</strong><span>${esc(blockSummary(block))}</span></div>
+      <span class="block-kind">${esc(blockTypes[block.type] || block.type)}</span>
+      ${button(open ? "Đóng" : "Sửa", "formula-edit", "ghost")}</div>
+    ${open ? `<div class="formula-editor"><div class="grid two">${formulaField("Tên bước", "label", displayBlockName(block))}<label class="field">Cách tính<select data-block-key="type">${Object.entries(blockTypes).map(([type, label]) => `<option value="${type}" ${type === block.type ? "selected" : ""}>${label}</option>`).join("")}</select></label>${more}</div><div class="block-actions">${button("↑ Đưa lên", "formula-up", "ghost")}${button("↓ Đưa xuống", "formula-down", "ghost")}${button("Xoá bước", "formula-delete", "ghost")}</div></div>` : ""}</article>`;
 }
 function loadFormulaDraft(product) {
   formulaProduct = product;
@@ -267,14 +310,21 @@ function loadFormulaDraft(product) {
   formulaDirty = false;
 }
 function formulasView() {
-  if (!formulaDraft) loadFormulaDraft(formulaProduct);
+  if (!formulaDraft) { loadFormulaDraft(formulaProduct); requestAnimationFrame(() => window.scrollTo(0, 0)); }
   const sampleShipments = rows("CT_Shipments").filter((item) => item.Product === formulaProduct);
-  shell(`<div class="page-title"><h2>Công thức giá · ${formulaProduct}</h2><span class="pill">Bản nháp từ v${formulaDraft.version}</span></div><div class="formula-layout"><section class="panel"><p class="warning">Công thức đang chờ Pricing chốt. Xem thử trước khi lưu; báo giá cũ giữ phiên bản đã dùng.</p>${select("Sản phẩm", "formulaProduct", ["OBC", "AOG", "NFO"], formulaProduct)}<p class="muted">Kéo khối để đổi thứ tự trên laptop; trên điện thoại dùng ↑ ↓. Không cần viết mã.</p><div id="formula-blocks">${formulaDraft.blocks.map(blockEditor).join("")}</div><div class="actions">${button("+ Thêm khối", "formula-add", "ghost")}${button("Lưu phiên bản mới", "formula-save")}</div></section><section class="panel"><h3>Xem thử trước khi lưu</h3><label class="field">Lô mẫu<select id="formula-sample"><option value="">Ví dụ có sẵn</option>${sampleShipments.map((item) => `<option value="${esc(item.Code)}">${esc(item.Code)} · ${esc(item.Origin)}–${esc(item.Destination)}</option>`).join("")}</select></label>${button("Tính thử", "formula-preview", "ghost")}<div id="formula-result"></div></section></div>`, "Công thức giá");
+  shell(`<div class="formula-page-head"><div><p class="eyebrow">QUẢN TRỊ · BÁO GIÁ</p><h2>Công thức ${formulaProduct}</h2><p>Điều chỉnh từng bước tính. Báo giá cũ giữ nguyên phiên bản đã dùng.</p></div><span class="formula-version">Bản nháp từ v${esc(formulaDraft.version)}</span></div>
+    <div class="formula-layout"><section class="formula-builder"><div class="formula-builder-head"><div><h3>Các bước tính</h3><p>Chọn một bước để sửa; kéo tay cầm hoặc dùng nút lên/xuống để đổi thứ tự.</p></div>${select("Sản phẩm", "formulaProduct", ["OBC", "AOG", "NFO"], formulaProduct)}</div>
+      <div id="formula-blocks" class="formula-list">${formulaDraft.blocks.map(blockEditor).join("")}</div>
+      <div class="formula-footer">${button("+ Thêm bước", "formula-add", "ghost")}${button("Lưu phiên bản mới", "formula-save")}</div></section>
+    <aside class="formula-preview"><div class="preview-head"><p class="eyebrow">BẢN XEM THỬ</p><h3>Giá được tính ra sao?</h3><p>Chọn lô để kiểm từng bước trước khi lưu.</p></div><label class="field">Lô dùng để thử<select id="formula-sample"><option value="">Ví dụ có sẵn</option>${sampleShipments.map((item) => `<option value="${esc(item.Code)}" ${item.Code === formulaSampleCode ? "selected" : ""}>${esc(item.Code)} · ${esc(item.Origin)}–${esc(item.Destination)}</option>`).join("")}</select></label><div id="formula-result"></div>${button("Tính lại", "formula-preview", "ghost")}</aside></div>`, "Công thức giá");
+  showFormulaPreview();
 }
 function readFormulaEditor() {
   for (const card of document.querySelectorAll(".formula-block")) {
+    const typeField = card.querySelector('[data-block-key="type"]');
+    if (!typeField) continue;
     const index = Number(card.dataset.blockIndex);
-    const block = { type: card.querySelector('[data-block-key="type"]').value };
+    const block = { type: typeField.value };
     for (const field of card.querySelectorAll("[data-block-key]")) {
       const key = field.dataset.blockKey;
       if (key === "type") continue;
@@ -284,9 +334,14 @@ function readFormulaEditor() {
     formulaDraft.blocks[index] = block;
   }
 }
+function showFormulaPreview() {
+  try { previewFormula(); }
+  catch (error) { document.querySelector("#formula-result").innerHTML = `<p class="preview-error">${esc(error.message)}</p>`; }
+}
 function previewFormula() {
   readFormulaEditor();
   const code = document.querySelector("#formula-sample").value;
+  formulaSampleCode = code;
   const shipment = rows("CT_Shipments").find((item) => item.Code === code);
   const rate = rows("CT_AFRates").find((item) => item.Product === formulaProduct);
   const policy = rows("CT_BaggagePolicy")[0];
@@ -300,7 +355,9 @@ function previewFormula() {
     direction: shipment?.Direction || "Export" };
   const result = calculateFormula(formulaDraft, input,
     { rates: rows("CT_AFRates"), baggage: rows("CT_BaggagePolicy") }, settings);
-  document.querySelector("#formula-result").innerHTML = `<h4>Tổng: ${money(result.total)} ${esc(result.currency)}</h4><p>Kg thực ${result.weight.real.toFixed(2)} · thể tích ${result.weight.volume.toFixed(2)} · tính cước ${result.weight.chargeable.toFixed(2)}</p>${priceLinesHtml(result.lines, true, formulaDraft.version)}`;
+  document.querySelector("#formula-result").innerHTML = `<div class="preview-total"><span>TỔNG ƯỚC TÍNH</span><strong>${money(result.total)} <small>${esc(result.currency)}</small></strong><em>Công thức v${esc(formulaDraft.version)}</em></div>
+    <div class="preview-weights"><div><span>Kg thực</span><strong>${result.weight.real.toFixed(2)}</strong></div><div><span>Thể tích</span><strong>${result.weight.volume.toFixed(2)}</strong></div><div><span>Tính cước</span><strong>${result.weight.chargeable.toFixed(2)}</strong></div></div>
+    <h4>Chi tiết từng bước</h4><ol class="preview-lines">${result.lines.map((line) => `<li><div><strong>${esc(displayBlockName(line))}</strong><small>${esc(previewDetail(line.detail))}</small></div><b>${line.type === "lookup" && line.amount === 0 ? "Tra cứu" : money(line.amount)}</b></li>`).join("")}</ol>`;
 }
 function shipmentsView() {
   const params = new URLSearchParams(
@@ -1053,10 +1110,12 @@ document.addEventListener("click", async (e) => {
     } else if (action === "open-formulas") {
       if (!isAdmin()) throw new Error("Chỉ quản trị viên được sửa công thức.");
       formulaDraft = null;
+      formulaEditingIndex = -1;
+      formulaSampleCode = "";
       location.hash = "#/formulas";
     } else if (action.startsWith("formula-")) {
       if (!isAdmin()) throw new Error("Chỉ quản trị viên được sửa công thức.");
-      if (action === "formula-preview") previewFormula();
+      if (action === "formula-preview") showFormulaPreview();
       else if (action === "formula-save") {
         previewFormula();
         const previous = rows("CT_PriceFormulas").filter((item) => item.Product === formulaProduct && item.Active === "Yes");
@@ -1066,19 +1125,29 @@ document.addEventListener("click", async (e) => {
           EditedBy: account.username, EditedAt: new Date().toISOString(), Active: "Yes" });
         for (const item of previous) await update("CT_PriceFormulas", item.id, { Active: "No" });
         loadFormulaDraft(formulaProduct);
+        formulaEditingIndex = -1;
         formulasView();
         notify(`Đã lưu công thức ${formulaProduct} v${version}.`);
       } else {
         readFormulaEditor();
-        formulaDirty = true;
         const index = Number(target.closest(".formula-block")?.dataset.blockIndex);
-        if (action === "formula-add") formulaDraft.blocks.push({ type: "constant", label: "Khối mới", value: 0 });
-        if (action === "formula-delete") formulaDraft.blocks.splice(index, 1);
-        if (action === "formula-up" && index > 0)
+        if (action === "formula-edit") formulaEditingIndex = formulaEditingIndex === index ? -1 : index;
+        if (action === "formula-add") {
+          formulaDraft.blocks.push({ type: "constant", label: "Bước mới", value: 0 });
+          formulaEditingIndex = formulaDraft.blocks.length - 1;
+          formulaDirty = true;
+        }
+        if (action === "formula-delete") { formulaDraft.blocks.splice(index, 1); formulaEditingIndex = -1; formulaDirty = true; }
+        if (action === "formula-up" && index > 0) {
           [formulaDraft.blocks[index - 1], formulaDraft.blocks[index]] = [formulaDraft.blocks[index], formulaDraft.blocks[index - 1]];
-        if (action === "formula-down" && index < formulaDraft.blocks.length - 1)
+          formulaEditingIndex = index - 1; formulaDirty = true;
+        }
+        if (action === "formula-down" && index < formulaDraft.blocks.length - 1) {
           [formulaDraft.blocks[index + 1], formulaDraft.blocks[index]] = [formulaDraft.blocks[index], formulaDraft.blocks[index + 1]];
+          formulaEditingIndex = index + 1; formulaDirty = true;
+        }
         document.querySelector("#formula-blocks").innerHTML = formulaDraft.blocks.map(blockEditor).join("");
+        showFormulaPreview();
       }
     } else if (action === "cleanup-preview") {
       if (!isAdmin()) throw new Error("Chỉ quản trị viên được dọn môi trường thử.");
@@ -1273,14 +1342,20 @@ document.addEventListener("change", async (e) => {
       invalidateQuote();
     } else if (input.name === "formulaProduct" && route() === "/formulas") {
       loadFormulaDraft(input.value);
+      formulaEditingIndex = -1;
+      formulaSampleCode = "";
       formulasView();
-    } else if (["type", "source"].includes(input.dataset.blockKey) && route() === "/formulas") {
+    } else if (input.id === "formula-sample" && route() === "/formulas") {
+      formulaSampleCode = input.value;
+      showFormulaPreview();
+    } else if (["type", "source", "setting"].includes(input.dataset.blockKey) && route() === "/formulas") {
       readFormulaEditor();
       formulaDirty = true;
       const index = Number(input.closest(".formula-block").dataset.blockIndex);
       if (input.dataset.blockKey === "type")
         formulaDraft.blocks[index] = { type: input.value, label: formulaDraft.blocks[index].label || "Khối mới" };
       document.querySelector("#formula-blocks").innerHTML = formulaDraft.blocks.map(blockEditor).join("");
+      showFormulaPreview();
     } else if (input.name?.startsWith("filter") || input.name === "night") {
       const params = new URLSearchParams();
       params.set(
@@ -1331,7 +1406,11 @@ document.addEventListener("change", async (e) => {
   }
 });
 document.addEventListener("input", (e) => {
-  if (e.target.dataset.blockKey && route() === "/formulas") formulaDirty = true;
+  if (e.target.dataset.blockKey && route() === "/formulas") {
+    formulaDirty = true;
+    clearTimeout(formulaPreviewTimer);
+    formulaPreviewTimer = setTimeout(() => { if (route() === "/formulas") showFormulaPreview(); }, 250);
+  }
   if (e.target.dataset.pasteTable) previewPaste(e.target.dataset.pasteTable);
   if (e.target.closest("#new-form") && e.target.id !== "customer-message")
     invalidateQuote();
@@ -1361,6 +1440,8 @@ document.addEventListener("drop", (event) => {
   const to = Number(target.dataset.blockIndex);
   if (!Number.isInteger(from) || from < 0 || from >= formulaDraft.blocks.length) return;
   formulaDraft.blocks.splice(to, 0, formulaDraft.blocks.splice(from, 1)[0]);
+  formulaEditingIndex = -1;
   document.querySelector("#formula-blocks").innerHTML = formulaDraft.blocks.map(blockEditor).join("");
+  showFormulaPreview();
 });
 start();
