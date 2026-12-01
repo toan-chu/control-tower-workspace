@@ -33,6 +33,7 @@ import {
   flightTemplate,
 } from "./paste.js";
 import { calculateFormula, initialFormula } from "./price.js";
+import { commentTitle, presetTitle } from "./titles.js";
 
 const root = document.querySelector("#root");
 root.setAttribute("aria-busy", "false");
@@ -57,6 +58,7 @@ let account = null,
   formulaProduct = "OBC",
   formulaPreset = "",
   tileRowIndex = 0,
+  paletteOpen = true,
   formulaDirty = false,
   formulaSampleCode = "",
   formulaPreviewTimer,
@@ -410,7 +412,8 @@ function loadFormulaDraft(product, selected = "") {
   formulaPreset = current ? presetName(current) : `${product} chuẩn`;
   formulaDraft = migrateFormula(current ? JSON.parse(current.FormulaJson) : initialFormula(product));
   formulaDraft.version = Number(current?.Version || 1);
-  tileRowIndex = 0; formulaDirty = false;
+  tileRowIndex = matchMedia("(max-width: 760px)").matches ? -1 : 0;
+  paletteOpen = tileRowIndex >= 0; formulaDirty = false;
 }
 function sampleFormulaInput() {
   const shipment = rows("CT_Shipments").find((item) => item.Code === formulaSampleCode);
@@ -445,16 +448,16 @@ function formulaTilePalette(context) {
     <p>Kết quả dòng trên</p><div>${formulaDraft.rows.slice(0, tileRowIndex).map((row, index) => `<button type="button" class="tile tile-ref" draggable="true" data-tile-type="ref" data-tile-index="${index}">(${index + 1}) ${esc(row.label)}</button>`).join("") || '<small>Thêm một dòng trước.</small>'}</div></div>`;
 }
 function formulaRows(context) {
-  return formulaDraft.rows.map((row, index) => `<div class="equation-row ${tileRowIndex === index ? "selected" : ""}" data-row-index="${index}"><div class="equation-heading"><span class="step-index">${index + 1}</span><input data-row-label="${index}" value="${esc(row.label)}" aria-label="Tên dòng ${index + 1}"><strong data-row-result="${index}">—</strong></div><div class="equation-tiles" data-tile-drop="${index}">${row.tokens.map((tile, tileIndex) => `<button type="button" class="tile ${tileClass(tile)}" data-remove-tile="${index}:${tileIndex}" title="Bấm để bỏ ô">${esc(tileText(tile, context))} ×</button>`).join("") || '<span class="muted">Chọn ô ở kho bên dưới</span>'}</div><small class="equation-error" data-row-error="${index}"></small></div>`).join("");
+  return formulaDraft.rows.map((row, index) => `<div class="equation-row ${tileRowIndex === index ? "selected" : ""}" data-row-index="${index}"><div class="equation-heading"><button type="button" class="equation-summary" data-open-row="${index}" aria-expanded="${tileRowIndex === index}"><span class="step-index">${index + 1}</span><span class="equation-name">${esc(row.label)}</span><span class="equation-equals">=</span><strong data-row-result="${index}">—</strong><span class="equation-chevron" aria-hidden="true">⌄</span></button></div><div class="equation-editor"><label class="field">Tên dòng<input data-row-label="${index}" value="${esc(row.label)}" aria-label="Tên dòng ${index + 1}"></label><div class="equation-tiles" data-tile-drop="${index}">${row.tokens.map((tile, tileIndex) => `<span class="formula-token"><span class="tile ${tileClass(tile)}">${esc(tileText(tile, context))}</span><button type="button" class="remove-tile" data-remove-tile="${index}:${tileIndex}" aria-label="Xoá ô ${esc(tileText(tile, context))}" title="Xoá ô">✕</button></span>`).join("") || '<span class="muted">Chọn ô ở kho bên dưới</span>'}</div><small class="equation-error" data-row-error="${index}"></small>${button("Mở kho ô", "formula-open-palette", "ghost open-palette")}</div></div>`).join("");
 }
 function formulasView() {
   if (!formulaDraft) { loadFormulaDraft(formulaProduct); requestAnimationFrame(() => window.scrollTo(0, 0)); }
   const sampleShipments = rows("CT_Shipments").filter((item) => item.Product === formulaProduct);
   const context = tileContext(sampleFormulaInput(), { rates: rows("CT_AFRates"), baggage: rows("CT_BaggagePolicy") });
-  shell(`<div class="formula-page-head"><div><p class="eyebrow">QUẢN TRỊ · BÁO GIÁ</p><h2>Công thức ${formulaProduct}</h2><p>Xếp ô theo từng dòng; bấm một ô trong dòng để bỏ ô đó.</p></div><span class="formula-version">Bản nháp từ v${esc(formulaDraft.version)}</span></div>
+  shell(`<div class="formula-page-head"><div><p class="eyebrow">QUẢN TRỊ · BÁO GIÁ</p><h2>Công thức ${formulaProduct}</h2><p>Chọn một dòng để sửa; chạm ô ở kho để thêm, bấm ✕ để xoá.</p></div><span class="formula-version">Bản nháp từ v${esc(formulaDraft.version)}</span></div>
     <div class="formula-layout"><section class="formula-builder"><div class="formula-builder-head"><div><h3>Các dòng giá</h3><p>Chọn dòng, sau đó chạm ô bên dưới để xếp phép tính.</p></div>${select("Sản phẩm", "formulaProduct", ["OBC", "AOG", "NFO"], formulaProduct)}</div>
       <div class="grid two"><label class="field">Preset hiện có<select id="formula-preset">${presetNames(formulaProduct).map((name) => `<option ${name === formulaPreset ? "selected" : ""}>${esc(name)}</option>`).join("")}</select></label><label class="field">Tên preset<input id="preset-name" value="${esc(formulaPreset)}"></label></div>
-      <div id="formula-rows">${formulaRows(context)}</div><div class="formula-footer">${button("+ Thêm dòng", "formula-row-add", "ghost")}${button("Bỏ dòng đang chọn", "formula-row-delete", "ghost")}</div><div id="tile-palette">${formulaTilePalette(context)}</div>
+      <div id="formula-rows">${formulaRows(context)}</div><div class="formula-footer">${button("+ Thêm dòng", "formula-row-add", "ghost")}${button("Bỏ dòng đang chọn", "formula-row-delete", "ghost")}</div><div id="tile-palette" class="${paletteOpen && tileRowIndex >= 0 ? "open" : "closed"}"><div class="palette-header"><strong>Kho ô · dòng ${tileRowIndex + 1}</strong>${button("Đóng kho ô", "formula-close-palette", "ghost")}</div>${tileRowIndex >= 0 ? formulaTilePalette(context) : ""}</div>
       <label class="formula-check"><input id="formula-default" type="checkbox" ${rows("CT_PriceFormulas").find((item) => item.Product === formulaProduct && presetName(item) === formulaPreset)?.IsDefault === "Yes" ? "checked" : ""}> Dùng làm preset mặc định khi báo giá</label>
       <div class="formula-footer">${button("Lưu phiên bản mới", "formula-save")}</div></section>
     <aside class="formula-preview"><div class="preview-head"><p class="eyebrow">BẢN XEM THỬ</p><h3>Giá được tính ra sao?</h3><p>Mỗi ô hiển thị số của lô đang chọn.</p></div><label class="field">Lô dùng để thử<select id="formula-sample"><option value="">Ví dụ có sẵn</option>${sampleShipments.map((item) => `<option value="${esc(item.Code)}" ${item.Code === formulaSampleCode ? "selected" : ""}>${esc(item.Code)} · ${esc(item.Origin)}–${esc(item.Destination)}</option>`).join("")}</select></label><div id="formula-result"></div>${button("Tính lại", "formula-preview", "ghost")}</aside></div>`, "Công thức giá");
@@ -480,7 +483,7 @@ function previewFormula() {
   document.querySelectorAll("[data-row-error]").forEach((node) => { node.textContent = ""; });
   document.querySelector("#formula-result").innerHTML = `<div class="preview-total"><span>TỔNG ƯỚC TÍNH</span><strong>${money(result.total)} <small>${esc(result.currency)}</small></strong><em>Công thức v${esc(formulaDraft.version)}</em></div>
     <div class="preview-weights"><div><span>Kg thực</span><strong>${result.weight.real.toFixed(2)}</strong></div><div><span>Thể tích</span><strong>${result.weight.volume.toFixed(2)}</strong></div><div><span>Tính cước</span><strong>${result.weight.chargeable.toFixed(2)}</strong></div></div>
-    <h4>Chi tiết từng dòng</h4><ol class="preview-lines">${result.lines.map((line) => `<li><div><strong>${esc(line.label)}</strong><small>${esc(previewDetail(line.detail))}</small></div><b>${money(line.amount)}</b></li>`).join("")}</ol>`;
+    <details class="preview-detail-box" ${matchMedia("(max-width: 760px)").matches ? "" : "open"}><summary>Chi tiết từng dòng</summary><ol class="preview-lines">${result.lines.map((line) => `<li><div><strong>${esc(line.label)}</strong><small>${esc(previewDetail(line.detail))}</small></div><b>${money(line.amount)}</b></li>`).join("")}</ol></details>`;
 }
 function shipmentsView() {
   const params = new URLSearchParams(
@@ -762,7 +765,7 @@ async function saveShipment() {
     const fresh = await freshShipmentCodes(draft.product);
     code = nextCode(draft.product, fresh);
     const fields = {
-    Title: draft.customer.startsWith("TEST") ? `TEST ${code}` : code,
+    Title: environment === "test" && draft.customer.startsWith("TEST") ? `TEST ${code}` : code,
     Code: code,
     Product: draft.product,
     Stage: "Báo giá",
@@ -790,7 +793,7 @@ async function saveShipment() {
     PriceExplanationJson: JSON.stringify(chosen.priceLines || []),
     };
     fields.Code = code;
-    fields.Title = draft.customer.startsWith("TEST") ? `TEST ${code}` : code;
+    fields.Title = environment === "test" && draft.customer.startsWith("TEST") ? `TEST ${code}` : code;
     fields.QuoteMessage = quoteCode ? quoteText.replaceAll(quoteCode, code) : quoteText;
     try { shipment = await add("CT_Shipments", fields); break; }
     catch (error) {
@@ -837,7 +840,7 @@ function ensureNoAlert(code) {
     throw new Error("Cần bấm Đã đọc ở cảnh báo trước khi đi tiếp.");
 }
 function titleForShipment(code, title) {
-  return rows("CT_Shipments")
+  return environment === "test" && rows("CT_Shipments")
     .find((x) => x.Code === code)
     ?.Title?.startsWith("TEST ")
     ? title.startsWith("TEST ") ? title : `TEST ${title}`
@@ -1157,7 +1160,7 @@ async function approveCase(id) {
   const key = `case-${id}`;
   if (!rows("CT_Rules").some((x) => x.RuleKey === key)) {
     await add("CT_Rules", {
-      Title: item.Title.startsWith("TEST")
+      Title: environment === "test" && item.Title.startsWith("TEST")
         ? `TEST luật ${item.Title.slice(5)}`
         : `Luật ${item.Title}`,
       RuleKey: key,
@@ -1224,12 +1227,6 @@ function feedbackView() {
 }
 document.addEventListener("click", async (e) => {
   const selectedEquation = e.target.closest(".equation-row");
-  if (selectedEquation && e.target.matches("[data-row-label]")) {
-    tileRowIndex = Number(selectedEquation.dataset.rowIndex);
-    document.querySelectorAll(".equation-row").forEach((row) => row.classList.toggle("selected", Number(row.dataset.rowIndex) === tileRowIndex));
-    document.querySelector("#tile-palette").innerHTML = formulaTilePalette(tileContext(sampleFormulaInput(), { rates: rows("CT_AFRates"), baggage: rows("CT_BaggagePolicy") }));
-    return;
-  }
   const removable = e.target.closest("[data-remove-tile]");
   if (removable) {
     readFormulaEditor();
@@ -1245,8 +1242,12 @@ document.addEventListener("click", async (e) => {
     if (paletteTile.dataset.tileIndex) tile.index = Number(paletteTile.dataset.tileIndex);
     formulaDraft.rows[tileRowIndex].tokens.push(tile); formulaDirty = true; formulasView(); return;
   }
-  if (selectedEquation && !e.target.closest("[data-action]")) {
-    readFormulaEditor(); tileRowIndex = Number(selectedEquation.dataset.rowIndex); formulasView(); return;
+  if (selectedEquation && e.target.closest("[data-open-row]")) {
+    readFormulaEditor();
+    const index = Number(selectedEquation.dataset.rowIndex);
+    tileRowIndex = tileRowIndex === index && matchMedia("(max-width: 760px)").matches ? -1 : index;
+    paletteOpen = tileRowIndex >= 0;
+    formulasView(); return;
   }
   const selectedRow = e.target.closest("[data-select-shipment]");
   if (selectedRow) {
@@ -1306,6 +1307,8 @@ document.addEventListener("click", async (e) => {
     } else if (action.startsWith("formula-") || action === "tile-number") {
       if (!isAdmin()) throw new Error("Chỉ quản trị viên được sửa công thức.");
       if (action === "formula-preview") showFormulaPreview();
+      else if (action === "formula-close-palette") { paletteOpen = false; document.querySelector("#tile-palette").className = "closed"; }
+      else if (action === "formula-open-palette") { paletteOpen = true; document.querySelector("#tile-palette").className = "open"; }
       else if (action === "formula-save") {
         previewFormula();
         const name = document.querySelector("#preset-name")?.value.trim();
@@ -1313,7 +1316,7 @@ document.addEventListener("click", async (e) => {
         const current = rows("CT_PriceFormulas").filter((item) => item.Product === formulaProduct && presetName(item) === name);
         const version = Math.max(0, ...current.map((item) => Number(item.Version || 0))) + 1;
         const makeDefault = document.querySelector("#formula-default")?.checked;
-        await add("CT_PriceFormulas", { Title: `TEST ${name} v${version}`, Product: formulaProduct, PresetName: name,
+        await add("CT_PriceFormulas", { Title: presetTitle(name, version, environment), Product: formulaProduct, PresetName: name,
           IsDefault: makeDefault ? "Yes" : "No", Version: version,
           FormulaJson: JSON.stringify({ ...formulaDraft, product: formulaProduct, version }),
           EditedBy: account.username, EditedAt: new Date().toISOString(), Active: "Yes" });
@@ -1326,8 +1329,11 @@ document.addEventListener("click", async (e) => {
         formulaDraft.rows.splice(formulaDraft.rows.length - 1, 0, { label: "Dòng mới", tokens: [] });
         const added = formulaDraft.rows.length - 2;
         formulaDraft.rows.at(-1).tokens.push({ type: "op", value: "+" }, { type: "ref", index: added });
-        tileRowIndex = formulaDraft.rows.length - 2; formulaDirty = true; formulasView();
+        tileRowIndex = formulaDraft.rows.length - 2;
+        paletteOpen = !matchMedia("(max-width: 760px)").matches;
+        formulaDirty = true; formulasView();
       } else if (action === "formula-row-delete") {
+        if (tileRowIndex < 0) throw new Error("Chọn dòng cần bỏ trước.");
         if (formulaDraft.rows.length <= 2 || tileRowIndex === formulaDraft.rows.length - 1) throw new Error("Giữ ít nhất một dòng và dòng TỔNG.");
         readFormulaEditor(); formulaDraft.rows.splice(tileRowIndex, 1);
         for (const row of formulaDraft.rows) {
@@ -1515,7 +1521,7 @@ document.addEventListener("submit", async (e) => {
     } else {
       const v = values(form);
       await add("CT_Feedback", {
-        Title: v.comment.startsWith("TEST")
+        Title: environment === "test" && v.comment.startsWith("TEST")
           ? `TEST Góp ý ${v.page}`
           : `Góp ý ${v.page}`,
         Page: v.page,
@@ -1669,7 +1675,7 @@ document.addEventListener("keydown", async (event) => {
     if (!body || !code) return;
     event.target.disabled = true;
     try {
-      const item = await add("CT_Comments", { Title: `TEST ${code} bình luận`, ShipmentCode: code, Body: body,
+      const item = await add("CT_Comments", { Title: commentTitle(code, environment), ShipmentCode: code, Body: body,
         CommentAuthor: account.name || account.username, CreatedAt: new Date().toISOString() });
       commentsForShipment.push(item); commentsCode = code;
       document.querySelector("#shipment-comments")?.insertAdjacentHTML("beforeend", `<p class="comment"><strong>${esc(item.CommentAuthor)}</strong><small>${dateText(item.CreatedAt)}</small><span>${esc(item.Body)}</span></p>`);

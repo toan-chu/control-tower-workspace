@@ -737,17 +737,36 @@ hr {
 .equation-heading { display: flex; align-items: center; gap: 10px; }
 .equation-heading input { min-width: 0; flex: 1; border: 0; border-bottom: 1px solid #d5c4e1; background: transparent; padding: 6px 0; font-weight: 800; }
 .equation-heading strong { font-size: 12px; white-space: nowrap; color: #4d148c; }
+.equation-summary { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.equation-summary .equation-name { flex: 1; min-width: 0; font-weight: 800; }
+.equation-summary .equation-equals { color: #887695; }
+.equation-summary .equation-chevron { margin-left: 5px; color: #6d477e; font-size: 22px; }
+.equation-row.selected .equation-chevron { transform: rotate(180deg); }
+.equation-editor { display: none; padding-top: 10px; }
+.equation-row.selected .equation-editor { display: block; }
+.equation-editor .field { margin: 0; }
+.equation-editor input { width: 100%; }
 .equation-tiles { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-height: 50px; margin-top: 9px; padding: 6px; border: 1px dashed #dbcee5; border-radius: 9px; }
+.formula-token { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+.formula-token .tile { display: inline-flex; align-items: center; cursor: default; }
+.remove-tile { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid #e2cbd6; border-radius: 10px; background: #fff; color: #a3314d; font-size: 18px; }
+.remove-tile:hover { background: #fff0f3; }
+#tile-palette.closed { display: none; }
+.palette-header { display: none; }
+.open-palette { display: none; }
 .tile-palette { margin-top: 18px; padding: 15px; background: #f8f5fb; border-radius: 12px; }
 .tile-palette h4 { margin: 0 0 8px; }.tile-palette p { margin: 12px 0 5px; color: #736a79; font-size: 11px; font-weight: 800; }
 .tile-palette > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .tile { min-height: 44px; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: grab; }
 .tile-input { background: #e6f1ff; color: #185686; }.tile-setting { background: #e9f6ec; color: #216341; }
-.tile-number { background: #fff1df; color: #9d5104; }.tile-ref { background: #f1e8fa; color: #5b2b86; }.tile-op, .tile-paren { background: #ede8f1; color: #432c55; }
+.tile-number { background: #fff1df; color: #9d5104; }.tile-ref { background: #f1e8fa; color: #5b2b86; }.tile-op, .tile-paren { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; width: 44px; height: 44px; padding: 0; border: 2px solid #8a6a9c; border-radius: 50%; background: transparent; color: #432c55; font-size: 20px; }
 #tile-number-input { width: 95px; min-height: 44px; padding: 7px; border: 1px solid #cbbbd7; border-radius: 8px; }
 .equation-error { display: block; color: #b32b31; }
+.preview-detail-box summary { display: flex; align-items: center; min-height: 44px; font-weight: 800; cursor: pointer; }
 .dark-mode .equation-row, .dark-mode .tile-palette { background: #241a2f; border-color: #5b4567; }
 .dark-mode .equation-row.selected { background: #35213e; }
+.dark-mode .tile-op, .dark-mode .tile-paren { color: #f2ddff; border-color: #c99bea; }
+.dark-mode .remove-tile { background: #2d2139; color: #ffc5d3; border-color: #81566c; }
 .admin-dashboard { margin-bottom: 18px; }
 .dashboard-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 .dashboard-range { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -777,8 +796,8 @@ hr {
   .brand strong { display: none; }.brand img { width: 83px; }
   .top-actions { width: auto; flex: 1; justify-content: flex-end; gap: 4px; }
   .quick-search { width: 44px; height: 44px; padding: 0; border: 0; }
-  .quick-search input { width: 44px; padding: 0 6px; font-size: 0; }
-  .quick-search input:focus { position: absolute; top: 8px; left: 14px; width: calc(100% - 28px); font-size: 14px; background: #fff; z-index: 12; border: 1px solid #b59ac9; border-radius: 8px; padding: 0 12px; }
+  .quick-search input { width: 44px; min-height: 44px; padding: 0 6px; font-size: 0; }
+  .quick-search input:focus { position: absolute; top: 8px; left: 14px; width: calc(100% - 28px); min-height: 44px; font-size: 14px; background: #fff; z-index: 12; border: 1px solid #b59ac9; border-radius: 8px; padding: 0 12px; }
   .quick-search:before { content: '⌕'; font-size: 25px; position: absolute; pointer-events: none; padding-left: 8px; }
   .topbar [data-action="logout"] { font-size: 0; min-width: 44px; padding: 8px; }
   .topbar [data-action="logout"]::before { content: '⇥'; font-size: 21px; }
@@ -792,4 +811,17 @@ hr {
   .equation-heading { flex-wrap: wrap; }.equation-heading strong { width: 100%; padding-left: 44px; }
   .primary-new { position: static; min-width: 44px; width: 44px; min-height: 44px; padding: 6px; box-shadow: none; font-size: 0; }
   .primary-new::before { content: '+'; font-size: 24px; }
+  .formula-page-head { margin-bottom: 14px; }
+  .formula-builder-head { margin-bottom: 12px; }
+  .formula-footer { margin-top: 12px; }
+  .equation-row { margin: 7px 0; padding: 7px 10px; }
+  .equation-summary .equation-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .equation-summary strong { max-width: 105px; overflow: hidden; text-overflow: ellipsis; }
+  #tile-palette.open { position: fixed; left: 0; right: 0; bottom: 68px; z-index: 15; max-height: min(60vh, 500px); overflow: auto; padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border: 1px solid #d8c5e6; border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 -16px 45px #30104440; }
+  .palette-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .palette-header button { min-height: 44px; }
+  .open-palette { display: inline-flex; margin-top: 10px; min-height: 44px; }
+  #tile-palette .tile-palette { margin: 0; padding: 0; background: transparent; }
+  #tile-palette .tile-palette h4 { display: none; }
+  .dark-mode #tile-palette.open { background: #241a2f; border-color: #694b78; }
 }

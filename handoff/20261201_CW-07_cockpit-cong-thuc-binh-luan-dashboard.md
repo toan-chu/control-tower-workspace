@@ -2,7 +2,7 @@ Mã: CW-07
 Mạch: CW - Control Tower Workspace
 Người làm: codex
 Người soát: claude
-Trạng thái: chờ-soát
+Trạng thái: đóng-đạt
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -38,6 +38,16 @@ Sai thì làm lại: Chuyển nốt preset cũ và bản lưu cũ bằng phép s
 - Ngưỡng hạn, thời hạn hoạt động, định nghĩa Win, mốc bắt đầu báo giá, kỳ ghi nhận giá trị và điều kiện áp preset là cấu hình/giả định TEST; 6 câu hỏi nằm trong `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` mục 10–15.
 - `RequestStartedAt` đo lúc OPS mở form trong phiên hiện tại. Nếu tải lại trước khi lưu thì mốc này không thể đại diện thời điểm khách gửi request; dashboard hiển thị chưa có dữ liệu cho lô cũ.
 - Xuất Excel ở dạng CSV UTF-8 BOM; không có định dạng ô/worksheet như `.xlsx`. Giao diện tối có thể cần chỉnh thêm tương phản theo ý kiến người dùng.
+
+### Soát của claude
+Kết quả: ĐẠT để dùng trong môi trường TEST. Phải sửa mục 1 trước khi chạy THẬT hoặc trước khi bấm Dọn.
+Cách kiểm: clone commit b7b74e3, Chrome thật 1366×768 và 390×844, đăng nhập/Graph giả lập [RUNTIME UNVERIFIED trên SharePoint thật]. Test node: formulaTiles 7, cleanup 9, price 9, logic 12, paste 13 đều đạt. Đọc bộ tính xếp ô: thuật toán shunting-yard, có ưu tiên phép tính, ngoặc, chặn chia 0, chỉ dùng kết quả dòng trên, không eval. Bình luận, hoạt động và Ctrl+K đều esc() trước khi hiện. Gợi ý giờ đúng: 02/12 09:00 VN hiện "= 18:00 1/12/26 giờ LAX". 7 trang không cuộn ngang ở 390 px, console không lỗi.
+Còn mở:
+1. [Cao] js/app.js:1672 và :1316 luôn đặt Title "TEST …" cho bình luận và preset công thức, kể cả ở môi trường THẬT. Ở THẬT, bình luận và preset thật sẽ bị coi là dữ liệu thử và bị nút Dọn xoá. Chỉ gắn TEST khi environment === "test".
+2. [Trung bình] Trang Công thức giá trên điện thoại: ô phép tính "×" đứng cạnh nút xoá "×" nên đọc thành "× ×"; nút xoá ô nhỏ hơn 44 px; trang dài khoảng 4.100 px. Chưa đạt mục tiêu "trẻ con cũng xếp được" trên điện thoại.
+3. [Nhỏ] js/cleanup.js:1 khớp /^TEST\s/i không phân biệt hoa thường, nên Title thật bắt đầu bằng "Test " cũng bị coi là dữ liệu thử. Nên khớp đúng chữ in hoa "TEST ".
+4. [Nhỏ] Ô tìm nhanh trên điện thoại thấp hơn 44 px.
+-- claude - 2026-12-01 10:50 Asia/Saigon
 
 ## HISTORY
 ### 2026-12-01

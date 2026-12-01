@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { resolve } from "node:path";
 
 test("CW-07: cockpit, bình luận, preset, quản trị và tiện ích", async ({ page }) => {
+  test.setTimeout(90000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const first = performance.now();
@@ -39,12 +40,18 @@ test("CW-07: cockpit, bình luận, preset, quản trị và tiện ích", async
   await expect(page.locator(".equation-row")).toHaveCount(7);
   await page.screenshot({ path: resolve(import.meta.dirname, `../../handoff/shots/20261201_CW-07_${test.info().project.name}_formula.png`), mask: [page.locator(".top-user span")], maskColor: "#fff", style: ".toast { visibility: hidden !important; }" });
   await page.locator(".equation-row").last().locator(".equation-heading").click();
+  console.log(`${test.info().project.name}: mở dòng cuối`);
   await page.locator('#tile-palette [data-tile-type="op"][data-tile-value="+"]').click();
+  console.log(`${test.info().project.name}: thêm ô lỗi`);
   await expect(page.locator(".preview-error")).toContainText("Dòng 7");
+  if (test.info().project.name === "phone") await page.getByRole("button", { name: "Đóng kho ô" }).click();
   await page.locator(".equation-row").last().locator("[data-remove-tile]").last().click();
+  console.log(`${test.info().project.name}: xoá ô lỗi`);
   await expect(page.locator(".preview-total")).toBeVisible();
   await page.getByRole("button", { name: "+ Thêm dòng" }).click();
+  console.log(`${test.info().project.name}: thêm dòng`);
   await page.locator(".equation-row.selected [data-row-label]").fill("Phụ phí TEST");
+  if (test.info().project.name === "phone") await page.getByRole("button", { name: "Mở kho ô" }).click();
   await page.locator("#tile-number-input").fill("5");
   await page.getByRole("button", { name: "Thêm số" }).click();
   await page.locator("#preset-name").fill(`TEST CW07 ${test.info().project.name}`);
