@@ -48,6 +48,8 @@ export function routeRate(product, origin, destination, rates) {
   );
 }
 export function quoteObcDetails(input, policies, settings, formula = initialFormula("OBC")) {
+  const usesBaggage = formula.blocks?.some((block) => block.type === "lookup" && block.table === "BaggagePolicy")
+    || formula.rows?.some((row) => row.tokens.some((tile) => tile.type === "input" && ["excess", "excessKg", "excessRate"].includes(tile.key)));
   const rejected = [];
   const options = input.flights
     .map((flight, index) => {
@@ -72,7 +74,7 @@ export function quoteObcDetails(input, policies, settings, formula = initialForm
           x.Airline?.toUpperCase() === flight.airline.toUpperCase() &&
           x.Cabin?.toLowerCase() === flight.cabin.toLowerCase(),
       );
-      if (!reason && formula.blocks.some((block) => block.type === "lookup" && block.table === "BaggagePolicy") &&
+      if (!reason && usesBaggage &&
         (!policy || policy.Currency !== "USD")) reason = "Thiếu chính sách hành lý bằng USD";
       if (reason) {
         rejected.push({ airline: flight.airline, number: flight.number, reason });
@@ -80,10 +82,11 @@ export function quoteObcDetails(input, policies, settings, formula = initialForm
       }
       const priced = calculateFormula(formula, { ...input, product: "OBC", flight },
         { baggage: policies, rates: [] }, settings);
-      const dayBlock = formula.blocks.find((block) => block.type === "perDay");
+      const dayBlock = formula.blocks?.find((block) => block.type === "perDay") ||
+        (formula.rows?.some((row) => row.tokens.some((tile) => tile.type === "input" && tile.key === "days")) ? {} : null);
       const days = dayBlock ? chargeDays(flight.departure, flight.arrival, !!dayBlock.includeWeekends) : 0;
       const breakdown = priced.breakdown;
-      const excess = breakdown["Excess baggage"] || 0;
+      const excess = breakdown["Excess baggage"] || breakdown.Excess || 0;
       return {
         ...flight,
         inputIndex: index,
@@ -91,13 +94,13 @@ export function quoteObcDetails(input, policies, settings, formula = initialForm
         currency: priced.currency,
         formulaVersion: priced.formulaVersion,
         priceLines: priced.lines,
-        ticket: (breakdown["Vé máy bay"] || 0) + (breakdown["Hệ số an toàn vé"] || 0),
+        ticket: (breakdown["Vé máy bay"] || 0) + (breakdown["Hệ số an toàn vé"] || 0) + (breakdown["Tiền vé"] || 0),
         excess,
-        flyer: breakdown["Flyer Charges"] || 0,
-        first: breakdown["First Mile"] || 0,
-        last: breakdown["Last Mile"] || 0,
+        flyer: breakdown["Flyer Charges"] || breakdown.Flyer || 0,
+        first: breakdown["First Mile"] || breakdown["First mile"] || 0,
+        last: breakdown["Last Mile"] || breakdown["Last mile"] || 0,
         profit: breakdown.Profit || 0,
-        reason: `${flight.airline} ${flight.number}; ${dayBlock ? `${days} ngày flyer; ` : ""}${formula.blocks.some((block) => block.table === "BaggagePolicy") ? `excess ${excess.toFixed(0)} USD` : `công thức v${formula.version}`}`,
+        reason: `${flight.airline} ${flight.number}; ${dayBlock ? `${days} ngày flyer; ` : ""}${usesBaggage ? `excess ${excess.toFixed(0)} USD` : `công thức v${formula.version}`}`,
         warning: transit ? `Transit ${transit} giờ` : "Bay thẳng",
       };
     })

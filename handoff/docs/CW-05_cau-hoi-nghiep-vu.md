@@ -13,3 +13,12 @@ Giao diện có nhãn **Chờ CX/Pricing chốt** ở trang công thức giá. C
 9. **Canvas kéo nối tự do có cần không?** CW-05 chỉ dùng danh sách khối kéo đổi thứ tự và nút ↑/↓ trên điện thoại. Chỉ nâng cấp thành canvas nếu Pricing cần nhánh lồng nhau khó diễn đạt bằng khối Nếu… thì… hiện tại.
 
 Các câu trên cần người có trách nhiệm nghiệp vụ quyết. Codex không tự thay giá mẫu hay điều kiện duyệt thành luật chính thức.
+
+## Bổ sung từ CW-07
+
+10. **Ngưỡng việc sắp hạn:** Bản TEST đặt `DeadlineYellowMinutes = 120` và `DeadlineRedMinutes = 30` trong Settings; xanh là còn trên ngưỡng vàng, vàng là từ ngưỡng đỏ đến vàng, đỏ là thấp hơn ngưỡng đỏ hoặc đã trễ. OPS cần chốt ngưỡng và liệu ca đêm có ngưỡng riêng.
+11. **Hoạt động gần đây:** Bản TEST đặt `ActivityDays = 14` trong Settings. CX cần chốt thời hạn tra hoạt động và yêu cầu lưu trữ lâu hơn trong chi tiết lô.
+12. **Tỷ lệ thắng báo giá:** Dashboard tạm tính Win / (Win + Từ chối); báo giá còn chờ không vào mẫu số. Sales cần chốt cách tính khi khách hỏi lại, báo giá nhiều lần hoặc bỏ lỡ cơ hội.
+13. **Thời gian báo giá:** Bản mới đo từ khi OPS mở form Yêu cầu mới đến khi lưu lô; lô cũ chưa có mốc bắt đầu thì hiển thị “chưa có dữ liệu”. Sales cần chốt mốc bắt đầu thực tế (khách gửi yêu cầu, OPS nhập, hay nhận email).
+14. **Giá trị lô Win:** Dashboard cộng giá đã báo của lô Win theo ngày tạo lô, nhóm theo tuần bắt đầu thứ Hai hoặc tháng. Đây không phải doanh thu kế toán. Sales/Pricing cần chốt dùng ngày Win hay ngày tạo và có quy đổi tiền tệ hay không.
+15. **Preset và hãng bay:** Preset mặc định chọn theo sản phẩm, OPS có thể đổi khi báo giá. Pricing cần chốt điều kiện áp preset theo khách, tuyến, số flyer và người được sửa.

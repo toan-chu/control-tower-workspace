@@ -317,12 +317,12 @@ test("CW-02: OBC, AOG, case và Graph", async ({ page }) => {
   await expect(page.locator("#handoff")).toHaveValue("TEST bản nháp bàn giao chưa lưu");
   await page.getByRole("button", { name: /Win · Bắt đầu làm hàng/ }).click();
   await settled(page);
-  await expect(page.getByText(taskTitle).first()).toBeVisible();
+  await expect(page.locator(".task strong").filter({ hasText: taskTitle }).first()).toBeVisible();
   await finishTasks(page);
   await flyAndDeliver(page, aog, "AOG");
 
-  await navigate(page, "Nhắc việc");
-  await expect(page.getByRole("heading", { name: /Lô sắp đáp/ })).toBeVisible();
+  await page.getByRole("button", { name: "Nhắc việc" }).click();
+  await expect(page.locator("#notification-list")).toBeVisible();
   await navigate(page, "Góp ý");
   await page.locator("[name=comment]").fill(feedbackComment);
   await page

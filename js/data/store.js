@@ -1,5 +1,6 @@
 import { config } from "../config.js";
 import { schema, documents, sample } from "../schema.js";
+import { isTestTitle, isSampleTitle } from "../cleanup.js";
 
 const root = "https://graph.microsoft.com/v1.0";
 export const environment = new URLSearchParams(location.search).get("env") === "live" ? "live" : "test";
@@ -12,6 +13,10 @@ let ids = JSON.parse(sessionStorage.getItem(idsKey) || "{}");
 let data = JSON.parse(sessionStorage.getItem(cacheKey) || "{}");
 let listeners = new Set();
 let loadMs = 0;
+const requestTimes = [];
+let totalCalls = 0;
+export const graphCallsLastMinute = () => requestTimes.filter((time) => time >= Date.now() - 60000).length;
+export const graphTotalCalls = () => totalCalls;
 const publish = () => {
   sessionStorage.setItem(cacheKey, JSON.stringify(data));
   listeners.forEach((fn) => fn(data));
@@ -63,6 +68,9 @@ function errorFor(status, body) {
 async function request(path, options = {}) {
   if (!auth) throw new Error("Bạn cần đăng nhập trước.");
   const token = await auth();
+  requestTimes.push(Date.now());
+  totalCalls++;
+  while (requestTimes[0] < Date.now() - 60000) requestTimes.shift();
   const res = await fetch(path.startsWith("https://") ? path : root + path, {
     ...options,
     headers: {
@@ -121,6 +129,14 @@ function listPath(name) {
     throw new Error(`Chưa khởi tạo ${name}. Mở Khởi tạo hệ thống.`);
   return `/sites/${ids.site}/lists/${ids.lists[name]}`;
 }
+async function eventIndexReady() {
+  if (ids.eventsIndexed === undefined && ids.lists?.CT_ShipmentEvents) {
+    const columns = await pages(`${listPath("CT_ShipmentEvents")}/columns?$select=name,indexed&$top=200`);
+    ids.eventsIndexed = !!columns.find((column) => column.name === "OccurredAt" && column.indexed);
+    saveIds();
+  }
+  return ids.eventsIndexed === true;
+}
 async function pages(path) {
   const rows = [];
   let next = path;
@@ -134,16 +150,20 @@ async function pages(path) {
 export async function refresh() {
   const start = performance.now();
   await listIds();
-  const names = Object.keys(schema).filter((name) => ids.lists[name]);
+  const names = Object.keys(schema).filter((name) => name !== "CT_Comments" && ids.lists[name]);
   if (!names.length) {
     loadMs = Math.round(performance.now() - start);
     publish();
     return data;
   }
+  const activityDays = Number((data.CT_Settings || []).find((item) => item.SettingKey === "ActivityDays")?.SettingValue
+    || sample.CT_Settings.find((item) => item.SettingKey === "ActivityDays")?.SettingValue);
+  const since = new Date(Date.now() - activityDays * 86400000).toISOString();
+  const filterEvents = names.includes("CT_ShipmentEvents") && await eventIndexReady();
   const requests = names.map((name, i) => ({
     id: String(i + 1),
     method: "GET",
-    url: `${listPath(name)}/items?$expand=fields($select=${["Title", ...schema[name].map((c) => c.name)].join(",")})&$select=id,fields&$top=200`,
+    url: `${listPath(name)}/items?$expand=fields($select=${["Title", ...schema[name].map((c) => c.name)].join(",")})&$select=id,fields&$top=200${name === "CT_ShipmentEvents" && filterEvents ? `&$filter=fields/OccurredAt ge '${since}'` : ""}`,
   }));
   const batch = await request("/$batch", {
     method: "POST",
@@ -178,9 +198,7 @@ export async function initialize(onProgress = () => {}) {
       ids.lists[name] = created.id;
       saveIds();
     }
-    const current = await pages(
-      `${listPath(name)}/columns?$select=name&$top=200`,
-    );
+    const current = await pages(`${listPath(name)}/columns?$select=id,name,indexed&$top=200`);
     const known = new Set(current.map((c) => c.name));
     for (const column of columns)
       if (!known.has(column.name)) {
@@ -190,6 +208,12 @@ export async function initialize(onProgress = () => {}) {
           body: column,
         });
       }
+      else if (column.indexed && !current.find((item) => item.name === column.name)?.indexed) {
+        const found = current.find((item) => item.name === column.name);
+        onProgress(`Đánh index ${name}.${column.name}`);
+        await request(`${listPath(name)}/columns/${found.id}`, { method: "PATCH", body: { indexed: true } });
+      }
+    if (name === "CT_ShipmentEvents") { ids.eventsIndexed = true; saveIds(); }
   }
   if (!ids.lists[documents]) {
     onProgress(`Tạo ${documents}`);
@@ -201,6 +225,16 @@ export async function initialize(onProgress = () => {}) {
     saveIds();
   }
   await refresh();
+  if (environment === "test" && data.CT_Settings?.length) {
+    for (const row of sample.CT_Settings.filter((item) => ["DeadlineYellowMinutes", "DeadlineRedMinutes", "ActivityDays"].includes(item.SettingKey)))
+      if (!data.CT_Settings.some((item) => item.SettingKey === row.SettingKey))
+        await add("CT_Settings", { ...row, Title: `TEST ${row.Title}` });
+  }
+  if (environment === "test" && data.CT_MessageTemplates?.length) {
+    for (const row of sample.CT_MessageTemplates.filter((item) => item.Language === "EN"))
+      if (!data.CT_MessageTemplates.some((item) => item.TemplateKey === row.TemplateKey && item.Language === "EN"))
+        await add("CT_MessageTemplates", { ...row, Title: `TEST ${row.Title}` });
+  }
 }
 export async function seed(onProgress = () => {}) {
   await refresh();
@@ -293,6 +327,32 @@ export const settings = (key) =>
     (data.CT_Settings || []).find((x) => x.SettingKey === key)?.SettingValue,
   );
 export const rows = (name) => data[name] || [];
+const safeFilter = (value) => String(value).replaceAll("'", "''");
+export async function shipmentComments(code) {
+  await listIds();
+  if (!ids.lists.CT_Comments) return [];
+  const query = `$expand=fields($select=Title,ShipmentCode,Body,CommentAuthor,CreatedAt)&$select=id,fields&$filter=fields/ShipmentCode eq '${safeFilter(code)}'&$top=200`;
+  return (await pages(`${listPath("CT_Comments")}/items?${query}`)).map((item) => ({ id: item.id, ...item.fields }));
+}
+export async function recentComments(days) {
+  await listIds();
+  if (!ids.lists.CT_Comments) return [];
+  const since = new Date(Date.now() - days * 86400000).toISOString();
+  const query = `$expand=fields($select=Title,ShipmentCode,Body,CommentAuthor,CreatedAt)&$select=id,fields&$filter=fields/CreatedAt ge '${since}'&$top=200`;
+  return (await pages(`${listPath("CT_Comments")}/items?${query}`)).map((item) => ({ id: item.id, ...item.fields }));
+}
+export async function loadShipmentEvents(code) {
+  await listIds();
+  if (!ids.lists.CT_ShipmentEvents) return [];
+  const query = `$expand=fields($select=${["Title", ...schema.CT_ShipmentEvents.map((column) => column.name)].join(",")})&$select=id,fields&$filter=fields/ShipmentCode eq '${safeFilter(code)}'&$top=200`;
+  const items = (await pages(`${listPath("CT_ShipmentEvents")}/items?${query}`)).map((item) => ({ id: item.id, ...item.fields }));
+  data.CT_ShipmentEvents = [
+    ...(data.CT_ShipmentEvents || []).filter((item) => item.ShipmentCode !== code),
+    ...items,
+  ];
+  publish();
+  return items;
+}
 export async function freshShipmentCodes(product, today = new Date()) {
   await listIds();
   const prefixCode = `${product}-${String(today.getFullYear()).slice(-2)}${String(today.getMonth() + 1).padStart(2, "0")}-`;
@@ -306,7 +366,7 @@ export async function cleanupPreview() {
   const all = await pages(`/sites/${site}/lists?$select=id,displayName&$top=200`);
   const testLists = all.filter((item) => item.displayName?.startsWith("CTTEST_"));
   const liveLists = all.filter((item) => item.displayName?.startsWith("CT_") && item.displayName !== "CT_Documents");
-  const liveItems = [];
+  const liveItems = [], sampleItems = [], documentItems = [];
   let testRows = 0;
   for (const list of testLists) {
     const items = await pages(`/sites/${site}/lists/${list.id}/items?$select=id&$top=200`);
@@ -314,16 +374,28 @@ export async function cleanupPreview() {
   }
   for (const list of liveLists) {
     const items = await pages(`/sites/${site}/lists/${list.id}/items?$expand=fields($select=Title)&$select=id,fields&$top=200`);
-    for (const item of items) if (/TEST/i.test(item.fields?.Title || ""))
-      liveItems.push({ listId: list.id, itemId: item.id, listName: list.displayName });
+    for (const item of items) {
+      const title = item.fields?.Title || "";
+      if (isTestTitle(title)) liveItems.push({ listId: list.id, itemId: item.id, listName: list.displayName, title });
+      else if (["CT_Settings", "CT_AFRates", "CT_BaggagePolicy", "CT_PriceFormulas"].includes(list.displayName) && isSampleTitle(title))
+        sampleItems.push({ listId: list.id, itemId: item.id, listName: list.displayName, title });
+    }
   }
-  return { testLists, testRows, liveItems };
+  const docs = all.find((item) => item.displayName === "CT_Documents");
+  if (docs) {
+    const drive = (await request(`/sites/${site}/lists/${docs.id}/drive`)).id;
+    const children = await pages(`/drives/${drive}/root/children?$select=id,name,folder,file&$top=200`);
+    documentItems.push(...children.filter((item) => isTestTitle(item.name)).map((item) => ({ name: item.name, kind: item.folder ? "folder" : "file" })));
+  }
+  return { testLists, testRows, liveItems, sampleItems, documentItems };
 }
-export async function cleanupTest(confirmation) {
+export async function cleanupTest(confirmation, includeSamples = false) {
   if (confirmation !== "XOA") throw new Error("Cần gõ đúng XOA để xác nhận.");
   const preview = await cleanupPreview();
   const site = await siteId();
   for (const item of preview.liveItems)
+    await request(`/sites/${site}/lists/${item.listId}/items/${item.itemId}`, { method: "DELETE" });
+  if (includeSamples) for (const item of preview.sampleItems)
     await request(`/sites/${site}/lists/${item.listId}/items/${item.itemId}`, { method: "DELETE" });
   for (const list of preview.testLists)
     await request(`/sites/${site}/lists/${list.id}`, { method: "DELETE" });

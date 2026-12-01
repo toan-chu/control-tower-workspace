@@ -1,3 +1,5 @@
+import { calculateTiles } from "./formulaTiles.js";
+
 const settingValue = (block, settings) => {
   const value = block.setting ? settings(block.setting) : Number(block.value);
   if (!Number.isFinite(value)) throw new Error(`Thiếu giá trị cho khối “${block.label}”.`);
@@ -43,6 +45,8 @@ export const initialFormula = (product) => ({
 });
 
 export function calculateFormula(formula, input, tables, settings) {
+  if (formula?.rows) return calculateTiles(formula, input, tables, settings,
+    formula.legacyBlocks ? calculateFormula({ ...formula, rows: undefined, blocks: formula.legacyBlocks }, input, tables, settings) : null);
   if (!formula?.blocks?.length) throw new Error("Chưa có công thức giá cho sản phẩm này.");
   const weight = weights(input.packages || []);
   const lines = [];
