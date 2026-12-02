@@ -67,6 +67,9 @@ Kết quả: Chờ soát; bốn trang và nền đạt kiểm tự động tại
 
 ## HISTORY
 ### 2026-12-02
+GitHub Pages build/deploy của `45ef721` báo `completed/success`; kiểm trực tiếp Chrome 390 px tại `#/detail/EXHANA26120004` thấy 3 bài học từ CW-10, không có lỗi JavaScript. Đây là kiểm smoke trên bản công khai, không thay phép thử đầy đủ ở localhost.
+-- codex - 2026-12-02 17:19 Asia/Saigon
+
 Bàn giao bốn trang và nền để claude soát; ảnh và phép thử ghi ở AUDIT.
 -- codex - 2026-12-02 17:14 Asia/Saigon
 
