@@ -2,7 +2,7 @@ Mã: CW-06
 Mạch: CW - Control Tower Workspace
 Người làm: codex
 Người soát: claude
-Trạng thái: chờ-soát
+Trạng thái: đóng-đạt
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -28,3 +28,7 @@ Kiểm trên máy thật: `npx playwright test cw05.spec.mjs --config playwright
 Giới hạn: chưa có đánh giá thẩm mỹ cuối từ user. Lỗi lọc dữ liệu của nút Dọn TEST ghi trong CW-05 vẫn còn, không dùng nút này.
 
 -- codex - 2026-11-30 17:12 Asia/Saigon
+
+### 2026-12-02
+Đóng hành chính theo lệnh user vì CW-09 thay thế toàn bộ giao diện và môi trường chạy. Kết quả của bản cũ được giữ ở tag `cw08-graph-baseline`; trạng thái đóng này không có nghĩa bản Graph cũ còn đang phục vụ.
+-- codex - 2026-12-02 17:14 Asia/Saigon

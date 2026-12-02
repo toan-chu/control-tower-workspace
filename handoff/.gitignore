@@ -1,0 +1,4 @@
+# Excel nội bộ của team (dữ liệu khách, flyer): không bao giờ commit
+*.xlsx
+*.xlsm
+*.xls

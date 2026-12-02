@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp:
 Người làm: codex
 Người soát: claude
-Trạng thái: đang-làm
+Trạng thái: đóng-đạt
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -31,3 +31,7 @@ Failure: Chưa vào được Microsoft vì trình duyệt thử nghiệm chưa c
 Báo lỗi giả: không
 Lessons: Cần phân biệt kiểm thử mã offline và chạy trọn quy trình trên site AOG.
 -- codex
+
+### 2026-12-02
+Đóng hành chính theo lệnh user vì CW-09 thay thế toàn bộ giao diện và môi trường chạy. Kết quả của bản cũ được giữ ở tag `cw08-graph-baseline`; trạng thái đóng này không có nghĩa bản Graph cũ còn đang phục vụ.
+-- codex - 2026-12-02 17:14 Asia/Saigon

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Menu dưới điện thoại</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Các trang" style="width: 390px; box-sizing: border-box; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #fff; border-top: 1px solid #e8e1f2; padding: 6px 4px 14px; font-family: Montserrat, system-ui, sans-serif">
+  <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
+    <a href="{{n.href}}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; text-decoration: none; font-size: 11px; font-weight: 600; color: {{n.ink}}"><span style="width: 40px; height: 30px; border-radius: 15px; display: grid; place-items: center; background: {{n.bg}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.d}}"/></svg></span>{{n.label}}</a>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["Dashboard","Bảng lô","Danh bạ","Follow-up","Case","Quản trị"],"default":"Dashboard"},"$preview":{"width":390,"height":76},"lang":{"editor":"enum","options":["vi","en"],"default":"vi"}}'>
+class Component extends DCLogic {
+  renderVals(){
+    const a=this.props.active??'Dashboard';const en=this.props.lang==='en';const EN={'Dashboard':'Dashboard','Bảng lô':'Shipments','Danh bạ':'Contacts','Follow-up':'Follow-up','Case':'Cases','Quản trị':'Admin'};
+    const list=[['Dashboard','Phone.dc.html','M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z'],['Bảng lô','PBangLo.dc.html','M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12M3.29 7 12 12l8.71-5'],['Danh bạ','PDanhBa.dc.html','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'],['Follow-up','PFollowUp.dc.html','M20 18v-2a4 4 0 0 0-4-4H4m5 5-5-5 5-5'],['Case','PCase.dc.html','M12 5v16M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z'],['Quản trị','PReport.dc.html','M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3']];
+    return {items:list.map(([key,href,d])=>({label:en?(EN[key]||key):key,href,d,bg:key===a?'#efe6fb':'transparent',ink:key===a?'#4d148c':'#5d5470'}))};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+{
+ "_note": "Bài học mẫu (nội dung người dùng ghi, không dịch).",
+ "lessons": [
+  {
+   "id": "L-018",
+   "title": "Luồng đỏ, flyer suýt trễ chuyến",
+   "meta": "EXHANA26110018 · HAN → LAX · 18/11 · Nancy",
+   "tags": [
+    [
+     "prod",
+     "obc"
+    ],
+    [
+     "step",
+     "customs"
+    ],
+    [
+     "place",
+     "HAN"
+    ]
+   ],
+   "sev": "must",
+   "st": "ms",
+   "what": "Tờ khai luồng đỏ lúc 14:00, chuyến bay 17:30.",
+   "fix": "Gọi đại lý ưu tiên kiểm hoá, đổi flyer sang chuyến 23:10.",
+   "avoid": "Truyền tờ khai trước giờ bay ít nhất 7 tiếng; luồng đỏ thì không tự mở chì khi chưa có hải quan giám sát.",
+   "ms": [
+    "customs",
+    "ETD − 7 h",
+    "Truyền tờ khai xuất"
+   ],
+   "files": "Email đại lý 18-11.msg|Tờ khai luồng đỏ.pdf"
+  },
+  {
+   "id": "L-021",
+   "title": "Hãng từ chối kiện quá khổ",
+   "meta": "EXSANA26110011 · SGN → FRA · 11/11 · Julia",
+   "tags": [
+    [
+     "prod",
+     "obc"
+    ],
+    [
+     "step",
+     "intake"
+    ],
+    [
+     "carrier",
+     "Vietnam Airlines"
+    ]
+   ],
+   "sev": "must",
+   "st": "pending",
+   "what": "Một kiện dài 165 cm, quá giới hạn hành lý xách tay của hãng.",
+   "fix": "Chia lại hàng thành hai kiện ngay tại sân bay.",
+   "avoid": "Lúc nhập kiện, kiểm tra D+R+C với chính sách hành lý của hãng (VN: 158 cm).",
+   "ms": [
+    "intake",
+    "Lúc báo giá",
+    "Kiểm tra D+R+C từng kiện với chính sách hãng"
+   ],
+   "files": "Ảnh kiện tại quầy.jpg"
+  },
+  {
+   "id": "L-024",
+   "title": "Thiếu giấy kiểm dịch ETD−2",
+   "meta": "EXSANA26100049 · SGN → MAN · 27/11 · Leah",
+   "tags": [
+    [
+     "prod",
+     "pet"
+    ],
+    [
+     "step",
+     "docs"
+    ]
+   ],
+   "sev": "must",
+   "st": "ms",
+   "what": "Giấy kiểm dịch VN chưa có 2 ngày trước giờ bay.",
+   "fix": "Đẩy lịch khám sớm, lấy giấy sáng ngày bay.",
+   "avoid": "Nhắc tẩy giun từ ETD−5, giấy kiểm dịch phải có trước ETD−2.",
+   "ms": [
+    "docs",
+    "ETD − 2 ngày",
+    "Có giấy kiểm dịch thú cưng"
+   ],
+   "files": "Lịch khám thú y.pdf"
+  },
+  {
+   "id": "L-027",
+   "title": "Telex release trễ, khách không lấy được hàng",
+   "meta": "EXSANA26080175 · HPH → LED · 27/11 · Aliva",
+   "tags": [
+    [
+     "prod",
+     "sea"
+    ],
+    [
+     "step",
+     "billing"
+    ],
+    [
+     "place",
+     "VVO"
+    ],
+    [
+     "place",
+     "LED"
+    ]
+   ],
+   "sev": "note",
+   "st": "pending",
+   "what": "Shipper chưa thanh toán nên hãng tàu chưa release telex.",
+   "fix": "Gọi shipper thanh toán, release trong ngày.",
+   "avoid": "Nhắc shipper thanh toán ngay khi tàu chạy, không đợi tàu cập.",
+   "ms": [
+    "billing",
+    "ETD + 1 ngày",
+    "Nhắc shipper thanh toán để release telex"
+   ],
+   "files": ""
+  },
+  {
+   "id": "L-029",
+   "title": "Xe đến nhầm kho lấy hàng",
+   "meta": "LOHANA26110144 · Đồng Văn · 14/11 · Bilbo",
+   "tags": [
+    [
+     "prod",
+     "obc"
+    ],
+    [
+     "step",
+     "pickup"
+    ],
+    [
+     "cust",
+     "NORTHWIND"
+    ]
+   ],
+   "sev": "note",
+   "st": "lesson",
+   "what": "Xe đến kho 1, hàng nằm ở kho 2.",
+   "fix": "Điều xe sang kho 2, trễ 40 phút.",
+   "avoid": "NORTHWIND có 2 kho: hỏi lại điểm lấy hàng mỗi lần xếp xe.",
+   "ms": [
+    "pickup",
+    "ETD − 10 h",
+    "Xác nhận kho lấy hàng với shipper"
+   ],
+   "files": "Tin nhắn tài xế.png"
+  },
+  {
+   "id": "L-031",
+   "title": "Khách cần POD trong 2 giờ sau giao",
+   "meta": "EXHANA26110088 · HAN → ORD · 20/11 · Nancy",
+   "tags": [
+    [
+     "prod",
+     "obc"
+    ],
+    [
+     "step",
+     "delivery"
+    ],
+    [
+     "cust",
+     "NORTHWIND"
+    ]
+   ],
+   "sev": "note",
+   "st": "lesson",
+   "what": "Khách hỏi POD sau 1 giờ, team chưa nhận từ agent.",
+   "fix": "Gọi agent ORD gửi ảnh POD ngay.",
+   "avoid": "Dặn agent gửi ảnh POD ngay khi giao, báo khách trong 2 giờ.",
+   "ms": [
+    "delivery",
+    "ETA + 2 h",
+    "Gửi POD cho khách"
+   ],
+   "files": ""
+  },
+  {
+   "id": "L-033",
+   "title": "Xe tải chờ giấy phép ở cửa khẩu Nga – Belarus",
+   "meta": "LOSANA26110102 · SVO → TMB · 22/11 · Bilbo",
+   "tags": [
+    [
+     "prod",
+     "oth"
+    ],
+    [
+     "step",
+     "transit"
+    ],
+    [
+     "carrier",
+     "Atlas Haulage"
+    ]
+   ],
+   "sev": "note",
+   "st": "lesson",
+   "what": "Xe chờ 9 tiếng vì thiếu giấy phép vận tải quốc tế.",
+   "fix": "Nhà xe bổ sung giấy phép, đổi tài xế.",
+   "avoid": "Hỏi nhà xe giấy phép tuyến quốc tế trước khi book.",
+   "ms": [
+    "transit",
+    "Lúc book xe",
+    "Xác nhận giấy phép tuyến với nhà xe"
+   ],
+   "files": "Biên bản cửa khẩu.pdf"
+  }
+ ],
+ "carrierOfShipment": {
+  "EXHANA26120004": "Vietnam Airlines",
+  "EXHANA26120015": "Singapore Airlines",
+  "EXSANA26120011": "Vietnam Airlines",
+  "IMHANA26120007": "Malaysia Airlines",
+  "TRAANA26110120": "Singapore Airlines",
+  "EXSANA26110093": "FESCO",
+  "EXHANA26110131": "RZD Logistics",
+  "EXSANA26120002": "Vietnam Airlines",
+  "TRAANA26120022": "Pan Ocean",
+  "EXHANA26120030": "Atlas Haulage",
+  "EXHANA26110126": "Vietnam Airlines",
+  "LOSANA26110102": "Atlas Haulage",
+  "EXSANA26110140": "Pan Ocean",
+  "IMSANA26110135": "Malaysia Airlines"
+ }
+}

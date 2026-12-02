@@ -16,4 +16,4 @@ app.addEventListener('click',async e=>{const action=e.target.closest('[data-core
 app.addEventListener('keydown',async e=>{if(e.key==='Escape')app.querySelector('#overlay').classList.remove('visible');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();app.querySelector('#global-search')?.focus();}});
 app.addEventListener('change',async e=>{if(e.target.id!=='global-search')return;const q=e.target.value.toLowerCase().trim();if(!q)return;try{const ships=await data.loadGroup('shipments'),hit=ships.find(s=>[s.job,s.customer,s.wo,s.flight].some(v=>String(v||'').toLowerCase().includes(q)));if(hit)navigate('detail',hit.job);else ui.toast(common[state.lang].noResults);}catch{ui.toast(common[state.lang].noResults);}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0);});
-render();
+try{await data.loadGroup('shipments');}catch(error){console.error(error);}finally{await render();document.querySelector('#boot-loader')?.remove();}
