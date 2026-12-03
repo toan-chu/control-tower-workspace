@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp: CW-09
 Người làm: claude
 Người soát: codex
-Trạng thái: đang-làm
+Trạng thái: đóng-huỷ
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -46,6 +46,10 @@ Soát:
 Kết quả:
 
 ## HISTORY
+### 2026-12-03 (đóng)
+Claude đóng phiếu: đóng-huỷ vì user đổi hướng sang CW-12; logic và dữ liệu trong cw10/, data/ giữ lại để dùng ở CW-13.
+-- claude - 2026-12-03 10:40 Asia/Saigon
+
 ### 2026-12-02
 Mở phiếu theo lệnh user chia việc với codex; chờ phần nền CW-09.
 Failure: không

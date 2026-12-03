@@ -1,13 +1,14 @@
-Cập nhật: 2026-12-03 10:03 Asia/Saigon - bởi codex
+Cập nhật: 2026-12-03 Asia/Saigon - bởi claude
 
 ## Việc đang mở
-CW-09 - người làm codex - chờ-soát - vòng 2/2: đã sửa 17 mục soát vòng 1, Chrome laptop và điện thoại đạt 6/6; ảnh đối chiếu và tốc độ ở AUDIT.
-CW-10 - người làm claude - đang-làm: 6 trang còn lại trên phần nền CW-09; claude làm song song.
+CW-12 - người làm codex (trợ lý), claude chịu trách nhiệm toàn bộ - đang-làm - vòng 1/2: bộ chạy đọc thẳng file mockup ui/*.dc.html + Dashboard laptop/điện thoại.
 
 ## Hôm qua
 CW-01 đã có nền web và Graph. CW-02 đã thêm luồng P2, kiểm Playwright trên máy thật, cập nhật README và tài liệu tham khảo.
 
 ## Vừa đóng
+CW-09 - đóng-huỷ: giao diện viết lại lệch mockup, hỏng 2 vòng; thay bằng CW-12.
+CW-10 - đóng-huỷ: chưa làm giao diện; cw10/ và 9 file data/ giữ lại cho CW-13.
 CW-01, CW-06 - codex - đóng-đạt theo lệnh user vì CW-09 thay thế bản Graph và giao diện Công thức cũ; tag `cw08-graph-baseline` giữ bản trước.
 CW-08 - codex làm, claude soát - đóng-đạt: Title TEST/THẬT tách đúng, lọc Dọn chỉ "TEST " in hoa, công thức điện thoại thu gọn.
 CW-07 - codex làm, claude soát - đóng-đạt cho TEST. AUDIT về Title TEST, công thức điện thoại và lọc dọn được xử lý trong CW-08, đang chờ claude soát.

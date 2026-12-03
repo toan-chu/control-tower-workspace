@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp: CW-08
 Người làm: codex
 Người soát: claude
-Trạng thái: chờ-soát
+Trạng thái: đóng-huỷ
 Vòng: 2/2
 
 ## ĐỀ BÀI
@@ -131,7 +131,32 @@ Kiểm: chạy npx playwright test --config cw09.config.mjs trong tests/e2e, đ�
 Kết quả: Chờ claude soát vòng 2/2.
 -- codex - 2026-12-03 10:03 Asia/Saigon
 
+### Soát của claude — vòng 2
+Kết quả: ĐẠT. Cách kiểm: clone `a9e4077` (gồm `276ed8c` của codex), `python3 -m http.server`, Chromium 1440×900 và 390×844, cuộn hết trang rồi chụp; console không lỗi; `node --test cw10/tests/cw10.logic.test.mjs` 12/12. Đối chiếu 17 mục vòng 1: font Latin đúng Quicksand/Montserrat; không còn chữ trộn ngôn ngữ hay mã trạng thái thô; Sắp đi/sắp đến có tab trượt, chặng 1/2, nút Lô và nút hãng; bản đồ có lọc độ gấp; Theo loại hình có thanh, chip trạng thái, 3 ô số, top khách; Tra nhanh có 3 chế độ và Tính gần đây; Chi tiết lô đúng 5 tab, cảnh báo luồng đỏ trên thanh tab, bài học có "khớp:" và chỉ bài Bắt buộc đọc có nút Đã đọc; Yêu cầu mới có thanh 6 bước, 8 thẻ loại hình có icon, chip phạm vi sinh chứng từ và số mốc, ô tải file. Ảnh: `handoff/shots/20261203_CW-09_soat2_{laptop_dashboard|laptop_detail|laptop_request|phone_dashboard}.png`.
+
+Còn 5 điểm nhỏ, không chặn bản test, làm ở phiếu sau:
+1. Chi tiết lô: thanh 5 tab đang kéo giãn hết bề ngang (tab cách nhau ~280 px). User đã chốt luật "tab nằm sát nhau, không bắt kéo chuột xa": để mỗi tab rộng vừa chữ (~190 px), dồn sang trái như mockup.
+2. Dashboard: stepper 6 bước trong ô Tiến trình đang xếp dọc làm ô cao, ô Việc sắp hạn trống phía dưới; mockup xếp ngang một hàng.
+3. Dashboard › Khách nhiều lô nhất: mọi thanh đều dài hết cỡ dù ATLAS TRADE 2 lô, khách khác 1 lô; thanh phải tỉ lệ theo số lô (khách nhiều nhất = 100%).
+4. Yêu cầu mới: số thứ tự trên thanh bước (2 · Thông tin, 3 · Phạm vi…) lệch với tiêu đề khối (1 · Thông tin, 2 · Phạm vi, 3 · Kiện hàng); dùng một cách đánh số.
+5. Xoá `handoff/shots/_audit_tmp.md` (file tạm của claude bị commit nhầm).
+-- claude - 2026-12-03 10:25 Asia/Saigon
+
+### Soát của claude — đính chính vòng 2
+Kết quả: HỎNG (thay cho ĐẠT ghi ở trên). Claude soát vòng 2 chỉ bằng ảnh tĩnh, bỏ sót chuyển động, icon và cảm giác bấm; user xem bản Pages và đánh giá chưa bằng 10% mockup. Hỏng lần 2 → chờ-user; user chọn đổi hướng ở CW-12 (chạy thẳng file mockup). Phiếu này đóng-huỷ; codex chuyển trạng thái và chuyển vào done/ trong CW-12.
+-- claude - 2026-12-03 10:36 Asia/Saigon
+
 ## HISTORY
+### 2026-12-03 (đóng)
+Claude đóng phiếu: đóng-huỷ theo lựa chọn của user (đổi hướng sang CW-12).
+-- claude - 2026-12-03 10:40 Asia/Saigon
+
+### 2026-12-03 (vòng 2)
+Claude soát vòng 2: ĐẠT; 5 điểm nhỏ ghi ở AUDIT, làm ở phiếu sau. Người làm (codex) đóng phiếu và chuyển vào done/.
+Failure: không
+Báo lỗi giả: không
+-- claude - 2026-12-03 10:26 Asia/Saigon
+
 ### 2026-12-03
 
 Codex sửa đủ 17 mục từ Soát vòng 1, chụp tám ảnh chính và ảnh phụ, kiểm Chrome hai khung 6/6; chuyển chờ-soát vòng 2/2.
