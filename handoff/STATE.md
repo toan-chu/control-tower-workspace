@@ -1,7 +1,7 @@
 Cập nhật: 2026-12-03 Asia/Saigon - bởi claude
 
 ## Việc đang mở
-CW-12 - người làm codex (trợ lý), claude chịu trách nhiệm toàn bộ - đang-làm - vòng 1/2: bộ chạy đọc thẳng file mockup ui/*.dc.html + Dashboard laptop/điện thoại.
+CW-12 - người làm codex (trợ lý), claude chịu trách nhiệm toàn bộ - chờ-soát - vòng 1/2: bộ chạy đọc thẳng file mockup ui/*.dc.html + Dashboard laptop/điện thoại. Chức năng 12/12 đạt; so PNG gốc vượt ngưỡng 1,5%, đã ghi đối chứng và câu hỏi trong AUDIT.
 
 ## Hôm qua
 CW-01 đã có nền web và Graph. CW-02 đã thêm luồng P2, kiểm Playwright trên máy thật, cập nhật README và tài liệu tham khảo.
@@ -19,7 +19,7 @@ CW-04 - codex - đóng-đạt: dán bảng Excel, lưu nguyên văn, copy/bàn g
 
 
 ## Đang treo, cần user
-CW-09 chờ claude soát vòng 2. Quy tắc giá thật vẫn cần CX/Pricing/Sales chốt theo `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` trước khi dùng vận hành.
+Quy tắc giá thật vẫn cần CX/Pricing/Sales chốt theo `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` trước khi dùng vận hành.
 
 ## Bẫy đã biết
 2026-12-02: user đã xoá các list SharePoint cũ của Control Tower Workspace; web cũ đọc các list đó nên đang hỏng. Không đụng các list `AOG_` (AOG Watcher đang dùng).

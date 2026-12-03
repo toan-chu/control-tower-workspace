@@ -1,36 +1,34 @@
-# Control Tower Workspace — bản test CW-09
+# Control Tower Workspace — bản test CW-12
 
-Control Tower Workspace là giao diện thử nghiệm cho công việc giao nhận khẩn AOG, NFO và OBC của Trustana. Bản hiện tại dùng **dữ liệu giả công khai**: mở được ngay, không cần tài khoản Microsoft, không kết nối SharePoint/Graph. Dải cam **“Bản test – dữ liệu giả”** luôn cho biết bạn đang ở bản thử.
+Đây là bản test giao diện cho Trustana với dữ liệu giả công khai. Web không yêu cầu đăng nhập, không kết nối SharePoint hoặc Microsoft Graph, và không dùng để xử lý lô hàng thật. Dải “Bản test – dữ liệu giả” luôn hiện trên trang, có nút **Đặt lại dữ liệu mẫu** và **Xuất góp ý**.
 
-## Mở bản test
+## Mở web
 
-- Trên GitHub Pages: [Control Tower Workspace](https://toan-chu.github.io/control-tower-workspace/).
-- Trên máy: trong thư mục repo chạy `python -m http.server 8080`, rồi mở `http://localhost:8080/`.
-- Không cần cài gói hoặc build web. `index.html`, CSS và JavaScript ES modules chạy trực tiếp. Đường dẫn trang dùng hash, ví dụ `#/dashboard`, `#/lots`, `#/detail/EXHANA26120004`, `#/request`.
+- [GitHub Pages](https://toan-chu.github.io/control-tower-workspace/).
+- Trên máy: chạy `python -m http.server 8080` ở gốc repo, rồi mở `http://localhost:8080/`.
+- Trang mặc định là `#/Main` trên laptop và `#/Phone` trên điện thoại rộng tối đa 600 px. Có thể gõ trực tiếp hai đường dẫn này. Web chỉ cần HTML, CSS và JavaScript, không có bước build.
 
-Nút **VI/EN** đổi ngôn ngữ; nút `?` bật chú thích ngắn trên các khu vực; nút hình trăng đổi nền sáng/tối. Thay đổi thao tác trong bản thử được giữ ở trình duyệt đang dùng. **Đặt lại dữ liệu mẫu** đưa mọi nhóm về đúng bản đầu; **Xuất góp ý** tải một file JSON từ góp ý đã nhập. Hai thao tác này không ghi dữ liệu lên SharePoint.
+## Phạm vi hiện tại
 
-## Bốn trang CW-09
+CW-12 đọc trực tiếp 27 file mockup từ `ui/*.dc.html`. Các file này là bản sao nguyên byte của `handoff/docs/SPEC-CW09-mockup-*.dc.html`; bộ chạy `runtime/` dựng giao diện và chuyển các liên kết `.dc.html` thành hash route. Mọi lỗi bộ chạy phải sửa trong `runtime/`, không sửa file `ui/`.
 
-| Trang | Việc làm được trong bản thử |
-| --- | --- |
-| Dashboard | Xem sáu bước của lô đang chạy, việc sắp hạn, từng chặng bay/tàu/xe, bản đồ cao 600 px, hoạt động gần đây và Top 5 khách; chọn lô bằng thẻ/nút/mũi tên, xoay hoặc đổi bản đồ phẳng, tra kg tính cước theo ba chế độ. |
-| Lô hàng | Lọc theo sản phẩm, trạng thái, người phụ trách, tìm nhanh, tìm lô thiếu việc kế tiếp; mở chi tiết, copy tóm tắt, xuất bảng CSV. |
-| Chi tiết lô | Năm tab trên laptop, bốn tab trên điện thoại; OBC có 14 mốc mẫu, bằng chứng bắt buộc trước khi tick, cảnh báo luồng đỏ, bài học khớp lô, bản đồ hành trình và Nhật ký. Upload POD rồi mới đóng lô. |
-| Yêu cầu mới | Sáu phần trên laptop, ba bước trên điện thoại; chọn phạm vi để đổi chứng từ, số mốc và dòng giá; dán bảng kiện Excel theo bốn cột `kg`, `dài`, `rộng`, `cao`; tính ba phương án OBC, copy tin và mở lô qua hộp WIN kiểm số JOB. |
+Dashboard laptop và điện thoại đã được kiểm tương tác: chọn lô, bàn phím, tab phương tiện, bản đồ, bộ lọc, Tra nhanh, đổi VI/EN và chú thích. Các trang còn lại có thể mở qua liên kết, nhưng chưa được nghiệm thu giao diện hoặc nghiệp vụ ở CW-12. Phần tách dữ liệu và logic mockup sẽ thực hiện ở CW-13.
 
-Các màn hình CW-10 dùng cùng nền và các file dữ liệu riêng trong `data/`. Trạng thái từng phiếu ở `handoff/STATE.md`.
+Font Montserrat và Quicksand dùng file trong `assets/fonts/`. Bộ chạy dùng Preact 10.27.2 (MIT) và htm 3.1.1 (Apache-2.0) tại `vendor/`, không tải thư viện hoặc font từ CDN lúc chạy. Bản đồ dùng `assets/geo/countries.json` khi mockup yêu cầu đường dẫn riêng của artifact.
 
-## Dữ liệu và giới hạn
+## Kiểm thử
 
-Các file `data/*.json` là mẫu công khai, không chứa khách thật. Lớp `js/core/store.js` đọc nhóm JSON và giữ chỉnh sửa trong `localStorage` của trình duyệt. Tên file bằng chứng/POD chỉ là **mô phỏng giao diện**, chưa lưu nội dung file; không dùng bản này làm hồ sơ giao hàng thật. Giá trong Yêu cầu mới cũng là số minh họa, không dùng gửi báo giá thật.
+Khi server ở cổng 8080, chạy:
 
-Mã cũ dùng Microsoft Graph được giữ bằng tag Git `cw08-graph-baseline`; phiên bản đang phục vụ từ `main` là bản test CW-09. Không dùng các chỉ dẫn Graph/CTTEST của bản cũ cho bản này. Các list `AOG_` không bị tác động.
+```text
+node --test tests/runtime.test.mjs
+node tests/e2e/cw12.capture.mjs
+python tests/compare_cw12.py
+node tests/e2e/cw12.video.mjs
+```
 
-## Kiểm thử và phát triển
+Hai lệnh đầu kiểm chức năng và chụp ảnh Chrome 1440×900, 390×844. Lệnh so ảnh tạo ảnh khác biệt ở `handoff/shots/`. Ảnh chuẩn, font chụp và cách che vùng động nằm trong `tests/ref/README.md`. Video được giữ ở `.local/CW-12-Dashboard-clicks.webm`, không đưa lên Git.
 
-Trong thư mục `tests/e2e`, chạy `npm ci` rồi `npx playwright test --config cw09.config.mjs` khi server ở cổng 8080. Bài kiểm dùng Chrome 1440×900 và 390×844, ghi ảnh vào `handoff/shots/`. Phần nối trang mới và dùng module CW-10 được ghi tại [NOTE-CW09-cach-them-trang.md](handoff/docs/NOTE-CW09-cach-them-trang.md). Thiết kế gốc ở `handoff/docs/SPEC-CW09-thiet-ke.md` và các mockup `SPEC-CW09-mockup-*.dc.html`.
+**Giới hạn đang chờ soát:** So ảnh với PNG chuẩn gốc hiện vượt ngưỡng 1,5%. Chụp lại chính DOM chuẩn của Claude bằng cùng Chrome cũng vượt ngưỡng tương tự; runtime so với DOM chuẩn chụp lại lệch dưới 1%. Số đo và câu hỏi cho Claude nằm trong phiếu `handoff/20261203_CW-12_chay-thang-mockup.md`.
 
-Đợt sửa CW-09 vòng 2 đã so lại 17 mục trong phiếu bàn giao. Font Montserrat và Quicksand được lưu trong `assets/fonts/` với cả bộ Latin và tiếng Việt; web không tải font từ bên ngoài. Ảnh đối chiếu mới có tiền tố `20261203_CW-09_v2_` trong `handoff/shots/`.
-
-`handoff/docs/current-workspace/` là tài liệu nội bộ có thể chứa Excel thật và phải nằm ngoài commit. Không thêm khách hàng thật, token hoặc `.local/` vào repo công khai.
+Không commit dữ liệu khách hàng thật, token, `.local/` hoặc file Excel. Bản Graph cũ được giữ bằng tag `cw08-graph-baseline`; không đụng các list `AOG_`.

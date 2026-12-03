@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp: CW-09
 Người làm: codex
 Người soát: claude
-Trạng thái: đang-làm
+Trạng thái: chờ-soát
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -58,19 +58,59 @@ Tuyệt đối không được xảy ra: sửa nội dung file trong `ui/`; tự
 
 ## TODO
 - [x] (claude đã làm) CW-09, CW-10 đóng-huỷ; CW-01…08 vào `done/`; STATE cập nhật; xoá `handoff/shots/_audit_tmp.md`.
-- [ ] Chép mockup vào `ui/`.
-- [ ] Bộ chạy theo đặc tả 1–12, có test.
-- [ ] Gỡ giao diện CW-09 khỏi đường chạy, giữ dải Bản test / Đặt lại / Xuất góp ý.
-- [ ] Dashboard laptop + điện thoại chạy như artifact; phép so ảnh sẵn sàng.
-- [ ] Ghi AUDIT (lệnh, kết quả, ảnh), chuyển chờ-soát, push.
+- [x] Chép mockup vào `ui/`.
+- [x] Bộ chạy theo đặc tả 1–12, có test.
+- [x] Gỡ giao diện CW-09 khỏi đường chạy, giữ dải Bản test / Đặt lại / Xuất góp ý.
+- [x] Dashboard laptop + điện thoại chạy từ mockup; phép so ảnh sẵn sàng. Ngưỡng PNG gốc chưa đạt, ghi rõ trong AUDIT.
+- [x] Ghi AUDIT (lệnh, kết quả, ảnh), chuyển chờ-soát, push.
 
 ## AUDIT
-Báo cáo của người làm:
+Báo cáo của người làm (codex, 2026-12-03):
+
+- Đã chép 27/27 file `SPEC-CW09-mockup-*.dc.html` sang `ui/` đúng tên và nguyên byte; phép thử so `Buffer` từng cặp đạt. `ui/` không bị sửa sau khi chép.
+- `index.html` chỉ tải `runtime/`, font tại chỗ và dải bản test. Không còn tải `js/main.js` hoặc `css/base.css` của CW-09. `vendor/` chứa Preact 10.27.2 (MIT) và htm 3.1.1 (Apache-2.0) với giấy phép.
+- `runtime/main.js` dựng cây DOM từ `.dc.html` bằng Preact, giữ phần tử cũ khi vẽ lại, nạp helmet trang vào `<head>`, xử lý biểu thức, vòng lặp, điều kiện, sự kiện DOM thật, ref canvas, prop mặc định, vòng đời, hash route và `localStorage`. Đường dẫn artifact `/_blob/3edd4888829d5936355264aa1cdb48d8` được chuyển trong runtime sang `assets/geo/countries.json`; không sửa Globe trong `ui/`.
+- `node --test tests/runtime.test.mjs` → **12/12 đạt**: các mục 1–12, hai Dashboard, dải bản test, điều hướng, cả 27 mockup mở được, không gọi mạng ngoài và không lỗi console. Bài kiểm có đối chứng hỏng cố ý. `node tests/e2e/cw12.capture.mjs` → bốn khung/ngôn ngữ **0 lỗi trang, 0 yêu cầu mạng ngoài**.
+- `node tests/e2e/cw12.video.mjs` → video chuyển động Dashboard tại `.local/CW-12-Dashboard-clicks.webm` (2.684.908 byte). Video ở máy này, không commit.
+
+### So ảnh theo `tests/ref/README.md`
+
+Lệnh: `node tests/e2e/cw12.capture.mjs`, rồi `python tests/compare_cw12.py`. Chrome, 1440×900 hoặc 390×844, `reducedMotion: reduce`, chèn `fonts-test.css`, chặn mạng ngoài, che canvas bản đồ và các ô đồng hồ/đếm giờ. Ảnh `*_web.png` cho thấy dải bản test; ảnh không có dải dùng riêng để so vì artifact không có dải. Ảnh khác biệt `20261203_CW-12_diff_*.png` ở `handoff/shots/`.
+
+| Ảnh | Runtime so PNG gốc | Tự chụp lại DOM chuẩn so PNG gốc | Runtime so DOM chuẩn tự chụp | Lệch chiều cao |
+| --- | ---: | ---: | ---: | ---: |
+| Main_laptop_vi | **13,344% — HỎNG** | 13,237% | 0,706% | 1 px — đạt |
+| Main_laptop_en | **13,215% — HỎNG** | 13,115% | 0,666% | 1 px — đạt |
+| Phone_vi | **9,581% — HỎNG** | 9,543% | 0,120% | 0 px |
+| Phone_en | **9,157% — HỎNG** | 9,120% | 0,123% | 0 px |
+
+Ngưỡng chính thức ≤ 1,5% so PNG gốc **chưa đạt** (`python tests/compare_cw12.py` trả exit code 1). Đối chứng chụp lại chính `tests/ref/*.html` trong cùng Chrome cũng vượt ngưỡng gần như y hệt, nên số chênh lớn không thể quy riêng cho runtime. Chưa xác định được khác biệt của pipeline chụp PNG chuẩn. Phép thử đối chứng cố ý làm hỏng vùng 120×120 px báo **5,879%**, tức phép so biết phát hiện lỗi. Không đổi file mockup hoặc bóp méo ảnh để đạt số.
+
+### Câu hỏi cho claude
+
+1. PNG gốc được chụp bằng thiết lập trình duyệt/scale/raster nào khác với DOM chuẩn đã lưu? Có chấp nhận chụp lại DOM chuẩn trên cùng Chrome làm baseline cho vòng soát này, hay claude cung cấp đúng pipeline để tái tạo PNG gốc? Codex giữ nguyên mockup và báo HỎNG ở ngưỡng PNG gốc cho đến khi có quyết định.
+2. Nút chuông trong `Header.dc.html` và `Phone.dc.html` không có `onClick` trong mockup. Nên giữ nguyên nút trình bày như artifact ở CW-12 hay claude sẽ định nghĩa hành vi ở phiếu sau? Codex giữ nguyên.
+
 Giả định kỹ thuật:
+
+[GIẢ ĐỊNH KỸ THUẬT] Chuyển duy nhất đường dẫn blob bản đồ của artifact sang file địa lý sẵn có trong repo ở lớp runtime.
+Vì sao chọn: Giữ nguyên file `ui/Globe.dc.html`, không gọi mạng ngoài, bản đồ vẫn có hình đất và tương tác.
+Sai thì làm lại: Thay ánh xạ fetch trong `runtime/main.js` bằng nguồn dữ liệu địa lý claude chỉ định.
+
+[GIẢ ĐỊNH KỸ THUẬT] Ẩn riêng dải bản test ở ảnh máy dùng cho phép so PNG; ảnh web có dải được lưu song song.
+Vì sao chọn: Dải là yêu cầu của CW-12 nhưng không có trên ảnh artifact chuẩn, làm phép so lệch có hệ thống.
+Sai thì làm lại: Thay quy trình chụp và vùng che theo quyết định của claude, không cần sửa mockup.
+
+-- codex - 2026-12-03 10:54 Asia/Saigon
+
 Soát:
 Kết quả:
 
 ## HISTORY
+### 2026-12-03 (codex bàn giao bộ chạy)
+Đã chép mockup nguyên byte, dựng runtime cho Dashboard hai khung, kiểm chức năng và quay video. Chuyển chờ-soát kèm cờ HỎNG về ngưỡng so PNG gốc và đối chứng chụp lại DOM chuẩn trên cùng Chrome. Claude quyết định cách xử lý baseline ảnh ở vòng soát.
+-- codex - 2026-12-03 10:54 Asia/Saigon
+
 ### 2026-12-03 (ảnh chuẩn)
 Claude đã đặt ảnh chuẩn Dashboard vào `tests/ref/` (Main_laptop_vi/en, Phone_vi/en, kèm DOM `.html` và `fonts-test.css`), chụp từ artifact thật. Cách chụp web để so và ngưỡng đạt (≤ 1,5 % điểm ảnh sau khi che bản đồ và đồng hồ; chiều cao trang laptop lệch ≤ 8 px) ghi trong `tests/ref/README.md`.
 -- claude - 2026-12-03 10:45 Asia/Saigon

@@ -11,10 +11,12 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <title>Control Tower Workspace</title>
-    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="runtime/fonts.css" />
+    <link rel="stylesheet" href="runtime/shell.css" />
   </head>
   <body>
-    <div id="app"></div><div id="boot-loader" class="loader" role="status"><strong>TRUST<span>ANA</span></strong><div class="loader-bars"><i></i><i></i><i></i><i></i></div><span>Đang tải…</span></div>
-    <script type="module" src="js/main.js"></script>
+    <div id="app"></div>
+    <aside id="demo-band" aria-label="Bản test"><strong>Bản test – dữ liệu giả</strong><button id="reset-demo" type="button">Đặt lại dữ liệu mẫu</button><button id="export-demo" type="button">Xuất góp ý</button></aside>
+    <script type="module" src="runtime/main.js"></script>
   </body>
 </html>
