@@ -23,17 +23,36 @@ async function open(route='Main',width=1440,language='vi'){
   return{page,errors,external};
 }
 
-test('1. Files copied byte for byte and data-props defaults skip $preview',async()=>{
+test('1. Every ui/ page file is a Claude Design file and data-props defaults skip $preview',async()=>{
   const files=(await readdir(resolve(root,'ui'))).filter(name=>name.endsWith('.dc.html'));
   assert.equal(files.length,27);
   for(const file of files){
-    const source=await readFile(resolve(root,'handoff/docs',`SPEC-CW09-mockup-${file}`));
-    const target=await readFile(resolve(root,'ui',file));
-    assert.deepEqual(target,source,file);
+    const source=await readFile(resolve(root,'ui',file),'utf8');
+    assert.match(source,/<x-dc[\s>]/,file);assert.match(source,/data-dc-script/,file);
   }
   const {page}=await open();
   assert.equal(await page.locator('x-dc').count(),0);
   assert.equal(await page.locator('#app').getAttribute('data-page'),'Main');
+  assert.equal(await page.evaluate(()=>location.hash),'#/dashboard');
+  await page.close();
+});
+
+test('English addresses open the right page; old addresses are rewritten',async()=>{
+  const {ROUTES}=await import('../runtime/routes.js');
+  const {page,errors}=await open();
+  for(const [slug,file] of Object.entries(ROUTES)){
+    await page.goto(`http://localhost:8080/#/${slug}`);
+    await page.waitForFunction(file=>document.documentElement.dataset.ready===file,file);
+    assert.equal(await page.evaluate(()=>location.hash),`#/${slug}`);
+  }
+  await page.goto('http://localhost:8080/#/GopY');
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='GopY');
+  assert.equal(await page.evaluate(()=>location.hash),'#/feedback');
+  await page.goto('http://localhost:8080/#/khong-co');
+  await page.waitForFunction(()=>location.hash==='#/dashboard'&&document.documentElement.dataset.ready==='Main');
+  await page.locator('a[href="BangLo.dc.html"]').first().click();
+  await page.waitForFunction(()=>location.hash==='#/shipments'&&document.documentElement.dataset.ready==='BangLo');
+  assert.deepEqual(errors,[]);
   await page.close();
 });
 
@@ -114,7 +133,7 @@ test('10–12. Hash navigation, language events, presentation mode and route wid
   assert.equal(await page.evaluate(()=>localStorage.getItem('ct-explain')),'1');
   assert.equal(await page.locator('.exon').count()>0,true);
   await page.locator('nav a[href="BangLo.dc.html"]').click();
-  await page.waitForFunction(()=>location.hash==='#/BangLo'&&document.documentElement.dataset.ready==='BangLo');
+  await page.waitForFunction(()=>location.hash==='#/shipments'&&document.documentElement.dataset.ready==='BangLo');
   assert.equal(await page.locator('nav span[style*="tabslide"]').count(),1);
   assert.deepEqual(errors,[]);
   await page.close();
@@ -173,7 +192,7 @@ test('Dashboard phone controls and local hash',async()=>{
   await page.locator('header button').first().click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('ct-lang')),'en');
   await page.locator('a[href="PBangLo.dc.html"]').first().click();
-  await page.waitForFunction(()=>location.hash==='#/PBangLo');
+  await page.waitForFunction(()=>location.hash==='#/m/shipments');
   assert.deepEqual(errors,[]);
   await page.close();
 });

@@ -2,3 +2,8 @@ azure-msal-browser-*.tgz
 .local/
 __pycache__/
 .pytest_cache/
+
+# Generated test screenshots
+tests/output/
+# Team working files (never commit)
+handoff/docs/current-workspace/

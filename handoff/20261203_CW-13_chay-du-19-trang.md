@@ -107,6 +107,12 @@ Phạm vi chưa làm theo phiếu: đăng nhập, kết nối SharePoint, lưu c
 Soát: chờ claude.
 Kết quả: chờ-soát.
 
+### Soát của claude
+Kết quả: ĐẠT. Cách kiểm độc lập trên máy claude (Linux Chromium, script riêng, không dùng script của codex): clone `fccf5c1`; mở cả 19 trang: 0 lỗi trang, không cuộn ngang, bảng Lô hàng và Quản trị đủ dòng. So ảnh với `tests/ref/*.html` theo README: BangLo 0,316 %, ChiTietLo 0,196 %, YeuCauMoi 0,244 %, DanhBa 0,162 %, FollowUp 0,251 %, Case 0,120 %, GopY 0,127 %, Report 0,066 %, CongThuc 0,467 %, PBangLo 1,056 %, PChiTiet 0,524 %, PYeuCau 0 %, PDanhBa 0,247 %, PFollowUp 0,618 %, PCase 0 %, PReport 0,056 %, PCongThuc 2,287 %. PCongThuc vượt ngưỡng chỉ trên máy claude: ảnh khác biệt cho thấy cột tên khoản mục lệch 1 điểm ảnh do làm tròn vị trí chữ, nội dung và bố cục giống hệt; trên máy codex 0,259 %. Coi là đạt, không phải lỗi giao diện.
+Hướng dẫn test đọc được cho người không biết kỹ thuật; claude sửa một chữ: "gửi tệp đó cho user" → "gửi tệp đó cho Ryan" (người đọc là team).
+Sau soát: claude chép thay đổi chuông nhắc việc từ artifact vào `ui/` (Header + CSS 10 trang laptop, xem `handoff/docs/NOTE-claude-ui-cho-dong-bo.md`); so lại 10 trang laptop + Dashboard EN: 0,07–0,47 %, không đổi; bấm chuông mở 4 việc, Esc đóng, bấm một việc mở Chi tiết lô.
+-- claude - 2026-12-03 14:45 Asia/Saigon
+
 ## HISTORY
 ### 2026-12-03 (codex bàn giao)
 Đã sửa bộ chạy, kiểm ảnh và thao tác trên Chrome, viết hướng dẫn team, chuyển chờ-soát.

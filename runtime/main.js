@@ -1,6 +1,7 @@
 import {h,render,Component as PreactComponent,Fragment} from '../vendor/preact.module.js';
 import htm from '../vendor/htm.module.js';
-import {resetSamples,exportFeedback,saveGroup} from '../js/core/store.js';
+import {resetSamples,exportFeedback,saveGroup} from './store.js';
+import {resolve,SLUGS,ROUTES} from './routes.js';
 
 const html=htm.bind(h);
 const templates=new Map();
@@ -124,11 +125,23 @@ async function loadTemplate(name){
   return result;
 }
 
+// After the first page is shown, quietly load the other pages of the same size (laptop or phone)
+// one at a time while the browser is idle, so moving between pages is instant.
+let warmed=false;
+function warmUp(current){
+  if(warmed)return;warmed=true;
+  const phone=current==='Phone'||/^P[A-Z]/.test(current);
+  const queue=Object.values(ROUTES).filter(file=>file!==current&&(file==='Phone'||/^P[A-Z]/.test(file))===phone);
+  const idle=window.requestIdleCallback||(callback=>setTimeout(callback,200));
+  const next=()=>{const file=queue.shift();if(file)loadTemplate(file).catch(()=>{}).finally(()=>idle(next));};
+  idle(next);
+}
+
 let routeGeneration=0;
 export async function route(){
   const generation=++routeGeneration;
-  const fallback=window.innerWidth<=600?'Phone':'Main';
-  const name=decodeURIComponent(location.hash.match(/^#\/([A-Za-z][A-Za-z0-9]*)/)?.[1]||fallback);
+  const {file:name,slug}=resolve(location.hash,window.innerWidth<=600);
+  if(location.hash!==`#/${slug}`)history.replaceState(history.state,'',`#/${slug}`);
   try{
     const template=await loadTemplate(name);
     if(generation!==routeGeneration)return;
@@ -138,6 +151,7 @@ export async function route(){
     render(html`<${template.Component} ...${template.defaults} />`,app);
     syncBand();
     document.documentElement.dataset.ready=name;
+    warmUp(name);
   }catch(error){
     console.error(error);
     document.getElementById('app').textContent='Không tải được giao diện mẫu.';
@@ -152,7 +166,7 @@ window.fetch=(input,options)=>{
 };
 document.addEventListener('click',event=>{
   const link=event.target.closest?.('a[href$=".dc.html"]');
-  if(link){event.preventDefault();location.hash=`#/${link.getAttribute('href').replace(/\.dc\.html$/,'')}`;}
+  if(link){event.preventDefault();const file=link.getAttribute('href').replace(/\.dc\.html$/,'');location.hash=`#/${SLUGS[file]||file}`;}
 });
 function syncBand(){
   const english=localStorage.getItem('ct-lang')==='en';

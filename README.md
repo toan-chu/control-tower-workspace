@@ -1,38 +1,83 @@
-# Control Tower Workspace — bản test CW-13
+# Control Tower Workspace
 
-Đây là bản test giao diện cho team Trustana xem và góp ý. Toàn bộ lô, cước, chứng từ và tên hiển thị đều là dữ liệu giả công khai. Bản này không đăng nhập và không kết nối SharePoint hoặc Microsoft Graph; chưa dùng để xử lý lô thật.
+**English** · [Tiếng Việt](README.vi.md)
 
-## Mở web
+A shipment coordination web app for Trustana's logistics CX team. This is currently a **UI test build**: every shipment, rate, document and display name is public sample data. There is no sign-in, no SharePoint connection, and it is not used for real shipments yet.
 
-- [Trang test trên GitHub Pages](https://toan-chu.github.io/control-tower-workspace/)
-- Trên máy: tại gốc repo chạy `python -m http.server 8080`, rồi mở `http://localhost:8080/`.
-- Laptop mở `#/Main`, điện thoại mở `#/Phone`. Các trang khác đi theo liên kết hoặc đường dẫn hash. Không có bước build.
+## Open the app
 
-Hướng dẫn cho team không làm kỹ thuật: [docs/HUONG-DAN-TEST.md](docs/HUONG-DAN-TEST.md).
+- Online: <https://toan-chu.github.io/control-tower-workspace/>
+- Locally: from the repo root run `python -m http.server 8080`, then open `http://localhost:8080/`. There is no build step.
+- Guide for the test team (Vietnamese): [docs/HUONG-DAN-TEST.md](docs/HUONG-DAN-TEST.md).
 
-## Các trang và việc có thể thử
+## Page addresses
 
-Laptop có Dashboard, Lô hàng, Chi tiết lô, Yêu cầu mới, Follow-up, Danh bạ, Case, Góp ý, Quản trị và Công thức giá. Điện thoại có chín màn hình tương ứng trong mockup: Dashboard, Lô hàng, Chi tiết lô, Yêu cầu mới, Follow-up, Danh bạ, Case, Quản trị và Công thức giá. Dải **Bản test – dữ liệu giả** nằm sau nội dung trang, có **Đặt lại dữ liệu mẫu** và **Xuất góp ý**.
+Opening the app without an address shows the Dashboard on a laptop and the phone layout on a phone. Old addresses such as `#/GopY` still open and are rewritten to the new ones.
 
-Trên laptop, bảy tab đầu trang đi giữa Dashboard, Lô hàng, Follow-up, Danh bạ, Case, Góp ý và Quản trị. Bật dấu **?** để rê chuột vào một khối và đọc giải thích; VI/EN được giữ khi đổi trang. Dashboard có ba ô số mở danh sách lô với bộ lọc sẵn. Lô hàng mở Chi tiết lô; ở đó có năm tab, mốc công việc và chứng từ. Yêu cầu mới có sáu nút dẫn tới từng phần, báo giá và hộp WIN kiểm số JOB. Follow-up có kéo thả và Hoàn tác. Quản trị có Mẫu mốc, người dùng và liên kết sang Công thức giá. Trên điện thoại dùng thanh điều hướng cuối màn hình.
+| Page | Laptop | Phone |
+|---|---|---|
+| Dashboard | `#/dashboard` | `#/m` |
+| Shipments | `#/shipments` | `#/m/shipments` |
+| Shipment detail | `#/shipment` | `#/m/shipment` |
+| New request | `#/new-request` | `#/m/new-request` |
+| Follow-up | `#/follow-up` | `#/m/follow-up` |
+| Contacts | `#/contacts` | `#/m/contacts` |
+| Cases | `#/cases` | `#/m/cases` |
+| Admin | `#/admin` | `#/m/admin` |
+| Price sheet | `#/price-sheet` | `#/m/price-sheet` |
+| Feedback | `#/feedback` | — |
 
-Các thao tác nghiệp vụ trên mockup chỉ minh hoạ luồng làm việc. Đặc biệt, hộp WIN và nhãn “SharePoint” không tạo lô hay thư mục thật. **Góp ý đã gửi** được lưu trong trình duyệt trên máy đó; nút **Xuất góp ý** tải tệp JSON chứa góp ý để gửi lại cho user. Nút **Đặt lại dữ liệu mẫu** xoá góp ý đã lưu trên máy đó.
+The **Test build – sample data** band at the bottom has **Reset sample data** (clears changes saved on that device) and **Export feedback** (downloads a JSON file with the feedback, to send back to Ryan). Business actions only illustrate the workflow; the WIN box and the "SharePoint" labels do not create real shipments or folders.
 
-## Cấu trúc và giới hạn
+## How it works
 
-`ui/*.dc.html` là bản sao nguyên văn của mockup trong `handoff/docs/SPEC-CW09-mockup-*.dc.html`; không sửa giao diện ở đây. `runtime/` dùng Preact 10.27.2 (MIT) và htm 3.1.1 (Apache-2.0) lưu tại `vendor/` để dựng trực tiếp mockup, điều hướng bằng hash và nối các thao tác bản test. Font Montserrat và Quicksand nằm tại `assets/fonts/`; không tải thư viện hay font từ CDN. Bản đồ đọc dữ liệu địa lý tại chỗ. Dữ liệu giả ban đầu nằm trong `data/`.
+The UI is designed and approved in Claude Design (an artifact). The web app runs **those design files themselves**; nobody redraws them in code, so the app always matches the approved design.
 
-Bản Graph cũ được giữ bằng tag `cw08-graph-baseline`. Không đụng list `AOG_`, không commit dữ liệu khách hàng, token, `.local/` hoặc file Excel. Việc nối SharePoint và đăng nhập thuộc phiếu sau, sau khi team duyệt giao diện.
-
-## Kiểm thử
-
-Khi server đang chạy tại cổng 8080:
-
-```text
-node --test tests/runtime.test.mjs
-node tests/e2e/cw13.interactions.mjs
-node tests/e2e/cw13.capture.mjs
-python tests/compare_cw13.py
+```
+Claude Design (artifact)  ──copied as-is──►  ui/*.dc.html  ──►  runtime/ reads and draws  ──►  browser
+   review and comments                         design files       (small reader + Preact)
 ```
 
-Phép so ảnh mở web và DOM chuẩn `tests/ref/<tên>.html` trong cùng Chrome, cùng `tests/ref/fonts-test.css`, chặn mạng ngoài và che bản đồ/đồng hồ. Ngưỡng là ≤1,5% điểm ảnh mỗi trang và chiều cao laptop lệch ≤8px. Tệp PNG gốc trong `tests/ref/` chỉ dùng để xem bằng mắt vì khác nền tảng vẽ font. Ảnh web, ảnh sau bấm thử và ảnh khác biệt nằm trong `handoff/shots/`; số đo từng trang nằm trong AUDIT của phiếu CW-13.
+How a UI change is made:
+1. Ryan comments on the artifact.
+2. Claude fixes the artifact; Ryan reviews and approves.
+3. Claude copies the files into `ui/`, runs the tests and compares screenshots with the artifact (threshold ≤ 1.5 %), and only then publishes to the web.
+
+Why this approach: in ticket CW-09 the UI was rewritten by hand from the mockup and ended up far from the approved design. Running the design files directly removes the rewrite step, so there is nothing left to drift.
+
+Speed (measured in Chrome on a network with 150 ms latency): the first page appears after about 1 second; the app then loads the other pages in the background while idle, so switching pages takes under 0.1 second. Each page file is 50–80 KB, and GitHub Pages compresses it to about a third when sending.
+
+Limits, and how we keep it maintainable:
+- **The file format belongs to Claude Design.** If Claude Design later changes how it writes files, the files already in `ui/` keep working, because the reader and the files live in this repo and do not depend on Claude Design at run time. Only newly copied files might need a reader update, and the tests and screenshot comparison fail immediately when that happens.
+- **Some logic lives inside the design files.** Business rules are being moved into `logic/` and `data/` (with tests) so the design files hold only the UI.
+- **Size.** Each page file repeats the shared CSS and carries sample data. Before connecting SharePoint we will share the common CSS, move the data out, and add size and load-time checks to the test suite.
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `ui/` | One `.dc.html` file per page, copied as-is from the artifact (file names match the artifact). Do not edit here. |
+| `runtime/` | The reader: `main.js` reads and draws pages, `routes.js` maps addresses to pages, `store.js` keeps test-build changes in the browser, plus base CSS and fonts. |
+| `vendor/` | Preact 10.27.2 (MIT) and htm 3.1.1 (Apache-2.0), stored locally, about 13 KB. Nothing is loaded from external sites. |
+| `logic/` | Business rules written separately from the UI (lessons, milestone templates, follow-up, contacts, price sheet, feedback) and VI/EN text. |
+| `data/` | Initial sample data. No customer data. |
+| `assets/` | Montserrat and Quicksand fonts and map data. |
+| `tests/` | Test suite; `tests/ref/` holds reference captures from the artifact. Generated screenshots go to `tests/output/` (not committed). |
+| `docs/` | User guides. |
+| `handoff/` | Work tickets and the working rules between Claude and Codex. |
+
+Rules: do not touch `AOG_` lists; never commit customer data, tokens, `.local/` or Excel files. The old Graph version is kept at tag `cw08-graph-baseline`. Microsoft sign-in and SharePoint come after the team approves the UI.
+
+## Tests
+
+With the server running on port 8080:
+
+```text
+node --test tests/runtime.test.mjs      # reader, addresses, all 27 page files
+node --test tests/logic.test.mjs        # business rules
+node tests/e2e/interactions.mjs         # 17 groups of click-through checks
+node tests/e2e/capture.mjs              # capture the app and the references
+python tests/compare.py                 # compare screenshots, threshold ≤ 1.5 %
+```
+
+How screenshots are compared and the threshold: see [tests/ref/README.md](tests/ref/README.md).

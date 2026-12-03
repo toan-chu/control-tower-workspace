@@ -20,7 +20,7 @@ h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-5deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sbtn{transition:transform .15s,box-shadow .25s}.sbtn:hover{box-shadow:0 0 0 4px rgba(237,125,49,.25)}.sbtn:hover svg{animation:seek 1s ease-in-out infinite}.sbtn:active{transform:scale(.86)}.sbtn.go svg{animation:seek .5s ease-in-out 2}.sbtn.go{box-shadow:0 0 0 6px rgba(237,125,49,.3)}
-.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hs:hover svg{animation:spin .8s linear infinite}
+.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hb:hover svg,.hb[aria-expanded=true] svg{animation:ring2 .9s ease-in-out 1}@keyframes ring2{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}.hs:hover svg{animation:spin .8s linear infinite}
 .card{background:#fff;border:1px solid #e8e1f2;border-radius:18px}
 .btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid #e8e1f2;background:#fff;color:#1d1430;font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,20,140,.16)}.btn:active{transform:scale(.97)}

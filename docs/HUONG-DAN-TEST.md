@@ -18,6 +18,6 @@ Bấm dấu **?** ở đầu trang. Trên laptop, đưa chuột vào từng kh�
 
 ## Gửi góp ý
 
-Trên laptop, mở **Góp ý**, chọn **Giữ**, **Bỏ** hoặc **Sửa**, ghi điều muốn thay đổi, rồi bấm **Gửi góp ý**. Sau đó bấm **Xuất góp ý** trong dải bản test. Trình duyệt tải tệp `control-tower-gop-y.json`; gửi tệp đó cho user. Nếu cần chỉ rõ vị trí, chụp màn hình và ghi tên trang trong góp ý.
+Trên laptop, mở **Góp ý**, chọn **Giữ**, **Bỏ** hoặc **Sửa**, ghi điều muốn thay đổi, rồi bấm **Gửi góp ý**. Sau đó bấm **Xuất góp ý** trong dải bản test. Trình duyệt tải tệp `control-tower-gop-y.json`; gửi tệp đó cho Ryan. Nếu cần chỉ rõ vị trí, chụp màn hình và ghi tên trang trong góp ý.
 
 Góp ý chỉ lưu trong trình duyệt trên máy bạn. Nút **Đặt lại dữ liệu mẫu** xoá góp ý đã lưu ở máy đó; hãy xuất tệp trước khi đặt lại. Các nút khác chủ yếu minh hoạ cách làm việc, chưa gửi dữ liệu vào SharePoint.

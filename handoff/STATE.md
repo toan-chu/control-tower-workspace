@@ -23,6 +23,7 @@ CW-04 - codex - đóng-đạt: dán bảng Excel, lưu nguyên văn, copy/bàn g
 Quy tắc giá thật vẫn cần CX/Pricing/Sales chốt theo `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` trước khi dùng vận hành.
 
 ## Bẫy đã biết
+2026-12-03 claude dọn repo: `cw10/` → `logic/` (test ở `tests/logic.test.mjs`); xoá `js/`, `css/`, `assets/_goc/`, `handoff/shots/`, bản sao `SPEC-CW09-mockup-*` (nguồn duy nhất là `ui/`), 3 file `data/` không dùng; địa chỉ trang đổi sang tiếng Anh trong `runtime/routes.js` (địa chỉ cũ vẫn mở); test bỏ tiền tố cw13 và ghi ảnh vào `tests/output/`. Xem `handoff/MAP.md`.
 2026-12-02: user đã xoá các list SharePoint cũ của Control Tower Workspace; web cũ đọc các list đó nên đang hỏng. Không đụng các list `AOG_` (AOG Watcher đang dùng).
 Phiên đăng nhập Playwright nằm trong `.local/auth.json`, không được commit. Lô TEST từ các vòng kiểm CW-02–07 và file bằng chứng/POD TEST còn trên SharePoint; không xoá. Bài kiểm tự tắt luật TEST mới sau khi đạt. TEST mới dùng CTTEST_ và thư viện CTTEST_Documents; nút dọn chỉ được xem trước, chưa chạy.
 
