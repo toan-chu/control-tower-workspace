@@ -14,10 +14,10 @@ Nút **VI/EN** đổi ngôn ngữ; nút `?` bật chú thích ngắn trên các 
 
 | Trang | Việc làm được trong bản thử |
 | --- | --- |
-| Dashboard | Xem lô đang chạy, việc sắp hạn, chuyến bay/xe sắp đi đến, hoạt động gần đây; chọn lô bằng thẻ/nút/mũi tên bàn phím, xoay và phóng to bản đồ, đổi sang bản đồ phẳng, tra kg thể tích. |
+| Dashboard | Xem sáu bước của lô đang chạy, việc sắp hạn, từng chặng bay/tàu/xe, bản đồ cao 600 px, hoạt động gần đây và Top 5 khách; chọn lô bằng thẻ/nút/mũi tên, xoay hoặc đổi bản đồ phẳng, tra kg tính cước theo ba chế độ. |
 | Lô hàng | Lọc theo sản phẩm, trạng thái, người phụ trách, tìm nhanh, tìm lô thiếu việc kế tiếp; mở chi tiết, copy tóm tắt, xuất bảng CSV. |
-| Chi tiết lô | Xem mốc, đánh dấu/bỏ qua/thêm mốc, lưu việc kế tiếp, ghi nhật ký; đọc bài học theo lô; gắn tên bằng chứng/POD bằng nút hoặc kéo thả, đóng lô khi có POD. |
-| Yêu cầu mới | Nhập khách, tuyến, hạn, kiện hàng; dán bảng kiện từ Excel theo bốn cột `kg`, `dài`, `rộng`, `cao`; thêm chuyến ứng viên, tính báo giá mẫu, copy tin nhắn, lưu hoặc tạo lô. |
+| Chi tiết lô | Năm tab trên laptop, bốn tab trên điện thoại; OBC có 14 mốc mẫu, bằng chứng bắt buộc trước khi tick, cảnh báo luồng đỏ, bài học khớp lô, bản đồ hành trình và Nhật ký. Upload POD rồi mới đóng lô. |
+| Yêu cầu mới | Sáu phần trên laptop, ba bước trên điện thoại; chọn phạm vi để đổi chứng từ, số mốc và dòng giá; dán bảng kiện Excel theo bốn cột `kg`, `dài`, `rộng`, `cao`; tính ba phương án OBC, copy tin và mở lô qua hộp WIN kiểm số JOB. |
 
 Các màn hình CW-10 dùng cùng nền và các file dữ liệu riêng trong `data/`. Trạng thái từng phiếu ở `handoff/STATE.md`.
 
@@ -30,5 +30,7 @@ Mã cũ dùng Microsoft Graph được giữ bằng tag Git `cw08-graph-baseline
 ## Kiểm thử và phát triển
 
 Trong thư mục `tests/e2e`, chạy `npm ci` rồi `npx playwright test --config cw09.config.mjs` khi server ở cổng 8080. Bài kiểm dùng Chrome 1440×900 và 390×844, ghi ảnh vào `handoff/shots/`. Phần nối trang mới và dùng module CW-10 được ghi tại [NOTE-CW09-cach-them-trang.md](handoff/docs/NOTE-CW09-cach-them-trang.md). Thiết kế gốc ở `handoff/docs/SPEC-CW09-thiet-ke.md` và các mockup `SPEC-CW09-mockup-*.dc.html`.
+
+Đợt sửa CW-09 vòng 2 đã so lại 17 mục trong phiếu bàn giao. Font Montserrat và Quicksand được lưu trong `assets/fonts/` với cả bộ Latin và tiếng Việt; web không tải font từ bên ngoài. Ảnh đối chiếu mới có tiền tố `20261203_CW-09_v2_` trong `handoff/shots/`.
 
 `handoff/docs/current-workspace/` là tài liệu nội bộ có thể chứa Excel thật và phải nằm ngoài commit. Không thêm khách hàng thật, token hoặc `.local/` vào repo công khai.

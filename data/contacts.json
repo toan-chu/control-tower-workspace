@@ -1,0 +1,690 @@
+{
+ "_note": "Dữ liệu giả cho bản test. Không đưa tên, email, số điện thoại thật vào đây.",
+ "channels": {
+  "wa": [
+   "#dcf3e6",
+   "#1d6b3c"
+  ],
+  "zalo": [
+   "#e6f0fd",
+   "#1f5fbf"
+  ],
+  "mail": [
+   "#f0eaf8",
+   "#4d148c"
+  ],
+  "wechat": [
+   "#dcf3e6",
+   "#1d6b3c"
+  ],
+  "call": [
+   "#fdecd8",
+   "#8a3b06"
+  ],
+  "li": [
+   "#e6f0fd",
+   "#1f5fbf"
+  ]
+ },
+ "contacts": [
+  {
+   "type": "cust",
+   "name": "NORTHWIND",
+   "sub": "ops@northwind.example",
+   "ch": [
+    "wa",
+    "mail"
+   ],
+   "kae": true,
+   "email": "ops@northwind.example",
+   "id": "C01",
+   "fields": [
+    {
+     "k": "whatsapp_group",
+     "v": "NORTHWIND × Trustana OBC"
+    },
+    {
+     "k": "sales",
+     "v": "Margaret"
+    },
+    {
+     "k": "cx_main_backup",
+     "v": "Nancy / Julia"
+    },
+    {
+     "k": "pricing",
+     "v": "Alivia"
+    },
+    {
+     "k": "customer_type",
+     "v": "Forwarder nước ngoài"
+    },
+    {
+     "k": "terms",
+     "v": "Công nợ 30 ngày"
+    }
+   ]
+  },
+  {
+   "type": "cust",
+   "name": "BLUEPEAK",
+   "sub": "air@bluepeak.example",
+   "ch": [
+    "mail",
+    "wa"
+   ],
+   "email": "air@bluepeak.example",
+   "id": "C02",
+   "fields": [
+    {
+     "k": "whatsapp_group",
+     "v": "Chưa gắn"
+    },
+    {
+     "k": "sales",
+     "v": "Jacques"
+    },
+    {
+     "k": "cx_main_backup",
+     "v": "Julia / Leah"
+    },
+    {
+     "k": "pricing",
+     "v": "Margaret"
+    },
+    {
+     "k": "customer_type",
+     "v": "Nhà máy trực tiếp"
+    },
+    {
+     "k": "terms",
+     "v": "Trả trước"
+    }
+   ]
+  },
+  {
+   "type": "cust",
+   "name": "VECTOR AERO",
+   "sub": "aog@vector.example",
+   "ch": [
+    "wa",
+    "call"
+   ],
+   "kae": true,
+   "email": "aog@vector.example",
+   "id": "C03",
+   "fields": [
+    {
+     "k": "whatsapp_group",
+     "v": "VECTOR × Trustana AOG"
+    },
+    {
+     "k": "sales",
+     "v": "Ethan"
+    },
+    {
+     "k": "cx_main_backup",
+     "v": "Ethan / Nancy"
+    },
+    {
+     "k": "pricing",
+     "v": "Alivia"
+    },
+    {
+     "k": "customer_type",
+     "v": "Hãng bay · AOG"
+    },
+    {
+     "k": "terms",
+     "v": "Công nợ 15 ngày"
+    }
+   ]
+  },
+  {
+   "type": "cust",
+   "name": "ORCHID TECH",
+   "sub": "import@orchid.example",
+   "ch": [
+    "zalo",
+    "mail"
+   ],
+   "email": "import@orchid.example",
+   "id": "C04",
+   "fields": [
+    {
+     "k": "whatsapp_group",
+     "v": "Dùng Zalo"
+    },
+    {
+     "k": "sales",
+     "v": "Monica"
+    },
+    {
+     "k": "cx_main_backup",
+     "v": "Leah / Aliva"
+    },
+    {
+     "k": "pricing",
+     "v": "Leena"
+    },
+    {
+     "k": "customer_type",
+     "v": "Nhà nhập khẩu"
+    },
+    {
+     "k": "terms",
+     "v": "Công nợ 30 ngày"
+    }
+   ]
+  },
+  {
+   "type": "ship",
+   "name": "Nhà máy A",
+   "sub": "KCN Đồng Văn · 2 kho",
+   "ch": [
+    "zalo",
+    "mail"
+   ],
+   "id": "C05",
+   "fields": [
+    {
+     "k": "contact",
+     "v": "Chị Huyền (chứng từ) · anh Khoa (quyết định)"
+    },
+    {
+     "k": "pickup_points",
+     "v": "Kho 1 Đồng Văn 3 · Kho 2 Duy Tiên: hỏi lại mỗi lần"
+    },
+    {
+     "k": "customs",
+     "v": "Shipper tự khai"
+    },
+    {
+     "k": "note",
+     "v": "Nhóm Zalo riêng với Trustana"
+    }
+   ]
+  },
+  {
+   "type": "ship",
+   "name": "Nhà máy B",
+   "sub": "Bình Dương",
+   "ch": [
+    "mail"
+   ],
+   "id": "C06",
+   "fields": [
+    {
+     "k": "contact",
+     "v": "Chị Bình"
+    },
+    {
+     "k": "pickup_points",
+     "v": "KCN Thành Thành Công"
+    },
+    {
+     "k": "customs",
+     "v": "Trustana"
+    },
+    {
+     "k": "note",
+     "v": "Chỉ nhận xe trước 16:00"
+    }
+   ]
+  },
+  {
+   "type": "cnee",
+   "name": "NW Chicago",
+   "sub": "Receiving · ORD",
+   "ch": [
+    "mail"
+   ],
+   "id": "C07",
+   "fields": [
+    {
+     "k": "address",
+     "v": "Elk Grove Village, IL"
+    },
+    {
+     "k": "receiving_hours",
+     "v": "07:00–19:00 CST"
+    },
+    {
+     "k": "receiver",
+     "v": "Dock team"
+    }
+   ]
+  },
+  {
+   "type": "agent",
+   "name": "Midwest Handling",
+   "sub": "ORD · US",
+   "ch": [
+    "mail",
+    "call"
+   ],
+   "id": "C08",
+   "fields": [
+    {
+     "k": "service",
+     "v": "Thông quan nhập, giao hàng"
+    },
+    {
+     "k": "country",
+     "v": "US"
+    }
+   ]
+  },
+  {
+   "type": "agent",
+   "name": "Rhein Cargo",
+   "sub": "FRA · DE",
+   "ch": [
+    "mail"
+   ],
+   "id": "C09",
+   "fields": [
+    {
+     "k": "service",
+     "v": "Handling kho, giao hàng"
+    },
+    {
+     "k": "country",
+     "v": "DE"
+    }
+   ]
+  },
+  {
+   "type": "sup",
+   "name": "ACE",
+   "sub": "Trucking · HN",
+   "ch": [
+    "zalo",
+    "call"
+   ],
+   "id": "C10",
+   "fields": [
+    {
+     "k": "service",
+     "v": "Xe tải, xe bảo thuế"
+    },
+    {
+     "k": "area",
+     "v": "Miền Bắc"
+    },
+    {
+     "k": "sample_rate",
+     "v": "180 USD / chuyến"
+    }
+   ]
+  },
+  {
+   "type": "sup",
+   "name": "QV",
+   "sub": "Customs · HAN",
+   "ch": [
+    "zalo"
+   ],
+   "id": "C11",
+   "fields": [
+    {
+     "k": "service",
+     "v": "Khai hải quan, kho sân bay"
+    },
+    {
+     "k": "area",
+     "v": "HAN"
+    },
+    {
+     "k": "sample_rate",
+     "v": "70 USD / tờ khai"
+    }
+   ]
+  },
+  {
+   "type": "sup",
+   "name": "Song Binh",
+   "sub": "Handling · SGN",
+   "ch": [
+    "mail",
+    "zalo"
+   ],
+   "id": "C12",
+   "fields": [
+    {
+     "k": "service",
+     "v": "Handling kho, chuyển tải"
+    },
+    {
+     "k": "area",
+     "v": "SGN"
+    }
+   ]
+  },
+  {
+   "type": "flyer",
+   "name": "Konstantin K.",
+   "sub": "FRA · DE",
+   "ch": [
+    "wa",
+    "mail"
+   ],
+   "airports": "FRA",
+   "visa": [
+    "Schengen",
+    "US"
+   ],
+   "id": "C13",
+   "fields": [
+    {
+     "k": "frequent_airports",
+     "v": "FRA"
+    },
+    {
+     "k": "passport",
+     "v": "DE"
+    },
+    {
+     "k": "visa",
+     "v": "Schengen, ESTA Hoa Kỳ"
+    },
+    {
+     "k": "note",
+     "v": "OBC toàn thời gian"
+    }
+   ]
+  },
+  {
+   "type": "flyer",
+   "name": "Loo T.",
+   "sub": "SIN · SG",
+   "ch": [
+    "wa"
+   ],
+   "airports": "SIN",
+   "visa": [
+    "US",
+    "India"
+   ],
+   "id": "C14",
+   "fields": [
+    {
+     "k": "frequent_airports",
+     "v": "SIN"
+    },
+    {
+     "k": "passport",
+     "v": "SG"
+    },
+    {
+     "k": "visa",
+     "v": "ESTA Hoa Kỳ, visa công tác Ấn Độ"
+    }
+   ]
+  },
+  {
+   "type": "flyer",
+   "name": "Walter M.",
+   "sub": "GDL · MX",
+   "ch": [
+    "wa",
+    "call"
+   ],
+   "airports": "GDL",
+   "visa": [
+    "US",
+    "Canada",
+    "India"
+   ],
+   "id": "C15",
+   "fields": [
+    {
+     "k": "frequent_airports",
+     "v": "GDL"
+    },
+    {
+     "k": "passport",
+     "v": "MX"
+    },
+    {
+     "k": "visa",
+     "v": "Hoa Kỳ B1/B2, Canada, Ấn Độ"
+    }
+   ]
+  },
+  {
+   "type": "flyer",
+   "name": "Alex N.",
+   "sub": "LHR · UK",
+   "ch": [
+    "mail"
+   ],
+   "airports": "LHR LGW STN",
+   "visa": [
+    "US",
+    "UK"
+   ],
+   "id": "C16",
+   "fields": [
+    {
+     "k": "frequent_airports",
+     "v": "LHR, LGW, STN"
+    },
+    {
+     "k": "passport",
+     "v": "UK"
+    },
+    {
+     "k": "visa",
+     "v": "ESTA Hoa Kỳ, Úc"
+    }
+   ]
+  },
+  {
+   "type": "flyer",
+   "name": "Nikhil V.",
+   "sub": "BOM · IN",
+   "ch": [
+    "wa",
+    "li"
+   ],
+   "airports": "BOM",
+   "visa": [
+    "US",
+    "UK",
+    "Schengen",
+    "India"
+   ],
+   "id": "C17",
+   "fields": [
+    {
+     "k": "frequent_airports",
+     "v": "BOM"
+    },
+    {
+     "k": "passport",
+     "v": "IN"
+    },
+    {
+     "k": "visa",
+     "v": "Hoa Kỳ B1/B2, Anh, Schengen"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "Vietnam Airlines",
+   "sub": "Cargo · AWB 738",
+   "ch": [
+    "mail",
+    "call"
+   ],
+   "track": 1,
+   "id": "C18",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Hãng bay"
+    },
+    {
+     "k": "track_by",
+     "v": "AWB (738-xxxx xxxx)"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/cargo-tracking?awb={AWB}"
+    },
+    {
+     "k": "example",
+     "v": "EXHANA26120004 → AWB 738-1234 5675"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "Singapore Airlines",
+   "sub": "Cargo · AWB 618",
+   "ch": [
+    "mail"
+   ],
+   "track": 1,
+   "id": "C19",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Hãng bay"
+    },
+    {
+     "k": "track_by",
+     "v": "AWB (618-xxxx xxxx)"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/track?awb={AWB}"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "Malaysia Airlines",
+   "sub": "Cargo · AWB 232",
+   "ch": [
+    "mail"
+   ],
+   "track": 1,
+   "id": "C20",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Hãng bay"
+    },
+    {
+     "k": "track_by",
+     "v": "AWB (232-xxxx xxxx)"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/tracking?awb={AWB}"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "FESCO",
+   "sub": "Sea · B/L",
+   "ch": [
+    "mail",
+    "wechat"
+   ],
+   "track": 1,
+   "id": "C21",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Hãng tàu"
+    },
+    {
+     "k": "track_by",
+     "v": "Số B/L hoặc số cont"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/tracking?bl={BL}"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "Pan Ocean",
+   "sub": "Sea · B/L",
+   "ch": [
+    "mail"
+   ],
+   "track": 1,
+   "id": "C22",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Hãng tàu"
+    },
+    {
+     "k": "track_by",
+     "v": "Số B/L"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/track?bl={BL}"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "RZD Logistics",
+   "sub": "Rail · container",
+   "ch": [
+    "mail"
+   ],
+   "track": 1,
+   "id": "C23",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Đường sắt"
+    },
+    {
+     "k": "track_by",
+     "v": "Số container"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/tracking?cont={CONT}"
+    }
+   ]
+  },
+  {
+   "type": "carrier",
+   "name": "Atlas Haulage",
+   "sub": "Truck · GPS",
+   "ch": [
+    "wa",
+    "call"
+   ],
+   "track": 1,
+   "id": "C24",
+   "fields": [
+    {
+     "k": "type",
+     "v": "Nhà xe"
+    },
+    {
+     "k": "track_by",
+     "v": "Biển số xe"
+    },
+    {
+     "k": "tracking_link",
+     "v": "…/gps?plate={PLATE}"
+    }
+   ]
+  }
+ ]
+}

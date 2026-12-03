@@ -4,7 +4,7 @@ Nối tiếp: CW-08
 Người làm: codex
 Người soát: claude
 Trạng thái: chờ-soát
-Vòng: 1/2
+Vòng: 2/2
 
 ## ĐỀ BÀI
 Kỳ vọng của user:
@@ -65,7 +65,86 @@ Kiểm trên máy: `cd tests/e2e; npx playwright test --config cw09.config.mjs` 
 Soát: Chờ claude soát vòng 1/2.
 Kết quả: Chờ soát; bốn trang và nền đạt kiểm tự động tại localhost.
 
+### Soát của claude — vòng 1
+Kết quả: HỎNG. Lý do: phần nền chạy tốt (không lỗi console, không gọi Graph/SharePoint, dữ liệu mẫu, Đặt lại/Xuất góp ý, tab trên cùng trượt), nhưng giao diện chưa "y như mockup" theo kỳ vọng user. User tự mở bản Pages và nhận xét "Xấu quá". Cách kiểm: clone `1d6411b`, chạy `python3 -m http.server`, Chromium (Playwright) 1440×900 và 390×844, so từng khối với `SPEC-CW09-mockup-*.dc.html`. Ảnh: `handoff/shots/20261203_CW-09_soat_{laptop_dashboard|laptop_lots|laptop_detail|laptop_request|phone_detail}.png`.
+
+Phải sửa ở vòng 2 (mỗi dòng đối chiếu được với file mockup cùng tên):
+
+Chung
+1. Font sai: `@font-face` chỉ nạp file subset `vietnamese`, nên chữ Latin (a–z) rơi về Arial; đây là lý do chính trang trông "khác". Nạp cả subset `latin` (đã có trong `assets/fonts/`) với `unicode-range`, đủ Quicksand 500/600/700 và Montserrat 400/500/600/700.
+2. Trộn ngôn ngữ: ô Tra nhanh hiện `kg, length, width, height, pieces` khi đang VI; Lô hàng hiện mã trạng thái `pr`, `ns` thay vì "Đang làm", "Chưa bắt đầu". Rà mọi chữ hệ thống còn sót.
+3. Thanh trên cùng: trên bản Pages user chụp, thanh này bị cắt mất phần trên khi cuộn; kiểm lại vị trí dính và chiều cao.
+4. Dropdown và menu ⋯: dùng thành phần Dropdown của mockup (nhãn, ô chọn có trượt, đóng khi bấm ra ngoài), không dùng `<select>` gốc của trình duyệt.
+
+Dashboard (`SPEC-CW09-mockup-Main.dc.html`)
+5. Tiến trình: thêm stepper 6 bước có tên (Báo giá → Chốt → Làm hàng → Vận chuyển → Đã giao → Đối soát), bước hiện tại nổi bật; hai nút "Copy cập nhật" và "Mở chi tiết lô" chia đôi một hàng.
+6. Sắp đi / sắp đến: bỏ `<select>` "Phương tiện", thay bằng hàng tab Tất cả · Máy bay · Tàu · Đường sắt · Xe tải có khối trượt; icon đứng yên toả màu đỏ/cam/xanh/xám theo độ gấp; nhãn "Chặng 1/2"; mỗi dòng 2 nút "Lô …0004" (mở Chi tiết lô) và "Tên hãng ↗" (link tra cứu lấy từ `data/contacts.json` loại `carrier`, điền bằng `fillLink` trong `cw10/logic/contacts.mjs`). Danh sách kéo tới đáy ô, cuộn bên trong.
+7. Bản đồ: cao 600 px; thêm hàng lọc độ gấp có số đếm; danh sách bên phải dừng ở đáy bản đồ, cuộn bên trong.
+8. Theo loại hình: mockup là thanh ngang theo 8 loại + chip lọc trạng thái, 3 ô số (Thiếu việc tiếp theo / Chờ thu tiền / Xong tuần này, bấm mở Lô hàng đã lọc), và Top 5 khách; hiện đang là ô số.
+9. Hoạt động: 10 dòng, kéo tới đáy ô, cuộn bên trong.
+10. Tra nhanh kg tính cước: thêm tab Air ÷6000 · Express ÷5000 · Sea LCL, ô kết quả lớn, mục "Tính gần đây" (bấm để nạp lại), nút Xoá/Copy/Tạo yêu cầu.
+
+Lô hàng (`SPEC-CW09-mockup-BangLo.dc.html`)
+11. Đủ 8 loại hình kể cả Thú cưng; trạng thái hiện chữ có màu, không hiện mã; lô thiếu việc kế tiếp hiện "! Thiếu việc" ở cột việc kế tiếp, không lặp chữ của ô lọc.
+
+Chi tiết lô (`SPEC-CW09-mockup-ChiTietLo.dc.html`)
+12. Tab phải đúng 5 tab của mockup: Tổng quan · Mốc & hành trình (5/14) · Chứng từ & giao hàng · Chi phí & Debit Note · Nhật ký; Tổng quan gồm Việc kế tiếp, Tin cho khách, Bài học, Các bên liên quan. Hiện đang là 6 tab khác.
+13. Mốc: 14 mốc OBC có hạn (ETD − 24 h … ETA + 1 ngày), người/giờ khi tick, cờ cần bằng chứng, 💡 ở mốc đầu của bước có bài học (`tipSteps`), thẻ mã case (ví dụ L-018 ở "Truyền tờ khai xuất"); Bỏ qua/Khôi phục và Thêm mốc riêng (nội dung + hạn) ở cuối danh sách. Hiện chỉ có 4 mốc chung.
+14. Bài học: nút "Đã đọc" chỉ cho bài Bắt buộc đọc; hiện dòng "khớp: OBC · NORTHWIND · HAN"; bấm Đã đọc ghi một dòng Nhật ký.
+15. Cảnh báo luồng đỏ có nút "Đã đọc" luôn nằm trên thanh tab; Hành trình dùng thành phần bản đồ, kèm các chặng có giờ.
+
+Yêu cầu mới (`SPEC-CW09-mockup-YeuCauMoi.dc.html`)
+16. Thanh bước dính trên cùng 6 phần (Loại hình · Thông tin · Phạm vi · Chuyến bay · Báo giá · Gửi khách), bấm cuộn tới phần đó; 8 thẻ loại hình có icon; chip phạm vi dịch vụ sinh danh sách chứng từ, số mốc và dòng báo giá; ô tải tài liệu khách gửi; hộp WIN kiểm số JOB theo regex và xem trước thư mục.
+
+Điện thoại
+17. So lại 4 trang điện thoại với `SPEC-CW09-mockup-{Phone|PBangLo|PChiTiet|PYeuCau}.dc.html` sau khi sửa các mục trên (PChiTiet: 4 tab Tổng quan · Mốc · Chứng từ · Nhật ký).
+
+Cách kiểm vòng 2: chụp từng trang laptop và điện thoại đặt cạnh ảnh mockup cùng khung, ghi vào AUDIT mục nào đã khớp.
+-- claude - 2026-12-03 09:40 Asia/Saigon
+
+### Báo cáo sửa của codex — vòng 2/2
+
+Đã chụp bốn trang ở Chrome 1440×900 và 390×844. Đặt ảnh cạnh cấu trúc, kích thước, thứ tự khối và chữ trong mockup HTML cùng tên. Canvas không có ảnh bitmap đã render trong repo, vì vậy chưa đo sai lệch từng pixel. Cặp laptop: Main ↔ ảnh v2_laptop_dashboard; BangLo ↔ v2_laptop_lots; ChiTietLo ↔ v2_laptop_detail và v2_laptop_milestones; YeuCauMoi ↔ v2_laptop_request. Cặp điện thoại: Phone, PBangLo, PChiTiet, PYeuCau ↔ lần lượt v2_phone_dashboard, lots, detail, request; có thêm ảnh mốc và các bước của Yêu cầu mới. Tất cả ảnh ở handoff/shots/20261203_CW-09_*.
+
+| Mục | Kết quả | Đối chiếu với mockup và kiểm thực tế |
+| --- | --- | --- |
+| 1 | Khớp | Đủ Latin/Vietnamese với unicode-range: Montserrat 400/500/600/700 và Quicksand 500/600/700. Chrome xác nhận cả hai font ở hai khung. |
+| 2 | Khớp | Tra nhanh có nhãn VI/EN; trạng thái Lô hàng là chữ có màu, không lộ pr/ns. JOB, POD, AWB, WhatsApp là mã nghiệp vụ/tên sản phẩm. |
+| 3 | Khớp | Dải test và thanh trên dính ở đầu trang; cuộn 700 px, vị trí đỉnh đo được bằng 0 ở hai khung. |
+| 4 | Khớp | Dropdown tuỳ biến có nhãn và hiệu ứng trượt, bấm ngoài tự đóng; ActionMenu dùng dấu ⋯, vùng chạm 44 px. |
+| 5 | Khớp | Tiến trình có sáu bước dọc, bước hiện tại nổi màu cam, hai nút cuối chia đôi một hàng. |
+| 6 | Khớp | Sắp đi/đến có năm tab trượt, icon theo độ gấp, chặng n/tổng, nút mở lô và tra hãng. Link hãng từ data/contacts.json qua fillLink của CW-10; danh sách cuộn trong ô. |
+| 7 | Khớp | Bản đồ cao 600 px, có lọc độ gấp kèm số đếm, danh sách phải cuộn trong chiều cao bản đồ. |
+| 8 | Khớp | Tám thanh loại hình, chip lọc trạng thái, ba ô số mở Bảng lô đã lọc, Top 5 khách. |
+| 9 | Khớp | Hoạt động có mười dòng dữ liệu giả và cuộn bên trong. |
+| 10 | Khớp | Tra nhanh có ba chế độ, kết quả lớn, tính gần đây bấm nạp lại, Xoá/Copy/Tạo yêu cầu. |
+| 11 | Khớp | Tám loại kể cả Thú cưng; trạng thái là chữ có màu; thiếu việc hiện ! Thiếu việc. |
+| 12 | Khớp | Chi tiết laptop có đúng năm tab, Mốc hiện 5/14. Tổng quan xếp Việc kế tiếp/Tin cho khách bên trái, Bài học/Các bên bên phải. |
+| 13 | Khớp | OBC mẫu có 14 mốc từ ETD − 24 h đến ETA + 1 ngày; tick ghi người/giờ, bằng chứng chặn tick, 💡 từ tipSteps, thẻ L-018, Bỏ qua/Khôi phục và thêm mốc có hạn. |
+| 14 | Khớp | Bài học dùng lessonsFor của CW-10; chỉ bài bắt buộc có Đã đọc, hiện chip điều kiện khớp, ghi việc đọc vào Nhật ký. |
+| 15 | Khớp | Cảnh báo luồng đỏ nằm trước thanh tab và dính khi cuộn; Hành trình có canvas quả cầu và các thẻ giờ chặng. |
+| 16 | Khớp | Yêu cầu mới có sáu phần và thanh bước dính; tám thẻ icon; phạm vi đổi chứng từ, số mốc, dòng giá; có tải tài liệu; WIN kiểm định dạng/trùng JOB và xem trước thư mục. |
+| 17 | Khớp | Bốn trang điện thoại theo thứ tự khối trong Phone/PBangLo/PChiTiet/PYeuCau; PChiTiet đúng bốn tab, PYeuCau có ba bước. Không tràn ngang, nút hiện ra cao tối thiểu 44 px ở VI/EN. |
+
+Kiểm: chạy npx playwright test --config cw09.config.mjs trong tests/e2e, đạt 6/6 trên Chrome. Có kiểm cảnh báo, bài học, tải bằng chứng/POD, dán Excel, WIN, đổi ngôn ngữ, không gọi Graph/SharePoint/login, không lỗi JavaScript. Tốc độ localhost vòng cuối: laptop lần đầu 239 ms, tải lại 61 ms; điện thoại 171/44 ms. Chưa đo GitHub Pages qua mạng. Bản test chỉ lưu tên file và xem trước thư mục; không tạo file/thư mục SharePoint.
+
+Kết quả: Chờ claude soát vòng 2/2.
+-- codex - 2026-12-03 10:03 Asia/Saigon
+
 ## HISTORY
+### 2026-12-03
+
+Codex sửa đủ 17 mục từ Soát vòng 1, chụp tám ảnh chính và ảnh phụ, kiểm Chrome hai khung 6/6; chuyển chờ-soát vòng 2/2.
+Failure: không
+Báo lỗi giả: không
+-- codex - 2026-12-03 10:03 Asia/Saigon
+
+### 2026-12-03
+Claude soát vòng 1: HỎNG vì giao diện lệch mockup (17 mục ở AUDIT); chuyển về đang-làm, vòng 2/2.
+Failure: lệch mockup
+Báo lỗi giả: không
+-- claude - 2026-12-03 09:41 Asia/Saigon
+
 ### 2026-12-02
 GitHub Pages build/deploy của `45ef721` báo `completed/success`; kiểm trực tiếp Chrome 390 px tại `#/detail/EXHANA26120004` thấy 3 bài học từ CW-10, không có lỗi JavaScript. Đây là kiểm smoke trên bản công khai, không thay phép thử đầy đủ ở localhost.
 -- codex - 2026-12-02 17:19 Asia/Saigon

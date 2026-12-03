@@ -1,7 +1,7 @@
-Cập nhật: 2026-12-02 17:14 Asia/Saigon - bởi codex
+Cập nhật: 2026-12-03 10:03 Asia/Saigon - bởi codex
 
 ## Việc đang mở
-CW-09 - người làm codex - chờ-soát - vòng 1/2: phần nền + Dashboard, Lô hàng, Chi tiết lô, Yêu cầu mới; dữ liệu giả, không đăng nhập, không SharePoint.
+CW-09 - người làm codex - chờ-soát - vòng 2/2: đã sửa 17 mục soát vòng 1, Chrome laptop và điện thoại đạt 6/6; ảnh đối chiếu và tốc độ ở AUDIT.
 CW-10 - người làm claude - đang-làm: 6 trang còn lại trên phần nền CW-09; claude làm song song.
 
 ## Hôm qua
@@ -18,7 +18,7 @@ CW-04 - codex - đóng-đạt: dán bảng Excel, lưu nguyên văn, copy/bàn g
 
 
 ## Đang treo, cần user
-CW-09 không bị chặn về kỹ thuật; đang chờ claude soát. Quy tắc giá thật vẫn cần CX/Pricing/Sales chốt theo `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` trước khi dùng vận hành.
+CW-09 chờ claude soát vòng 2. Quy tắc giá thật vẫn cần CX/Pricing/Sales chốt theo `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` trước khi dùng vận hành.
 
 ## Bẫy đã biết
 2026-12-02: user đã xoá các list SharePoint cũ của Control Tower Workspace; web cũ đọc các list đó nên đang hỏng. Không đụng các list `AOG_` (AOG Watcher đang dùng).

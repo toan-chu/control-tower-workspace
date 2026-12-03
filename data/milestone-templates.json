@@ -1,0 +1,427 @@
+{
+ "version": 7,
+ "templates": {
+  "obc": [
+   {
+    "name": "Gửi hướng dẫn khai báo cho shipper",
+    "step": "customs",
+    "due": "ETD − 24 h",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Đủ bộ chứng từ (INV, PKL, vé, hộ chiếu)",
+    "step": "docs",
+    "due": "ETD − 12 h",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Xếp xe lấy hàng",
+    "step": "pickup",
+    "due": "ETD − 10 h",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Xác nhận kho lấy hàng với shipper",
+    "step": "pickup",
+    "due": "ETD − 10 h",
+    "proof": false,
+    "source": "L-029"
+   },
+   {
+    "name": "Lấy hàng tại nhà máy",
+    "step": "pickup",
+    "due": "ETD − 8 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Đặt flyer, xác nhận ops",
+    "step": "handover",
+    "due": "ETD − 8 h",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Truyền tờ khai xuất",
+    "step": "customs",
+    "due": "ETD − 7 h",
+    "proof": true,
+    "source": "L-018"
+   },
+   {
+    "name": "Bàn giao hàng cho flyer",
+    "step": "handover",
+    "due": "ETD − 4 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Thanh lý tờ khai tại sân bay",
+    "step": "customs",
+    "due": "ETD − 4 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Báo hàng đã lên máy bay",
+    "step": "transit",
+    "due": "ETD",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Báo transit",
+    "step": "transit",
+    "due": "ETA1",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Báo hàng đến",
+    "step": "transit",
+    "due": "ETA",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Thông quan nhập, nộp thuế",
+    "step": "customs",
+    "due": "ETA + 3 h",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Giao hàng, ký POD",
+    "step": "delivery",
+    "due": "ETA + 6 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 1 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "af": [
+   {
+    "name": "Gửi báo giá, chốt chuyến",
+    "step": "quote",
+    "due": "Lúc báo giá",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Book chỗ với hãng",
+    "step": "docs",
+    "due": "ETD − 2 ngày",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Nhận hàng tại kho",
+    "step": "pickup",
+    "due": "ETD − 1 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Truyền tờ khai xuất",
+    "step": "customs",
+    "due": "ETD − 12 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi pre-alert cho agent",
+    "step": "docs",
+    "due": "ETD",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Báo hàng đến",
+    "step": "transit",
+    "due": "ETA",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Giao hàng, ký POD",
+    "step": "delivery",
+    "due": "ETA + 1 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 2 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "tran": [
+   {
+    "name": "Nhận pre-alert từ agent",
+    "step": "docs",
+    "due": "ETA − 1 ngày",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Khai báo chuyển tải",
+    "step": "customs",
+    "due": "ETA",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Book chặng tiếp",
+    "step": "docs",
+    "due": "ETA",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Báo hàng rời",
+    "step": "transit",
+    "due": "ETD2",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETD2 + 1 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "rail": [
+   {
+    "name": "Book toa",
+    "step": "docs",
+    "due": "ETD − 5 ngày",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Đóng hàng, niêm phong",
+    "step": "pickup",
+    "due": "ETD − 2 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Khai báo xuất",
+    "step": "customs",
+    "due": "ETD − 1 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Báo toa rời ga",
+    "step": "transit",
+    "due": "ETD",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Báo hàng đến ga đích",
+    "step": "transit",
+    "due": "ETA",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 2 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "sea": [
+   {
+    "name": "Book tàu, lấy booking",
+    "step": "docs",
+    "due": "ETD − 7 ngày",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Đóng hàng, hạ cont",
+    "step": "pickup",
+    "due": "ETD − 2 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Khai báo xuất",
+    "step": "customs",
+    "due": "ETD − 1 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi SI, kiểm tra B/L nháp",
+    "step": "docs",
+    "due": "ETD",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Nhắc shipper thanh toán để release telex",
+    "step": "billing",
+    "due": "ETD + 1 ngày",
+    "proof": false,
+    "source": "L-027"
+   },
+   {
+    "name": "Báo tàu đến",
+    "step": "transit",
+    "due": "ETA",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 2 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "pet": [
+   {
+    "name": "Tẩy giun",
+    "step": "docs",
+    "due": "ETD − 5 ngày",
+    "proof": true,
+    "source": "L-024"
+   },
+   {
+    "name": "Có giấy kiểm dịch thú cưng",
+    "step": "docs",
+    "due": "ETD − 2 ngày",
+    "proof": true,
+    "source": "L-024"
+   },
+   {
+    "name": "Book chỗ thú cưng với hãng",
+    "step": "docs",
+    "due": "ETD − 3 ngày",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Đón thú cưng",
+    "step": "pickup",
+    "due": "ETD − 6 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Bàn giao tại sân bay",
+    "step": "handover",
+    "due": "ETD − 3 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Báo đã đến, bàn giao chủ",
+    "step": "delivery",
+    "due": "ETA + 2 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 1 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "imp": [
+   {
+    "name": "Nhận pre-alert, kiểm tra chứng từ",
+    "step": "docs",
+    "due": "ETA − 2 ngày",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Khai báo nhập",
+    "step": "customs",
+    "due": "ETA",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Nộp thuế",
+    "step": "customs",
+    "due": "ETA + 4 h",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Giao hàng, ký POD",
+    "step": "delivery",
+    "due": "ETA + 1 ngày",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 2 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ],
+  "oth": [
+   {
+    "name": "Xác nhận phạm vi với khách",
+    "step": "quote",
+    "due": "Lúc báo giá",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Xác nhận giấy phép tuyến với nhà xe",
+    "step": "transit",
+    "due": "Lúc book xe",
+    "proof": false,
+    "source": "L-033"
+   },
+   {
+    "name": "Báo xe chạy",
+    "step": "transit",
+    "due": "ETD",
+    "proof": false,
+    "source": "x"
+   },
+   {
+    "name": "Giao hàng, ký POD",
+    "step": "delivery",
+    "due": "ETA",
+    "proof": true,
+    "source": "x"
+   },
+   {
+    "name": "Gửi Debit Note",
+    "step": "billing",
+    "due": "ETA + 1 ngày",
+    "proof": false,
+    "source": "x"
+   }
+  ]
+ }
+}

@@ -1,1 +1,72 @@
-[{"job":"EXHANA26120004","actor":"Nancy","vi":"Đã cập nhật tờ khai luồng đỏ","en":"Updated red-lane declaration","time":"14:42"},{"job":"EXHANA26120030","actor":"Bilbo","vi":"Đã xác nhận chuyến bay chặng 1","en":"Confirmed first flight leg","time":"14:18"},{"job":"EXSANA26120011","actor":"Julia","vi":"Đã gửi draft AWB","en":"Sent draft AWB","time":"13:55"}]
+[
+  {
+    "job": "EXHANA26120004",
+    "actor": "Nancy",
+    "vi": "Đã cập nhật tờ khai luồng đỏ",
+    "en": "Updated red-lane declaration",
+    "time": "14:42"
+  },
+  {
+    "job": "EXHANA26120030",
+    "actor": "Bilbo",
+    "vi": "Đã xác nhận chuyến bay chặng 1",
+    "en": "Confirmed first flight leg",
+    "time": "14:18"
+  },
+  {
+    "job": "EXSANA26120011",
+    "actor": "Julia",
+    "vi": "Đã gửi draft AWB",
+    "en": "Sent draft AWB",
+    "time": "13:55"
+  },
+  {
+    "job": "IMHANA26120007",
+    "actor": "Leah",
+    "vi": "Tờ khai nhập đã thông quan.",
+    "en": "Import declaration cleared.",
+    "time": "13:31"
+  },
+  {
+    "job": "EXSANA26110093",
+    "actor": "Aliva",
+    "vi": "Đã hạ container tại cảng.",
+    "en": "Container gated in at port.",
+    "time": "12:47"
+  },
+  {
+    "job": "LOSANA26110102",
+    "actor": "Bilbo",
+    "vi": "Xe đã tới điểm giao.",
+    "en": "Truck reached delivery point.",
+    "time": "11:20"
+  },
+  {
+    "job": "EXHANA26120030",
+    "actor": "Bilbo",
+    "vi": "Đã đặt xe chặng SVO → Minsk.",
+    "en": "Booked truck for SVO → Minsk leg.",
+    "time": "10:52"
+  },
+  {
+    "job": "EXHANA26120015",
+    "actor": "Ethan",
+    "vi": "Khách hỏi chuyến sớm nhất đi SIN.",
+    "en": "Customer asked for earliest flight to SIN.",
+    "time": "10:15"
+  },
+  {
+    "job": "EXHANA26120004",
+    "actor": "Nancy",
+    "vi": "Đã gửi hướng dẫn khai báo cho shipper.",
+    "en": "Sent customs instructions to shipper.",
+    "time": "09:40"
+  },
+  {
+    "job": "TRAANA26110120",
+    "actor": "Julia",
+    "vi": "Agent gửi vận đơn nháp.",
+    "en": "Agent sent draft bill of lading.",
+    "time": "09:05"
+  }
+]
