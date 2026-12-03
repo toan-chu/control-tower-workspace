@@ -3,8 +3,8 @@ import {readdir,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
 const root=resolve(import.meta.dirname,'../..');
-const names=(await readdir(resolve(root,'tests/ref'))).filter(name=>name.endsWith('.html')&&!/^(Main_laptop|Phone_)/.test(name)).map(name=>name.slice(0,-5)).sort();
-if(names.length!==17)throw new Error(`Expected 17 reference pages, found ${names.length}`);
+const names=(await readdir(resolve(root,'tests/ref'))).filter(name=>name.endsWith('_vi.html')).map(name=>name.slice(0,-5)).sort();
+if(names.length!==16)throw new Error(`Expected 16 reference pages, found ${names.length}`);
 await mkdir(resolve(root,'tests/output'),{recursive:true});
 const browser=await chromium.launch({channel:'chrome'});
 const masks={};

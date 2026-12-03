@@ -1,6 +1,6 @@
 # tests/ref — ảnh chuẩn chụp từ artifact (claude)
 
-Chụp ngày 2026-12-03 từ artifact canvas "Control Tower – Dashboard mockup" (đúng các file trong `ui/`), bằng trình xem artifact thật chạy trong phiên của claude.
+Chụp lại ngày 2026-12-03 tối từ artifact canvas "Control Tower – Dashboard mockup" (đúng các file trong `ui/`, 24 file sau khi bỏ 3 trang điện thoại), bằng trình xem artifact thật chạy trong phiên của claude. Ảnh chuẩn là chế độ sáng.
 
 - `Main_laptop_{vi|en}.png`: trang Dashboard laptop, khung rộng 1440 px, chụp hết chiều dài trang.
 - `Phone_{vi|en}.png`: trang Dashboard điện thoại, khung 390 × 844 px.

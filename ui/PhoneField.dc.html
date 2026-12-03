@@ -13,20 +13,20 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; font-family: Montserrat, system-ui, sans-serif; color: #1d1430; z-index: {{z}}">
-  <label for="{{fid}}" style="display: block; font-size: 12px; font-weight: 700; color: #4d148c; margin-bottom: 4px">{{label}}</label>
-  <div style="display: flex; height: 50px; border-radius: 12px; border: 1px solid {{line}}; background: #fff; box-shadow: {{ring}}; transition: border-color .2s, box-shadow .2s">
-    <button type="button" class="ddt" onClick="{{toggle}}" aria-haspopup="listbox" aria-expanded="{{openStr}}" aria-label="{{tx.cc}}: {{cur.name}}" style="display: flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; border: 0; border-right: 1px solid #e8e1f2; border-radius: 12px 0 0 12px; background: #f6f3fb; color: #1d1430; font: 700 14px Montserrat, sans-serif; cursor: pointer">
-      <span style="font-size: 11px; padding: 2px 5px; border-radius: 5px; background: #4d148c; color: #fff">{{cur.iso}}</span>{{cur.dial}}
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4d148c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: {{rot}}; transition: transform .3s cubic-bezier(.34,1.4,.64,1)"><path d="m6 9 6 6 6-6"/></svg>
+<div style="position: relative; font-family: Montserrat, system-ui, sans-serif; color: var(--ink,#1d1430); z-index: {{z}}">
+  <label for="{{fid}}" style="display: block; font-size: 12px; font-weight: 700; color: var(--br,#4d148c); margin-bottom: 4px">{{label}}</label>
+  <div style="display: flex; height: 50px; border-radius: 12px; border: 1px solid {{line}}; background: var(--sf,#fff); box-shadow: {{ring}}; transition: border-color .2s, box-shadow .2s">
+    <button type="button" class="ddt" onClick="{{toggle}}" aria-haspopup="listbox" aria-expanded="{{openStr}}" aria-label="{{tx.cc}}: {{cur.name}}" style="display: flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; border: 0; border-right: 1px solid var(--ln,#e8e1f2); border-radius: 12px 0 0 12px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font: 700 14px Montserrat, sans-serif; cursor: pointer">
+      <span style="font-size: 11px; padding: 2px 5px; border-radius: 5px; background: var(--fill,#4d148c); color: #fff">{{cur.iso}}</span>{{cur.dial}}
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--br,#4d148c)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform: {{rot}}; transition: transform .3s cubic-bezier(.34,1.4,.64,1)"><path d="m6 9 6 6 6-6"/></svg>
     </button>
-    <input id="{{fid}}" inputmode="tel" value="{{num}}" placeholder="{{tx.ph}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0 12px; border-radius: 0 12px 12px 0; font: 600 15px Montserrat, sans-serif; color: #1d1430">
+    <input id="{{fid}}" inputmode="tel" value="{{num}}" placeholder="{{tx.ph}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0 12px; border-radius: 0 12px 12px 0; font: 600 15px Montserrat, sans-serif; color: var(--ink,#1d1430)">
   </div>
   <div style="font-size: 12px; margin-top: 4px; color: {{msgInk}}; font-weight: {{msgW}}">{{msg}}</div>
-  <div role="listbox" aria-label="{{tx.cc}}" style="position: absolute; left: 0; top: 78px; width: 260px; max-height: 260px; overflow-y: auto; box-sizing: border-box; padding: 6px; border-radius: 14px; background: #fff; border: 1px solid #e8e1f2; box-shadow: 0 14px 34px rgba(29,20,48,.16); opacity: {{op}}; visibility: {{vis}}; transform: {{drop}}; transition: opacity .25s, transform .3s cubic-bezier(.34,1.3,.64,1), visibility .25s">
+  <div role="listbox" aria-label="{{tx.cc}}" style="position: absolute; left: 0; top: 78px; width: 260px; max-height: 260px; overflow-y: auto; box-sizing: border-box; padding: 6px; border-radius: 14px; background: var(--sf,#fff); border: 1px solid var(--ln,#e8e1f2); box-shadow: 0 14px 34px rgba(29,20,48,.16); opacity: {{op}}; visibility: {{vis}}; transform: {{drop}}; transition: opacity .25s, transform .3s cubic-bezier(.34,1.3,.64,1), visibility .25s">
     <sc-for list="{{list}}" as="o" hint-placeholder-count="6">
-      <button type="button" role="option" class="ddo" aria-selected="{{o.selStr}}" onClick="{{o.pick}}" style="width: 100%; min-height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 10px; background: {{o.bg}}; color: #1d1430; font: 500 14px Montserrat, sans-serif; cursor: pointer; text-align: left; transition: background .2s, padding-left .2s">
-        <span style="font-size: 11px; font-weight: 700; padding: 2px 5px; border-radius: 5px; background: #f0eaf8; color: #4d148c">{{o.iso}}</span><span style="flex: 1">{{o.name}}</span><b>{{o.dial}}</b>
+      <button type="button" role="option" class="ddo" aria-selected="{{o.selStr}}" onClick="{{o.pick}}" style="width: 100%; min-height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 10px; background: {{o.bg}}; color: var(--ink,#1d1430); font: 500 14px Montserrat, sans-serif; cursor: pointer; text-align: left; transition: background .2s, padding-left .2s">
+        <span style="font-size: 11px; font-weight: 700; padding: 2px 5px; border-radius: 5px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{o.iso}}</span><span style="flex: 1">{{o.name}}</span><b>{{o.dial}}</b>
       </button>
     </sc-for>
   </div>
@@ -39,11 +39,11 @@ class Component extends DCLogic {
     const en=this.props.lang==='en';const C=[['VN',en?'Vietnam':'Việt Nam','+84'],['US',en?'United States':'Hoa Kỳ','+1'],['SG','Singapore','+65'],['DE',en?'Germany':'Đức','+49'],['FR',en?'France':'Pháp','+33'],['JP',en?'Japan':'Nhật Bản','+81'],['KR',en?'South Korea':'Hàn Quốc','+82'],['AE','UAE','+971'],['CN',en?'China':'Trung Quốc','+86']];
     const open=this.state.open;const bad=this.props.invalid??false;
     const curA=C.find(c=>c[0]===this.state.iso)||C[1];
-    const list=C.map(([iso,name,dial])=>({iso,name,dial,selStr:iso===curA[0]?'true':'false',bg:iso===curA[0]?'#efe6fb':'transparent',pick:()=>this.setState({iso,open:false})}));
+    const list=C.map(([iso,name,dial])=>({iso,name,dial,selStr:iso===curA[0]?'true':'false',bg:iso===curA[0]?'var(--sel,#efe6fb)':'transparent',pick:()=>this.setState({iso,open:false})}));
     return {label:this.props.label??'SĐT người nhận tại điểm đến',fid:'tel-'+(bad?'b':'a'),list,cur:{iso:curA[0],name:curA[1],dial:curA[2]},
       num:bad?'0312 55 0198':'312 555 0198',z:open?50:1,openStr:open?'true':'false',rot:open?'rotate(180deg)':'rotate(0)',
-      line:bad?'#d93a3a':open?'#4d148c':'#d8cdea',ring:bad?'0 0 0 3px rgba(217,58,58,.15)':open?'0 0 0 3px rgba(77,20,140,.18)':'none',
-      msg:bad?(en?'Drop the leading 0 once a country code is picked.':'Bỏ số 0 ở đầu khi đã chọn mã quốc gia.'):(en?'Country code suggested from destination ORD.':'Mã quốc gia tự gợi ý theo điểm đến ORD.'),tx:en?{ph:'Number without leading 0',cc:'Country code'}:{ph:'Số không có 0 đầu',cc:'Mã quốc gia'},msgInk:bad?'#9b1c1c':'#5d5470',msgW:bad?600:500,
+      line:bad?'#d93a3a':open?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',ring:bad?'0 0 0 3px rgba(217,58,58,.15)':open?'0 0 0 3px rgba(77,20,140,.18)':'none',
+      msg:bad?(en?'Drop the leading 0 once a country code is picked.':'Bỏ số 0 ở đầu khi đã chọn mã quốc gia.'):(en?'Country code suggested from destination ORD.':'Mã quốc gia tự gợi ý theo điểm đến ORD.'),tx:en?{ph:'Number without leading 0',cc:'Country code'}:{ph:'Số không có 0 đầu',cc:'Mã quốc gia'},msgInk:bad?'var(--rtx,#9b1c1c)':'var(--mut,#5d5470)',msgW:bad?600:500,
       op:open?1:0,vis:open?'visible':'hidden',drop:open?'translateY(0)':'translateY(-10px)',toggle:()=>this.setState({open:!open})};
   }
 }

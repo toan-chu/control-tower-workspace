@@ -77,9 +77,9 @@ await check('Follow-up: kéo thả và Hoàn tác',async()=>{
   assert.ok(await page.getByRole('button',{name:'Hoàn tác'}).count(),JSON.stringify(await page.evaluate(()=>window.__dragEvents)));await page.getByRole('button',{name:'Hoàn tác'}).click();
   assert.ok(await page.locator('article[draggable="true"]').filter({hasText:job}).count());await snap('followup');
 });
-await check('Danh bạ: đổi loại và 3 tab',async()=>{
+await check('Danh bạ: đổi vai trò và 5 tab của khách',async()=>{
   await open('DanhBa');const types=page.locator('main [role="tablist"]').first().locator('[role="tab"]');assert.ok(await types.count()>=2);await types.nth(1).click();
-  await types.first().click();const tabs=page.locator('main [role="tablist"]').last().locator('[role="tab"]');assert.equal(await tabs.count(),3);for(let i=0;i<3;i++){await tabs.nth(i).click();assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');}
+  await types.nth(1).click();const tabs=page.locator('main [role="tablist"]').last().locator('[role="tab"]');assert.equal(await tabs.count(),5);for(let i=0;i<5;i++){await tabs.nth(i).click();assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');}
 });
 await check('Case: thêm/bỏ thẻ, 3 tab, duyệt',async()=>{
   await open('Case');const tabs=page.locator('main [role="tablist"] [role="tab"]');assert.equal(await tabs.count(),3);
@@ -106,13 +106,17 @@ await check('Công thức: sửa ô và tính lại',async()=>{
   await open('CongThuc');const input=page.locator('input[aria-label^="B"]:not([readonly])').last();const label=await input.getAttribute('aria-label');const n=label.slice(1);const before=await page.locator(`button[aria-label="F${n}"]`).textContent();await input.fill('999');
   const after=await page.locator(`button[aria-label="F${n}"]`).textContent();assert.notEqual(after,before);await snap('formula');
 });
-await check('Yêu cầu mới: 6 bước cuộn đến phần',async()=>{
+await check('Yêu cầu mới: mở dần từng bước, bước khoá không bấm được',async()=>{
   await open('YeuCauMoi');const steps=page.locator('nav[aria-label="Các phần của yêu cầu"] button');assert.equal(await steps.count(),6);
-  await steps.nth(4).click();assert.equal(await steps.nth(4).getAttribute('aria-current'),'step');
-  const top=await page.locator('#yc-quote').evaluate(el=>el.getBoundingClientRect().top);assert.ok(top>=0&&top<500,`quote top ${top}`);
+  assert.equal(await steps.nth(1).getAttribute('aria-disabled'),'true');assert.equal(await page.locator('#yc-info').count(),0);
+  await page.locator('#yc-prod button').first().click();await page.waitForSelector('#yc-info');
+  assert.equal(await steps.nth(1).getAttribute('aria-disabled'),'false');assert.match(await steps.nth(0).textContent(),/✓/);
+  await page.locator('#yc-info button.btn.p').click();await page.waitForSelector('#yc-scope');
+  await page.mouse.click(5,5);await page.keyboard.press('Control+z');await page.waitForFunction(()=>!document.querySelector('#yc-scope'));
+  await page.keyboard.press('Control+y');await page.waitForSelector('#yc-scope');
 });
 await check('WIN: kiểm số JOB',async()=>{
-  await open('YeuCauMoi');await page.getByRole('button',{name:'Khách đồng ý · WIN'}).click();const dialog=page.getByRole('dialog');assert.ok(await dialog.count());
+  await open('YeuCauMoi');await page.locator('#yc-prod button').first().click();for(const id of ['yc-info','yc-scope','yc-flights','yc-quote']){await page.waitForSelector('#'+id);const next=page.locator('#'+id+' button.btn.p',{hasText:'Xong, sang bước'});if(await next.count())await next.click();}await page.waitForSelector('#yc-msg');await page.getByRole('button',{name:'Khách đồng ý · WIN'}).click();const dialog=page.getByRole('dialog');assert.ok(await dialog.count());
   await page.locator('#jobno').fill('SAI');assert.equal(await dialog.locator('button.btn.p').isDisabled(),true);
   await page.locator('#jobno').fill('EXHANA26120016');assert.equal(await dialog.locator('button.btn.p').isDisabled(),false);await snap('win');
 });
@@ -133,7 +137,7 @@ await check('Góp ý: lưu trên máy và Xuất góp ý có nội dung',async()
   assert.ok(payload.changes.feedback.some(row=>row[2]==='TEST team đề xuất rõ hạn giao'));
 });
 await check('Dải bản test: mọi trang, không che nội dung, hai nút hoạt động',async()=>{
-  const routes=['Main','BangLo','ChiTietLo','YeuCauMoi','FollowUp','DanhBa','Case','GopY','Report','CongThuc','Phone','PBangLo','PChiTiet','PYeuCau','PFollowUp','PDanhBa','PCase','PReport','PCongThuc'];
+  const routes=['Main','BangLo','ChiTietLo','YeuCauMoi','FollowUp','DanhBa','Case','GopY','Report','CongThuc','Phone','PBangLo','PChiTiet','PYeuCau','PFollowUp','PDanhBa'];
   for(const name of routes){await page.setViewportSize({width:name.startsWith('P')&&name!=='Phone'?390:name==='Phone'?390:1440,height:name.startsWith('P')?844:900});await open(name);
     const state=await page.evaluate(()=>{const a=document.querySelector('#app').getBoundingClientRect(),b=document.querySelector('#demo-band'),br=b.getBoundingClientRect();return {ok:br.top>=a.bottom-1,text:b.querySelector('strong')?.textContent,overflow:document.documentElement.scrollWidth>innerWidth,buttons:[...b.querySelectorAll('button')].map(x=>x.getBoundingClientRect().height)};});
     assert.ok(state.ok,`${name} band covers app`);assert.equal(state.text,'Bản test – dữ liệu giả');assert.equal(state.overflow,false,`${name} overflow`);assert.ok(state.buttons.every(x=>x>=44),`${name} short button`);
@@ -144,11 +148,40 @@ await check('Dải bản test: mọi trang, không che nội dung, hai nút ho�
 });
 await check('Điện thoại: thanh dưới đi đủ trang',async()=>{
   await page.setViewportSize({width:390,height:844});await open('Phone');
-  for(const name of ['PBangLo','PFollowUp','PDanhBa','PCase','PReport','Phone']){
+  for(const name of ['PBangLo','PFollowUp','PDanhBa','Phone']){
     const link=page.locator(`a[href="${name}.dc.html"]`).last();await link.click();await route(name);
     assert.ok(await page.locator(`a[href="${name}.dc.html"]`).count());
   }
   await snap('phone-nav');
+});
+await check('Danh bạ ERP: một hồ sơ nhiều vai trò, người liên hệ, ẩn và hoàn tác',async()=>{
+  await page.setViewportSize({width:1440,height:900});await open('DanhBa');
+  await page.locator('[role="tablist"] button',{hasText:'Agent'}).first().click();
+  const list=page.locator('main section').first();assert.ok((await list.textContent()).includes('Midwest Handling'));
+  await page.locator('[role="tablist"] button',{hasText:'Consignee'}).first().click();assert.ok((await list.textContent()).includes('Midwest Handling'));
+  await list.getByRole('button',{name:/Midwest Handling/}).click();
+  await page.getByRole('tab',{name:/Người liên hệ/}).click();await page.getByPlaceholder('Tên người').fill('TEST người mới');await page.getByRole('button',{name:/Thêm người/}).click();
+  assert.ok(await page.getByText('TEST người mới').count());
+  await page.getByRole('tab',{name:/Thông tin/}).click();await page.locator('main button.btn.s').first().click();
+  assert.ok(!(await list.textContent()).includes('Midwest Handling'));
+  await page.mouse.click(5,5);await page.keyboard.press('Control+z');await page.waitForFunction(()=>document.querySelector('main section').textContent.includes('Midwest Handling'));
+  await snap('contacts');
+});
+await check('Chế độ tối: bật ở thanh đầu trang, giữ khi đổi trang và trên điện thoại',async()=>{
+  await page.setViewportSize({width:1440,height:900});await open('Main');
+  await page.locator('header button[aria-label="Đổi giao diện sáng hoặc tối"]').click();
+  await page.waitForFunction(()=>localStorage.getItem('ct-dark')==='1'&&document.documentElement.classList.contains('dk'));
+  await open('BangLo');const bg=await page.locator('#app > div').first().evaluate(el=>getComputedStyle(el).backgroundColor);assert.equal(bg,'rgb(21, 16, 31)');
+  await page.setViewportSize({width:390,height:844});await open('PBangLo');const pbg=await page.locator('#app > div').first().evaluate(el=>getComputedStyle(el).backgroundColor);assert.equal(pbg,'rgb(21, 16, 31)');
+  await snap('dark');
+  await page.locator('button[aria-label="Đổi giao diện sáng hoặc tối"]').first().click();await page.waitForFunction(()=>localStorage.getItem('ct-dark')==='0');
+});
+await check('Follow-up: Ctrl+Z / Ctrl+Y sau khi chuyển cột',async()=>{
+  await page.setViewportSize({width:1440,height:900});await open('FollowUp');const main=page.locator('#app main');
+  const before=await main.textContent();await page.getByRole('button',{name:'Chuyển tiếp →'}).first().click();
+  const moved=await main.textContent();assert.notEqual(moved,before);
+  await page.mouse.click(5,5);await page.keyboard.press('Control+z');await page.waitForFunction(b=>document.querySelector('#app main').textContent.split('Hoàn tác')[0]===b.split('Hoàn tác')[0],before);
+  await page.keyboard.press('Control+y');await page.waitForFunction(m=>document.querySelector('#app main').textContent.split('Hoàn tác')[0]===m.split('Hoàn tác')[0],moved);
 });
 console.log(results.join('\n'));
 console.log(`Console errors: ${errors.length}; external requests: ${external.length}`);

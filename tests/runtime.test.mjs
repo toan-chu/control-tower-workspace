@@ -25,7 +25,7 @@ async function open(route='Main',width=1440,language='vi'){
 
 test('1. Every ui/ page file is a Claude Design file and data-props defaults skip $preview',async()=>{
   const files=(await readdir(resolve(root,'ui'))).filter(name=>name.endsWith('.dc.html'));
-  assert.equal(files.length,27);
+  assert.equal(files.length,24);
   for(const file of files){
     const source=await readFile(resolve(root,'ui',file),'utf8');
     assert.match(source,/<x-dc[\s>]/,file);assert.match(source,/data-dc-script/,file);
@@ -189,7 +189,7 @@ test('Dashboard phone controls and local hash',async()=>{
   await tabs.nth(1).click();assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true');
   const flat=page.locator('[role="group"]').first().locator('button').nth(1);
   await flat.click();assert.equal(await flat.getAttribute('aria-pressed'),'true');
-  await page.locator('header button').first().click();
+  await page.locator('header button[aria-label="Ngôn ngữ"], header button:has-text("EN")').first().click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('ct-lang')),'en');
   await page.locator('a[href="PBangLo.dc.html"]').first().click();
   await page.waitForFunction(()=>location.hash==='#/m/shipments');
@@ -212,7 +212,7 @@ test('Demo band resets only sample data and exports feedback locally',async()=>{
   await page.close();
 });
 
-test('All 27 local mockups compile and mount without a page error',async()=>{
+test('All 24 local mockups compile and mount without a page error',async()=>{
   const names=(await readdir(resolve(root,'ui'))).filter(name=>name.endsWith('.dc.html')).map(name=>name.slice(0,-8));
   const {page,errors,external}=await open();
   for(const name of names){

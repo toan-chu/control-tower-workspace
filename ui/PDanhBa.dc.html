@@ -10,6 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
+.th.dk{--sf:#1f1830;--bg:#15101f;--tr:#2a2140;--sel:#2f2250;--sel2:#3a2a5c;--sf2:#241c36;--tr2:#2a2140;--rbg:#4a1d24;--abg:#4a2a12;--gbg:#173a2a;--bbg:#1a2a47;--fill:#6d2fd6;--ink:#f3eefb;--mut:#b3a9c6;--mut2:#8f86a3;--br:#c9a6ff;--rtx:#ffb3b3;--atx:#ffc690;--gtx:#8fe0b0;--btx:#9cc3ff;--ln:#332a47;--ln2:#4a3e63;--rln:#7a3040;--ln3:#6b5a8f;color-scheme:dark}.th.dk textarea,.th.dk input:not([type=checkbox]):not([type=radio]),.th.dk select{background-color:#241c36;color:#f3eefb;border-color:#4a3e63}.th.dk ::placeholder{color:#8f86a3}
 body{margin:0}
 *{box-sizing:border-box}
 h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
@@ -20,24 +21,24 @@ h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-5deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sbtn{transition:transform .15s,box-shadow .25s}.sbtn:hover{box-shadow:0 0 0 4px rgba(237,125,49,.25)}.sbtn:hover svg{animation:seek 1s ease-in-out infinite}.sbtn:active{transform:scale(.86)}.sbtn.go svg{animation:seek .5s ease-in-out 2}.sbtn.go{box-shadow:0 0 0 6px rgba(237,125,49,.3)}
-.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hs:hover svg{animation:spin .8s linear infinite}
-.card{background:#fff;border:1px solid #e8e1f2;border-radius:18px}
-.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid #e8e1f2;background:#fff;color:#1d1430;font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
+.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hb:hover svg,.hb[aria-expanded=true] svg{animation:ring2 .9s ease-in-out 1}@keyframes ring2{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}.hs:hover svg{animation:spin .8s linear infinite}
+.card{background:var(--sf,#fff);border:1px solid var(--ln,#e8e1f2);border-radius:18px}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln,#e8e1f2);background:var(--sf,#fff);color:var(--ink,#1d1430);font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,20,140,.16)}.btn:active{transform:scale(.97)}
-.btn.p{background:#4d148c;border-color:#4d148c;color:#fff}.btn.o{background:#ed7d31;border-color:#ed7d31;color:#1d1430;font-weight:700}.btn.g{background:#1d6b3c;border-color:#1d6b3c;color:#fff}.btn.r{background:#fde2e2;border-color:#fde2e2;color:#9b1c1c}.btn.s{height:36px;padding:0 12px;font-size:13px}
+.btn.p{background:var(--fill,#4d148c);border-color:var(--fill,#4d148c);color:#fff}.btn.o{background:#ed7d31;border-color:#ed7d31;color:var(--ink,#1d1430);font-weight:700}.btn.g{background:#1d6b3c;border-color:#1d6b3c;color:#fff}.btn.r{background:var(--rbg,#fde2e2);border-color:#fde2e2;color:var(--rtx,#9b1c1c)}.btn.s{height:36px;padding:0 12px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .clip{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button,a,td,th,label,span,div{overflow-wrap:anywhere}
-.row{transition:background .2s}.row:hover{background:#f6f3fb}
-.xc{transition:background .15s}.xc:hover{background:#faf7fe!important}
+.row{transition:background .2s}.row:hover{background:var(--bg,#f6f3fb)}
+.xc{transition:background .15s}.xc:hover{background:var(--sf2,#faf7fe)!important}
 .lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(77,20,140,.14)}
-.inp{height:44px;border-radius:12px;border:1px solid #d8cdea;padding:0 12px;font:500 14px Montserrat,sans-serif;color:#1d1430;background:#fff;transition:border-color .2s,box-shadow .2s}.inp:focus{outline:0;border-color:#4d148c;box-shadow:0 0 0 3px rgba(77,20,140,.18)}
-.lbl{display:block;font-size:12px;font-weight:700;color:#4d148c;margin-bottom:4px}
-.muted{color:#5d5470}
-.seg{position:relative;display:flex;padding:4px;border-radius:14px;background:#f0eaf8}.seg>span.gl{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;background:#4d148c;box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+.inp{height:44px;border-radius:12px;border:1px solid var(--ln2,#d8cdea);padding:0 12px;font:500 14px Montserrat,sans-serif;color:var(--ink,#1d1430);background:var(--sf,#fff);transition:border-color .2s,box-shadow .2s}.inp:focus{outline:0;border-color:var(--fill,#4d148c);box-shadow:0 0 0 3px rgba(77,20,140,.18)}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--br,#4d148c);margin-bottom:4px}
+.muted{color:var(--mut,#5d5470)}
+.seg{position:relative;display:flex;padding:4px;border-radius:14px;background:var(--tr,#f0eaf8)}.seg>span.gl{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;background:var(--fill,#4d148c);box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
 .seg button{position:relative;height:38px;padding:0 14px;border:0;border-radius:10px;background:transparent;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap}
-.ddt:hover{border-color:#b79be0!important}.ddo:hover{background:#f6f3fb!important;padding-left:16px!important}.amb:hover{transform:scale(1.06)}.amb:active{transform:scale(.94)}.ami:hover{background:#4d148c!important;color:#fff!important}.ami:hover svg{stroke:#fff}
+.ddt:hover{border-color:var(--ln3,#b79be0)!important}.ddo:hover{background:var(--bg,#f6f3fb)!important;padding-left:16px!important}.amb:hover{transform:scale(1.06)}.amb:active{transform:scale(.94)}.ami:hover{background:var(--fill,#4d148c)!important;color:#fff!important}.ami:hover svg{stroke:#fff}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .ov{animation:fade .25s}.dlg{animation:pop .35s cubic-bezier(.34,1.3,.64,1)}.sheet{animation:up .35s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,16px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
@@ -57,25 +58,26 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 *::-webkit-scrollbar-button{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
 .exon [data-ex]{position:relative}
-.exon [data-ex]::before{content:"?";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:#ede6f7;color:#4d148c;font:700 11px/18px Montserrat,sans-serif;text-align:center;opacity:.55;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
+.exon [data-ex]::before{content:"?";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:var(--sel,#ede6f7);color:var(--br,#4d148c);font:700 11px/18px Montserrat,sans-serif;text-align:center;opacity:.55;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
 .exon [data-ex]::after{content:attr(data-ex);position:absolute;left:14px;bottom:calc(100% + 12px);width:max-content;max-width:min(360px,calc(100% - 28px));box-sizing:border-box;padding:10px 13px;border-radius:12px;background:#1d1430;color:#fff;font:500 12.5px/1.55 Montserrat,sans-serif;text-align:left;white-space:normal;letter-spacing:0;text-transform:none;box-shadow:0 12px 30px rgba(29,20,48,.35);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
 .exon [data-ex].exb::after{bottom:auto;top:calc(100% + 10px);left:auto;right:0;max-width:300px;width:300px}
 .exon [data-ex].exb::before{display:none}
-.exon [data-ex]:hover{z-index:40}
+.exon [data-ex]:not(.exb)::after{bottom:auto;top:44px;left:auto;right:16px}
+.exon [data-ex]:hover{z-index:40}.exon [data-ex].exb:hover{z-index:90}
 .exon [data-ex]:hover::before{opacity:1;transform:scale(1.1)}
 .exon [data-ex]:hover::after{opacity:1;transform:none;transition-delay:.35s}
-.ldr{position:absolute;inset:0;z-index:200;background:#f6f3fb;display:flex;justify-content:center;padding-top:22vh;animation:ldout .45s ease .9s forwards;pointer-events:none}
+.ldr{position:absolute;inset:0;z-index:200;background:var(--bg,#f6f3fb);display:flex;justify-content:center;padding-top:22vh;animation:ldout .45s ease .9s forwards;pointer-events:none}
 .ldr-in{display:flex;flex-direction:column;align-items:center;gap:18px;height:max-content}
-.ldr-logo{font:700 30px Quicksand,sans-serif;letter-spacing:.5px;color:#4d148c}.ldr-logo span{color:#ed7d31}
+.ldr-logo{font:700 30px Quicksand,sans-serif;letter-spacing:.5px;color:var(--br,#4d148c)}.ldr-logo span{color:#ed7d31}
 .ldr-bars{display:flex;gap:6px;align-items:flex-end;height:40px}
-.ldr-bars i{display:block;width:8px;height:22px;border-radius:4px;background:#4d148c;animation:ldb 1s ease-in-out 3}
+.ldr-bars i{display:block;width:8px;height:22px;border-radius:4px;background:var(--fill,#4d148c);animation:ldb 1s ease-in-out 3}
 .ldr-bars i:nth-child(2){background:#ed7d31;animation-delay:.15s}.ldr-bars i:nth-child(3){background:#8b5cc7;animation-delay:.3s}.ldr-bars i:nth-child(4){background:#ed7d31;animation-delay:.45s}
-.ldr-txt{font:600 13px Montserrat,sans-serif;color:#5d5470}
+.ldr-txt{font:600 13px Montserrat,sans-serif;color:var(--mut,#5d5470)}
 @keyframes ldb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-8px) scaleY(1.3)}}
 @keyframes ldout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.ldr{display:none!important}}
-.tabs{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:#f0eaf8;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.tabs>.tgl{position:absolute;top:4px;left:4px;height:38px;border-radius:10px;background:#4d148c;box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
+.tabs{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:var(--tr,#f0eaf8);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs>.tgl{position:absolute;top:4px;left:4px;height:38px;border-radius:10px;background:var(--fill,#4d148c);box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
 .tabs>button{position:relative;flex:none;height:38px;padding:0 8px;border:0;border-radius:10px;background:transparent;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .tabs>button:focus-visible{outline:2px solid #ed7d31;outline-offset:-2px}
 .tabs .tbn{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
@@ -84,37 +86,43 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 </style>
 </helmet>
 
-<div class="{{exCls}}" style="position: relative; width: 390px; height: 844px; background: #f6f3fb; color: #1d1430; font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div class="{{exCls}}" style="position: relative; width: 390px; height: 844px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
 <div class="ldr" aria-hidden="true"><div class="ldr-in"><span class="ldr-logo">TRUST<span>ANA</span></span><span class="ldr-bars"><i></i><i></i><i></i><i></i></span><span class="ldr-txt">{{loadTxt}}</span></div></div>
-  <header style="padding: 12px 14px 10px; background: #fff; border-bottom: 1px solid #e8e1f2">
+  <header style="padding: 12px 14px 10px; background: var(--sf,#fff); border-bottom: 1px solid var(--ln,#e8e1f2)">
     <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 22px; margin-right: auto">{{t.title}}</h1><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button></div>
+      <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 22px; margin-right: auto">{{t.title}}</h1><button type="button" onClick="{{onDark}}" class="btn s" aria-label="{{dkLabel}}" title="{{dkLabel}}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dkIcon}}"/></svg></button><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button></div>
       <div style="display: flex; gap: 6px; overflow-x: auto; margin-top: 10px"><sc-for list="{{types}}" as="x" hint-placeholder-count="6"><button type="button" aria-pressed="{{x.selStr}}" onClick="{{x.pick}}" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{x.line}}; background: {{x.bg}}; color: {{x.ink}}; font: 600 13px Montserrat, sans-serif">{{x.label}}</button></sc-for></div>
       <label for="pcq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{t.search}}</label>
       <input id="pcq" class="inp" value="{{q}}" onInput="{{onQ}}" placeholder="{{t.searchPh}}" style="width: 100%; margin-top: 10px">
     </sc-if>
     <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
-      <button type="button" onClick="{{back}}" style="height: 36px; padding: 0; border: 0; background: transparent; color: #4d148c; font: 600 14px Montserrat, sans-serif">← {{t.title}}</button>
-      <h1 style="font-size: 22px">{{cur.name}}</h1><div class="muted" style="font-size: 13px">{{cur.sub}}</div>
+      <button type="button" onClick="{{back}}" style="height: 36px; padding: 0; border: 0; background: transparent; color: var(--br,#4d148c); font: 600 14px Montserrat, sans-serif">← {{t.title}}</button>
+      <h1 style="font-size: 22px">{{cur.name}}</h1><div class="muted" style="font-size: 13px">{{cur.sub}}</div><div style="display: flex; gap: 4px; margin-top: 4px"><sc-for list="{{cur.roles}}" as="r" hint-placeholder-count="1"><span class="chip" style="background: var(--sel,#efe6fb); color: var(--br,#4d148c)">{{r}}</span></sc-for></div>
     </sc-if>
   </header>
   <main style="flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
     <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
       <sc-for list="{{list}}" as="k" hint-placeholder-count="6">
-        <button type="button" class="card rise" onClick="{{k.pick}}" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; text-align: left; font-family: Montserrat, sans-serif; color: #1d1430">
-          <span style="width: 40px; height: 40px; border-radius: 50%; background: #f0eaf8; color: #4d148c; display: grid; place-items: center; font: 700 14px Quicksand, sans-serif">{{k.ini}}</span>
-          <span style="min-width: 0"><b>{{k.name}}</b><span class="muted" style="display: block; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{k.sub}}</span></span>
-          <span class="chip" style="background: #f0eaf8; color: #4d148c">{{k.badge}}</span>
+        <button type="button" class="card rise" onClick="{{k.pick}}" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; text-align: left; font-family: Montserrat, sans-serif; color: var(--ink,#1d1430)">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: var(--tr,#f0eaf8); color: var(--br,#4d148c); display: grid; place-items: center; font: 700 14px Quicksand, sans-serif">{{k.ini}}</span>
+          <span style="min-width: 0"><b>{{k.name}}</b><span class="muted" style="display: block; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{k.sub}}</span><span style="display: flex; gap: 4px; margin-top: 3px"><sc-for list="{{k.roles}}" as="r" hint-placeholder-count="1"><span style="font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{r}}</span></sc-for></span></span>
+          <span class="chip" style="background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{k.badge}}</span>
         </button>
       </sc-for>
     </sc-if>
     <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{cur.ch}}" as="c" hint-placeholder-count="2"><button type="button" class="btn" onClick="{{c.go}}" style="background: {{c.bg}}; color: {{c.fg}}; border-color: {{c.bg}}">{{c.label}}</button></sc-for></div>
+      <sc-if value="{{hasPeople}}" hint-placeholder-val="{{ true }}"><section class="card" style="padding: 10px 12px"><b style="font: 700 15px Quicksand, sans-serif">{{t.people}}</b>
+        <sc-for list="{{cur.people}}" as="m" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--ln,#e8e1f2); margin-top: 6px"><span style="flex: 1; min-width: 0"><b style="font-size: 14px">{{m.name}}</b><span class="muted" style="display: block; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{m.pos}}</span></span><button type="button" class="btn s" onClick="{{m.go}}" style="height: 40px; background: {{m.bg}}; color: {{m.fg}}; border-color: {{m.bg}}">{{m.label}}</button></div></sc-for>
+      </section></sc-if>
+      <sc-if value="{{hasSites}}" hint-placeholder-val="{{ false }}"><section class="card" style="padding: 10px 12px"><b style="font: 700 15px Quicksand, sans-serif">{{t.sites}}</b>
+        <sc-for list="{{cur.sites}}" as="a" hint-placeholder-count="2"><div style="border-top: 1px solid var(--ln,#e8e1f2); margin-top: 6px; padding-top: 6px"><span class="chip" style="background: {{a.bg}}; color: {{a.fg}}; font-size: 11px">{{a.kind}}</span> <b style="font-size: 13px">{{a.label}}</b><div style="font-size: 13px">{{a.addr}}</div><div class="muted" style="font-size: 12px">{{a.note}}</div></div></sc-for>
+      </section></sc-if>
       <sc-for list="{{cur.fields}}" as="f" hint-placeholder-count="4"><div class="card" style="padding: 10px 12px"><div class="muted" style="font-size: 12px">{{f.k}}</div><b style="font-size: 14px">{{f.v}}</b></div></sc-for>
       <sc-if value="{{isCust}}" hint-placeholder-val="{{ true }}">
         <section class="card" style="padding: 10px 12px">
-          <div class="muted" style="font-size: 12px">Folder · 2026 ›</div><b style="color: #4d148c">EXHANA26120004</b>
-          <sc-for list="{{files}}" as="f" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid #e8e1f2; margin-top: 6px; font-size: 13px"><input type="checkbox" checked="{{f.on}}" onChange="{{f.toggle}}" style="width: 22px; height: 22px; flex: none; accent-color: #4d148c"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.name}}</span></label></sc-for>
+          <div class="muted" style="font-size: 12px">Folder · 2026 ›</div><b style="color: var(--br,#4d148c)">EXHANA26120004</b>
+          <sc-for list="{{files}}" as="f" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--ln,#e8e1f2); margin-top: 6px; font-size: 13px"><input type="checkbox" checked="{{f.on}}" onChange="{{f.toggle}}" style="width: 22px; height: 22px; flex: none; accent-color: var(--br,#4d148c)"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.name}}</span></label></sc-for>
         </section>
         <button type="button" class="btn o" onClick="{{openSend}}" style="height: 48px">{{t.send}} ({{picked}})</button>
       </sc-if>
@@ -123,11 +131,11 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
   <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}"><dc-import name="PhoneNav" active="Danh bạ" lang="{{lang}}" hint-size="390px,76px"></dc-import></sc-if>
   <sc-if value="{{sendOpen}}" hint-placeholder-val="{{ false }}">
     <div class="ov" style="position: absolute; inset: 0; z-index: 50; background: rgba(29,20,48,.45); display: flex; align-items: flex-end">
-      <div role="dialog" aria-modal="true" aria-label="{{t.check}}" class="sheet" style="width: 100%; background: #fff; border-radius: 20px 20px 0 0; padding: 16px 16px 22px">
-        <div style="width: 44px; height: 5px; border-radius: 3px; background: #e8e1f2; margin: 0 auto 12px"></div>
+      <div role="dialog" aria-modal="true" aria-label="{{t.check}}" class="sheet" style="width: 100%; background: var(--sf,#fff); border-radius: 20px 20px 0 0; padding: 16px 16px 22px">
+        <div style="width: 44px; height: 5px; border-radius: 3px; background: var(--ln,#e8e1f2); margin: 0 auto 12px"></div>
         <b style="font: 700 19px Quicksand, sans-serif">{{t.check}}</b>
         <div style="font-size: 14px; line-height: 1.6; margin-top: 8px"><b>{{cur.name}}</b> · {{cur.email}}<br>JOB EXHANA26120004 · {{picked}} {{t.files}}</div>
-        <label style="display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600"><input type="checkbox" checked="{{ok}}" onChange="{{toggleOk}}" style="width: 22px; height: 22px; accent-color: #4d148c">{{t.confirm}}</label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600"><input type="checkbox" checked="{{ok}}" onChange="{{toggleOk}}" style="width: 22px; height: 22px; accent-color: var(--br,#4d148c)">{{t.confirm}}</label>
         <div style="display: flex; gap: 8px"><button type="button" class="btn" onClick="{{closeSend}}" style="flex: 1; height: 48px">{{t.cancel}}</button><button type="button" class="btn p" onClick="{{doSend}}" disabled="{{notOk}}" style="flex: 2; height: 48px">{{t.sendGo}}</button></div>
       </div>
     </div>
@@ -137,14 +145,16 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p){super(p);this.state={lang:this.langInit(),type:'cust',view:'list',sel:null,q:'',on:{0:true,1:true},send:0,ok:false};}
+  constructor(p){super(p);this.state={lang:this.langInit(),type:'all',view:'list',sel:null,q:'',on:{0:true,1:true},send:0,ok:false};}
   langInit(){let l='vi';try{l=localStorage.getItem('ct-lang')||'vi';}catch(e){}return l==='en'?'en':'vi';}
+  dkInit(){try{return localStorage.getItem('ct-dark')==='1';}catch(e){return false;}}
+  setDark(v){try{localStorage.setItem('ct-dark',v?'1':'0');window.dispatchEvent(new Event('ct-dark'));}catch(e){}this.setState({dk:v});}
   exInit(){try{return localStorage.getItem('ct-explain')==='1';}catch(e){return false;}}
-  componentDidMount(){this._sync=()=>{const v=this.langInit();const x=this.exInit();if(v!==this.state.lang||x!==!!this.state.exOn)this.setState({lang:v,exOn:x});};this._sync();try{window.addEventListener('storage',this._sync);window.addEventListener('ct-lang',this._sync);window.addEventListener('ct-explain',this._sync);}catch(e){}if(this.mount2)this.mount2();}
-  componentWillUnmount(){try{window.removeEventListener('storage',this._sync);window.removeEventListener('ct-lang',this._sync);window.removeEventListener('ct-explain',this._sync);}catch(e){}clearTimeout(this._tt);if(this.unmount2)this.unmount2();}
+  componentDidMount(){if(this.histKeys){this._hk=(e)=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=(e.key||'').toLowerCase();if(k!=='z'&&k!=='y')return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();if(k==='y'||e.shiftKey)this.redo();else this.undo();};try{window.addEventListener('keydown',this._hk);}catch(_){}}this._sync=()=>{const v=this.langInit();const x=this.exInit();const d=this.dkInit();if(v!==this.state.lang||x!==!!this.state.exOn||d!==this.state.dk)this.setState({lang:v,exOn:x,dk:d});};this._sync();try{window.addEventListener('storage',this._sync);window.addEventListener('ct-lang',this._sync);window.addEventListener('ct-explain',this._sync);window.addEventListener('ct-dark',this._sync);}catch(e){}if(this.mount2)this.mount2();}
+  componentWillUnmount(){try{if(this._hk)window.removeEventListener('keydown',this._hk);}catch(_){}try{window.removeEventListener('storage',this._sync);window.removeEventListener('ct-lang',this._sync);window.removeEventListener('ct-explain',this._sync);window.removeEventListener('ct-dark',this._sync);}catch(e){}clearTimeout(this._tt);if(this.unmount2)this.unmount2();}
   setLang(v){try{localStorage.setItem('ct-lang',v);}catch(e){}this.setState({lang:v});try{window.dispatchEvent(new Event('ct-lang'));}catch(e){}}
   tabBar(id,keys,labels,w,counts){const cur=this.state['tab_'+id]||keys[0];const i=Math.max(0,keys.indexOf(cur));const go=(k)=>this.setState({['tab_'+id]:k});
-    return {cur,w,glide:'translateX('+(i*w)+'px)',items:keys.map((k,j)=>({label:labels[j],n:counts&&counts[j]!=null?String(counts[j]):'',hasN:!!(counts&&counts[j]!=null),onStr:k===cur?'true':'false',ink:k===cur?'#fff':'#5d5470',nBg:k===cur?'rgba(255,255,255,.22)':'#e2d6f3',pick:()=>go(k),key:(e)=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(keys[(j+d+keys.length)%keys.length]);try{const bs=e.currentTarget.parentElement.querySelectorAll('[role=tab]');const b=bs[(j+d+keys.length)%keys.length];if(b)b.focus();}catch(_){}}}}))};}
+    return {cur,w,glide:'translateX('+(i*w)+'px)',items:keys.map((k,j)=>({label:labels[j],n:counts&&counts[j]!=null?String(counts[j]):'',hasN:!!(counts&&counts[j]!=null),onStr:k===cur?'true':'false',ink:k===cur?'#fff':'var(--mut,#5d5470)',nBg:k===cur?'rgba(255,255,255,.22)':'var(--sel2,#e2d6f3)',pick:()=>go(k),key:(e)=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(keys[(j+d+keys.length)%keys.length]);try{const bs=e.currentTarget.parentElement.querySelectorAll('[role=tab]');const b=bs[(j+d+keys.length)%keys.length];if(b)b.focus();}catch(_){}}}}))};}
   toast(m){this.setState({toast:m,tk:(this.state.tk||0)+1});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:null}),2600);}
   base(){const lang=this.state.lang;const EX={
 m_progress:['Tiến trình: lô gấp nhất đứng đầu. Chọn một lô để xem nó đang ở bước nào trong 6 bước, việc tiếp theo và thời gian còn lại. Copy cập nhật để báo khách nhanh; ‹ › để lướt qua từng lô.','Progress: most urgent shipment first. Pick one to see which of the 6 steps it is in, its next action and time left. Copy update to brief the customer; ‹ › to step through shipments.'],
@@ -158,7 +168,7 @@ b_filter:['Bộ lọc: tìm theo số JOB, WO, khách, tuyến; lọc trạng th
 b_table:['Bảng lô: thay cho 8 sheet follow-up trong Excel. Mỗi dòng có số JOB và WO, tình hình hiện tại, việc tiếp theo, thời gian còn lại, CX, trạng thái. Lô thiếu việc tiếp theo tô đỏ nhạt. Menu ⋯ có thao tác nhanh.','Shipment table: replaces the 8 Excel follow-up sheets. Each row: JOB and WO, current info, next action, time left, CX, status. Rows missing a next action are tinted red. The ⋯ menu holds quick actions.'],
 c_stages:['6 bước của lô và cảnh báo nổi bật (ví dụ luồng đỏ). Bấm "Đã đọc" để xác nhận đã biết cảnh báo.','The 6 shipment steps and any key alert (e.g. red lane). Press "Got it" to acknowledge.'],
 c_miles:['Mốc công việc theo loại hình, mỗi mốc có hạn tính theo giờ bay (ví dụ ETD − 7 giờ). Tick xong thì tự ghi vào Nhật ký. Thay cho các cột tick trong Excel.','Milestones per product, each with a deadline relative to departure (e.g. ETD − 7 h). Ticking one writes to the change log. Replaces the tick columns in Excel.'],
-c_route:['Hành trình: bản đồ đường đi của lô (dùng chung với Dashboard) và các chặng với giờ cụ thể: kiểm hoá, cất cánh, transit, hạ cánh, giao hàng.','Route: map of this shipment (shared with the Dashboard) plus each leg with times: inspection, departure, transit, landing, delivery.'],
+c_route:['Hành trình: bản đồ đường đi của lô (dùng chung với trang Điều hành) và các chặng với giờ cụ thể: kiểm hoá, cất cánh, transit, hạ cánh, giao hàng.','Route: map of this shipment (shared with the Dashboard) plus each leg with times: inspection, departure, transit, landing, delivery.'],
 c_log:['Nhật ký thay đổi: ai đổi gì, lúc nào, từ giá trị nào sang giá trị nào. Dùng khi bàn giao ca hoặc khi cần đối chiếu với khách.','Change log: who changed what, when, from which value to which. Used for shift handover or when checking with the customer.'],
 c_next:['Việc kế tiếp (bắt buộc): lô đang chạy không được để trống ô này. Ghi việc cần làm và hạn; nút Lưu chỉ bật khi đã điền.','Next action (required): an active shipment cannot leave this empty. Write the task and its deadline; Save only enables once filled in.'],
 c_msg:['Tin cập nhật cho khách: soạn sẵn bằng tiếng Việt hoặc tiếng Anh từ tình hình lô, sửa được rồi Copy, gửi WhatsApp hoặc Email.','Customer update: drafted in Vietnamese or English from the shipment status, editable, then Copy, WhatsApp or Email.'],
@@ -173,7 +183,7 @@ y_quote:['Báo giá: các dòng giá lấy từ bảng Công thức. Pricing s�
 y_msg:['Tin gửi khách kèm báo giá. Khi khách chốt, bấm WIN để vào SMS lấy số JOB và tạo thư mục SharePoint cho lô.','Message to the customer with the quote. When they confirm, press WIN to get the JOB number from SMS and create the SharePoint folder.'],
 d_list:['Danh bạ: tìm và lọc theo 7 loại đầu mối: khách, shipper, consignee, đại lý, nhà cung cấp, hãng vận chuyển, flyer.','Contacts: search and filter across 7 types: customers, shippers, consignees, agents, suppliers, carriers, flyers.'],
 d_card:['Thông tin đầu mối đang chọn. Giá trị do người dùng nhập, không dịch.','Selected contact\'s details. Values are user-entered and not translated.'],
-d_carrier:['Hãng vận chuyển: link tra cứu có chỗ trống {AWB}, {BL}, {CONT}, {PLATE}. Nút hãng ở Dashboard lấy link từ đây. Thử link với lô mẫu để kiểm tra.','Carrier: tracking link with {AWB}, {BL}, {CONT}, {PLATE} placeholders. The Dashboard carrier button uses it. Test with a sample shipment.'],
+d_carrier:['Hãng vận chuyển: link tra cứu có chỗ trống {AWB}, {BL}, {CONT}, {PLATE}. Nút hãng ở trang Điều hành lấy link từ đây. Thử link với lô mẫu để kiểm tra.','Carrier: tracking link with {AWB}, {BL}, {CONT}, {PLATE} placeholders. The Dashboard carrier button uses it. Test with a sample shipment.'],
 d_send:['Gửi file cho khách: chọn file trong thư mục SharePoint của lô, tick xác nhận rồi mới gửi.','Send files to the customer: pick files from the shipment\'s SharePoint folder, tick to confirm, then send.'],
 d_jobs:['Lô liên quan: các lô của đầu mối này, bấm để mở chi tiết.','Related shipments: this contact\'s shipments, click to open.'],
 f_col:['Follow-up theo trạng thái: Báo giá → Chưa bắt đầu → Đang làm → Gần xong (chờ thu tiền). Chuyển thẻ bằng nút; thẻ thiếu việc tiếp theo có cảnh báo.','Follow-up by status: Quote → Not started → Processing → Almost done (awaiting payment). Move cards with the buttons; cards missing a next action are flagged.'],
@@ -200,29 +210,45 @@ h_refresh:['Tải lại dữ liệu mới nhất từ SharePoint.','Reload the l
 h_bell:['Nhắc việc: số việc cần chú ý, bấm để xem.','Reminders: items needing attention, click to view.'],
 h_cta:['Yêu cầu mới: mở form nhận yêu cầu, báo giá và mở lô.','New request: open the form to take a request, quote and open a shipment.'],
 h_lang:['Đổi ngôn ngữ cho mọi trang. Chỉ đổi chữ của hệ thống, nội dung người dùng nhập giữ nguyên.','Switch language on every page. Only system text changes; user-entered content stays as typed.'],
-h_tabs:['Các trang: Dashboard, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, Quản trị.','Pages: Dashboard, Shipments, Follow-up, Contacts, Cases, Feedback, Admin.']
-};const ex={};for(const k in EX)ex[k]=EX[k][lang==='en'?1:0];return {lang,ex,exCls:this.state.exOn?'exon':'',loadTxt:lang==='en'?'Loading…':'Đang tải…',L:(vi,en)=>lang==='en'?en:vi,onLang:(v)=>this.setLang(v),toastOn:!!this.state.toast,toastMsg:this.state.toast||''};}
+h_tabs:['Các trang: Điều hành, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, Quản trị.','Pages: Dashboard, Shipments, Follow-up, Contacts, Cases, Feedback, Admin.']
+};const ex={};for(const k in EX)ex[k]=EX[k][lang==='en'?1:0];return {lang,ex,exCls:(this.state.exOn?'exon ':'')+'th'+((this.state.dk??this.dkInit())?' dk':''),dark:!!(this.state.dk??this.dkInit()),dkLabel:lang==='en'?'Switch light or dark mode':'Đổi giao diện sáng hoặc tối',dkIcon:(this.state.dk??this.dkInit())?'M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z':'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',onDark:()=>this.setDark(!(this.state.dk??this.dkInit())),loadTxt:lang==='en'?'Loading…':'Đang tải…',L:(vi,en)=>lang==='en'?en:vi,onLang:(v)=>this.setLang(v),toastOn:!!this.state.toast,toastMsg:this.state.toast||''};}
 
+  setState(c){const ks=this.histKeys&&!this._hb?this.histKeys():null;if(!ks)return super.setState(c);const n=typeof c==='function'?c(this.state,this.props):c;const ch=n?ks.filter(k=>Object.prototype.hasOwnProperty.call(n,k)&&JSON.stringify(n[k])!==JSON.stringify(this.state[k])):[];if(ch.length){const sig=ch.join()+'|'+(typeof document!=='undefined'&&document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)?document.activeElement.getAttribute('aria-label')||document.activeElement.id||'f':'');const now=Date.now();if(!(sig===this._hs&&now-(this._ht||0)<1500&&sig.split('|')[1])){this._un=(this._un||[]).concat([this.snap(ks)]).slice(-50);}this._hs=sig;this._ht=now;this._re=[];}return super.setState(n);}
+  snap(ks){const o={};ks.forEach(k=>{o[k]=this.state[k]===undefined?undefined:JSON.parse(JSON.stringify(this.state[k]));});return o;}
+  undo(){this.hist('_un','_re',['Đã hoàn tác (Ctrl+Y để làm lại)','Undone (Ctrl+Y to redo)'],['Không còn gì để hoàn tác','Nothing to undo']);}
+  redo(){this.hist('_re','_un',['Đã làm lại','Redone'],['Không còn gì để làm lại','Nothing to redo']);}
+  hist(a,b,ok,none){const en=this.state.lang==='en'?1:0;const st=this[a]||[];if(!st.length){this.toast(none[en]);return;}const ks=this.histKeys();const s=st.pop();this[b]=(this[b]||[]).concat([this.snap(ks)]);this._hb=true;super.setState(Object.assign({},s,this.histExtra?this.histExtra():{}));this._hb=false;this.toast(ok[en]);}
+
+  histKeys(){return ['on'];}
   renderVals(){
     const B=this.base();const {lang,L}=B;
-    const T=L({title:'Danh bạ',search:'Tìm',searchPh:'Tên, sân bay, nước…',send:'Gửi tệp cho khách',check:'Kiểm tra trước khi gửi',files:'tệp',confirm:'Đúng khách, đúng JOB, đúng tệp',cancel:'Huỷ',sendGo:'Gửi',sent:'Đã gửi cho khách',opening:'Đang mở ',tabs:['Khách hàng','Shipper','Agent','Nhà cung cấp','Hãng vận chuyển','Flyer']},{title:'Contacts',search:'Search',searchPh:'Name, airport, country…',send:'Send files to customer',check:'Check before sending',files:'files',confirm:'Right customer, right JOB, right files',cancel:'Cancel',sendGo:'Send',sent:'Sent to customer',opening:'Opening ',tabs:['Customers','Shippers','Agents','Suppliers','Carriers','Flyers']});
-    const CH={wa:['WhatsApp','#dcf3e6','#1d6b3c'],zalo:['Zalo','#e6f0fd','#1f5fbf'],mail:['Email','#f0eaf8','#4d148c'],call:[L('Gọi','Call'),'#fdecd8','#8a3b06']};
+    const T=L({title:'Danh bạ',search:'Tìm',searchPh:'Tên, sân bay, nước…',send:'Gửi tệp cho khách',check:'Kiểm tra trước khi gửi',files:'tệp',confirm:'Đúng khách, đúng JOB, đúng tệp',cancel:'Huỷ',sendGo:'Gửi',sent:'Đã gửi cho khách',opening:'Đang mở ',tabs:['Khách hàng','Shipper','Agent','Nhà cung cấp','Hãng vận chuyển','Flyer'],all:'Tất cả',people:'Người liên hệ',sites:'Địa chỉ & kho'},{title:'Contacts',search:'Search',searchPh:'Name, airport, country…',send:'Send files to customer',check:'Check before sending',files:'files',confirm:'Right customer, right JOB, right files',cancel:'Cancel',sendGo:'Send',sent:'Sent to customer',opening:'Opening ',tabs:['Customers','Shippers','Agents','Suppliers','Carriers','Flyers'],all:'All',people:'People',sites:'Addresses & sites'});
+    const CH={wa:['WhatsApp','var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],zalo:['Zalo','var(--bbg,#e6f0fd)','var(--btx,#1f5fbf)'],mail:['Email','var(--tr,#f0eaf8)','var(--br,#4d148c)'],call:[L('Gọi','Call'),'var(--abg,#fdecd8)','var(--atx,#8a3b06)']};
     const D=[['cust','NORTHWIND','ops@northwind.example','KAE',['wa','mail'],[[L('Nhóm WhatsApp','WhatsApp group'),'NORTHWIND × Trustana OBC'],['CX','Nancy / Julia']]],['cust','BLUEPEAK','air@bluepeak.example','',['mail'],[['CX','Julia / Leah']]],['cust','VECTOR AERO','aog@vector.example','KAE',['wa','call'],[['CX','Ethan / Nancy']]],
       ['ship','Nhà máy A','Đồng Văn · 2 kho',L('2 kho','2 sites'),['zalo','mail'],[[L('Điểm lấy','Pickup'),'Hỏi lại kho mỗi lần'],[L('Khai hải quan','Customs'),'Shipper tự khai']]],
       ['agent','Midwest Handling','ORD · US','US',['mail','call'],[[L('Dịch vụ','Service'),'Thông quan nhập, giao']]],
       ['sup','ACE','Trucking · HN',L('Xe','Truck'),['zalo','call'],[[L('Đơn giá mẫu','Sample rate'),'180 USD']]],['sup','QV','Customs · HAN',L('Hải quan','Customs'),['zalo'],[[L('Đơn giá mẫu','Sample rate'),'70 USD']]],
       ['flyer','Konstantin K.','FRA · DE','DE',['wa','mail'],[['Visa','Schengen, US ESTA']]],['flyer','Loo T.','SIN · SG','SG',['wa'],[['Visa','US ESTA, India']]],['flyer','Nikhil V.','BOM · IN','IN',['wa'],[['Visa','US B1/B2, UK, Schengen']]],['carrier','Vietnam Airlines','Cargo · AWB 738',L('Bay','Air'),['mail','call'],[[L('Tra bằng','Track by'),'AWB'],[L('Link tra cứu','Tracking link'),'…/cargo-tracking?awb={AWB}']]],['carrier','FESCO','Sea · B/L',L('Tàu','Sea'),['mail'],[[L('Tra bằng','Track by'),'B/L'],[L('Link tra cứu','Tracking link'),'…/tracking?bl={BL}']]],['carrier','Atlas Haulage','Truck · GPS',L('Xe','Truck'),['wa','call'],[[L('Tra bằng','Track by'),L('Biển số','Plate')],[L('Link tra cứu','Tracking link'),'…/gps?plate={PLATE}']]]];
-    const keys=['cust','ship','agent','sup','carrier','flyer'];const type=this.state.type;
-    const types=keys.map((k,i)=>{const on=k===type;return{label:T.tabs[i],selStr:on?'true':'false',bg:on?'#4d148c':'#fff',ink:on?'#fff':'#4d148c',line:on?'#4d148c':'#d8cdea',pick:()=>this.setState({type:k,q:''})};});
+    const RN={cust:T.tabs[0],ship:T.tabs[1],cnee:'Consignee',agent:T.tabs[2],sup:T.tabs[3],carrier:T.tabs[4],flyer:T.tabs[5]};
+    const PX={NORTHWIND:[[['Tom R.',L('Trưởng logistics','Logistics manager'),'wa'],['Ops desk',L('Đặt chỗ, chứng từ','Bookings, documents'),'mail']],[['bill','Head office','Elk Grove Village, IL, US','']]],
+      BLUEPEAK:[[['Air desk',L('Đặt chỗ hàng không','Air bookings'),'mail']],[]],'VECTOR AERO':[[['AOG desk 24/7',L('Gọi bất kể giờ','Call any time'),'call'],['Lena K.','Purchasing','mail']],[['del','Hangar 3','Seletar Aerospace Park, SG','']]],
+      'Nhà máy A':[[['Chị Huyền',L('Chứng từ','Documents'),'zalo'],['Anh Khoa',L('Quyết định xuất hàng','Release decisions'),'call']],[['pick','Kho 1','Đồng Văn 3, Duy Tiên, Hà Nam',L('Nhận xe 7:30–16:30','Trucks 7:30–16:30')],['pick','Kho 2','KCN Duy Tiên, Hà Nam',L('Hỏi lại mỗi lần xếp xe','Confirm before every pickup')]]],
+      'Midwest Handling':[[['Joe P.',L('Thông quan nhập','Import brokerage'),'mail'],['Night desk',L('Sau 18:00','After 18:00'),'call']],[['del','ORD warehouse','Bensenville, IL, US','']]],
+      ACE:[[['Anh Tuấn',L('Điều xe','Dispatch'),'zalo']],[]],QV:[[['Chị Hoa',L('Khai báo','Declarations'),'zalo']],[]]};
+    const RX={'Midwest Handling':['agent','cnee']};
+    const SK={bill:[L('Hoá đơn','Billing'),'var(--sel,#efe6fb)','var(--br,#4d148c)'],pick:[L('Lấy hàng','Pickup'),'var(--abg,#fdecd8)','var(--atx,#8a3b06)'],del:[L('Giao hàng','Delivery'),'var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)']};
+    const rolesOf=(d)=>RX[d[1]]||[d[0]];
+    const keys=['all','cust','ship','agent','sup','carrier','flyer'];const type=this.state.type;
+    const types=keys.map((k,i)=>{const on=k===type;return{label:k==='all'?T.all:T.tabs[i-1],selStr:on?'true':'false',bg:on?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:on?'#fff':'var(--br,#4d148c)',line:on?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',pick:()=>this.setState({type:k,q:''})};});
     const q=this.state.q.trim().toLowerCase();
     const ini=(n)=>n.replace(/[^A-Za-zÀ-ỹ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-    const pool=D.filter(d=>d[0]===type&&(!q||(d[1]+' '+d[2]).toLowerCase().includes(q)));
-    const list=pool.map(d=>({name:d[1],sub:d[2],badge:d[3]||'—',ini:ini(d[1]),pick:()=>this.setState({sel:d[1],view:'detail',send:0})}));
+    const pool=D.filter(d=>(type==='all'||rolesOf(d).includes(type))&&(!q||(d[1]+' '+d[2]).toLowerCase().includes(q)));
+    const list=pool.map(d=>({roles:rolesOf(d).map(r=>RN[r]),name:d[1],sub:d[2],badge:d[3]||'—',ini:ini(d[1]),pick:()=>this.setState({sel:d[1],view:'detail',send:0})}));
     const c0=D.find(d=>d[1]===this.state.sel)||D[0];
-    const cur={name:c0[1],sub:c0[2],email:c0[2],ch:c0[4].map(c=>({label:CH[c][0],bg:CH[c][1],fg:CH[c][2],go:()=>this.toast(T.opening+CH[c][0])})),fields:c0[5].map(([k,v])=>({k,v}))};
+    const px=PX[c0[1]]||[[],[]];const cur={roles:rolesOf(c0).map(r=>RN[r]),people:px[0].map(([name,pos,c])=>({name,pos,label:CH[c][0],bg:CH[c][1],fg:CH[c][2],go:()=>this.toast(T.opening+CH[c][0])})),sites:px[1].map(([k,label,addr,note])=>({kind:SK[k][0],bg:SK[k][1],fg:SK[k][2],label,addr,note})),name:c0[1],sub:c0[2],email:c0[2],ch:c0[4].map(c=>({label:CH[c][0],bg:CH[c][1],fg:CH[c][2],go:()=>this.toast(T.opening+CH[c][0])})),fields:c0[5].map(([k,v])=>({k,v}))};
     const F=['AWB_EXHANA26120004.pdf','Invoice_EXHANA26120004.pdf',L('To-khai','Declaration')+'_EXHANA26120004.pdf',L('Anh-dong-goi (12)','Packing-photos (12)')];const on=this.state.on;
     const files=F.map((name,i)=>({name,on:!!on[i],toggle:()=>this.setState({on:{...on,[i]:!on[i]}})}));const ok=this.state.ok;
-    return {...B,t:T,isList:this.state.view==='list',isDetail:this.state.view==='detail',back:()=>this.setState({view:'list'}),types,list,q:this.state.q,onQ:(e)=>this.setState({q:e.target.value}),cur,isCust:c0[0]==='cust',files,picked:files.filter(f=>f.on).length,
+    return {...B,t:T,isList:this.state.view==='list',isDetail:this.state.view==='detail',back:()=>this.setState({view:'list'}),types,list,q:this.state.q,onQ:(e)=>this.setState({q:e.target.value}),cur,hasPeople:px[0].length>0,hasSites:px[1].length>0,isCust:c0[0]==='cust',files,picked:files.filter(f=>f.on).length,
       sendOpen:this.state.send===1,openSend:()=>this.setState({send:1,ok:false}),closeSend:()=>this.setState({send:0}),ok,notOk:!ok,toggleOk:()=>this.setState({ok:!ok}),doSend:()=>{if(ok){this.setState({send:0});this.toast(T.sent);}},otherLang:lang==='en'?'VI':'EN',flipLang:()=>this.setLang(lang==='en'?'vi':'en')};
   }
 }

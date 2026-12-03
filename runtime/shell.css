@@ -5,3 +5,6 @@ html,body{margin:0;min-height:100%;background:#fff}
 #demo-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;max-width:1440px;min-height:52px;margin:0 auto;padding:6px 14px;border-top:1px solid #e8e1f2;background:#fff;color:#4d148c;font:600 12px Montserrat,sans-serif}
 #demo-band button{min-height:44px;padding:0 12px;border:1px solid #d8cdea;border-radius:8px;background:#fff;color:#4d148c;font:600 12px Montserrat,sans-serif;cursor:pointer}
 @media(max-width:600px){#demo-band{display:grid;grid-template-columns:1fr 1fr;max-width:390px;padding:8px}#demo-band strong{grid-column:span 2;text-align:center}#demo-band button{font-size:11px}}
+html.dk,html.dk body{background:#15101f}
+html.dk #demo-band{background:#1f1830;border-top-color:#332a47;color:#c9a6ff}
+html.dk #demo-band button{background:#241c36;border-color:#4a3e63;color:#c9a6ff}

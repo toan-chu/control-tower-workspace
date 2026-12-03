@@ -10,6 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
+.th.dk{--sf:#1f1830;--bg:#15101f;--tr:#2a2140;--sel:#2f2250;--sel2:#3a2a5c;--sf2:#241c36;--tr2:#2a2140;--rbg:#4a1d24;--abg:#4a2a12;--gbg:#173a2a;--bbg:#1a2a47;--fill:#6d2fd6;--ink:#f3eefb;--mut:#b3a9c6;--mut2:#8f86a3;--br:#c9a6ff;--rtx:#ffb3b3;--atx:#ffc690;--gtx:#8fe0b0;--btx:#9cc3ff;--ln:#332a47;--ln2:#4a3e63;--rln:#7a3040;--ln3:#6b5a8f;color-scheme:dark}.th.dk textarea,.th.dk input:not([type=checkbox]):not([type=radio]),.th.dk select{background-color:#241c36;color:#f3eefb;border-color:#4a3e63}.th.dk ::placeholder{color:#8f86a3}
 body{margin:0}
 *{box-sizing:border-box}
 h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
@@ -20,24 +21,24 @@ h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-5deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sbtn{transition:transform .15s,box-shadow .25s}.sbtn:hover{box-shadow:0 0 0 4px rgba(237,125,49,.25)}.sbtn:hover svg{animation:seek 1s ease-in-out infinite}.sbtn:active{transform:scale(.86)}.sbtn.go svg{animation:seek .5s ease-in-out 2}.sbtn.go{box-shadow:0 0 0 6px rgba(237,125,49,.3)}
-.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hs:hover svg{animation:spin .8s linear infinite}
-.card{background:#fff;border:1px solid #e8e1f2;border-radius:18px}
-.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid #e8e1f2;background:#fff;color:#1d1430;font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
+.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hb:hover svg,.hb[aria-expanded=true] svg{animation:ring2 .9s ease-in-out 1}@keyframes ring2{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}.hs:hover svg{animation:spin .8s linear infinite}
+.card{background:var(--sf,#fff);border:1px solid var(--ln,#e8e1f2);border-radius:18px}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln,#e8e1f2);background:var(--sf,#fff);color:var(--ink,#1d1430);font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,20,140,.16)}.btn:active{transform:scale(.97)}
-.btn.p{background:#4d148c;border-color:#4d148c;color:#fff}.btn.o{background:#ed7d31;border-color:#ed7d31;color:#1d1430;font-weight:700}.btn.g{background:#1d6b3c;border-color:#1d6b3c;color:#fff}.btn.r{background:#fde2e2;border-color:#fde2e2;color:#9b1c1c}.btn.s{height:36px;padding:0 12px;font-size:13px}
+.btn.p{background:var(--fill,#4d148c);border-color:var(--fill,#4d148c);color:#fff}.btn.o{background:#ed7d31;border-color:#ed7d31;color:var(--ink,#1d1430);font-weight:700}.btn.g{background:#1d6b3c;border-color:#1d6b3c;color:#fff}.btn.r{background:var(--rbg,#fde2e2);border-color:#fde2e2;color:var(--rtx,#9b1c1c)}.btn.s{height:36px;padding:0 12px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .clip{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button,a,td,th,label,span,div{overflow-wrap:anywhere}
-.row{transition:background .2s}.row:hover{background:#f6f3fb}
-.xc{transition:background .15s}.xc:hover{background:#faf7fe!important}
+.row{transition:background .2s}.row:hover{background:var(--bg,#f6f3fb)}
+.xc{transition:background .15s}.xc:hover{background:var(--sf2,#faf7fe)!important}
 .lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(77,20,140,.14)}
-.inp{height:44px;border-radius:12px;border:1px solid #d8cdea;padding:0 12px;font:500 14px Montserrat,sans-serif;color:#1d1430;background:#fff;transition:border-color .2s,box-shadow .2s}.inp:focus{outline:0;border-color:#4d148c;box-shadow:0 0 0 3px rgba(77,20,140,.18)}
-.lbl{display:block;font-size:12px;font-weight:700;color:#4d148c;margin-bottom:4px}
-.muted{color:#5d5470}
-.seg{position:relative;display:flex;padding:4px;border-radius:14px;background:#f0eaf8}.seg>span.gl{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;background:#4d148c;box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+.inp{height:44px;border-radius:12px;border:1px solid var(--ln2,#d8cdea);padding:0 12px;font:500 14px Montserrat,sans-serif;color:var(--ink,#1d1430);background:var(--sf,#fff);transition:border-color .2s,box-shadow .2s}.inp:focus{outline:0;border-color:var(--fill,#4d148c);box-shadow:0 0 0 3px rgba(77,20,140,.18)}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--br,#4d148c);margin-bottom:4px}
+.muted{color:var(--mut,#5d5470)}
+.seg{position:relative;display:flex;padding:4px;border-radius:14px;background:var(--tr,#f0eaf8)}.seg>span.gl{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;background:var(--fill,#4d148c);box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
 .seg button{position:relative;height:38px;padding:0 14px;border:0;border-radius:10px;background:transparent;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap}
-.ddt:hover{border-color:#b79be0!important}.ddo:hover{background:#f6f3fb!important;padding-left:16px!important}.amb:hover{transform:scale(1.06)}.amb:active{transform:scale(.94)}.ami:hover{background:#4d148c!important;color:#fff!important}.ami:hover svg{stroke:#fff}
+.ddt:hover{border-color:var(--ln3,#b79be0)!important}.ddo:hover{background:var(--bg,#f6f3fb)!important;padding-left:16px!important}.amb:hover{transform:scale(1.06)}.amb:active{transform:scale(.94)}.ami:hover{background:var(--fill,#4d148c)!important;color:#fff!important}.ami:hover svg{stroke:#fff}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .ov{animation:fade .25s}.dlg{animation:pop .35s cubic-bezier(.34,1.3,.64,1)}.sheet{animation:up .35s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,16px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
@@ -57,25 +58,26 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 *::-webkit-scrollbar-button{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
 .exon [data-ex]{position:relative}
-.exon [data-ex]::before{content:"?";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:#ede6f7;color:#4d148c;font:700 11px/18px Montserrat,sans-serif;text-align:center;opacity:.55;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
+.exon [data-ex]::before{content:"?";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:var(--sel,#ede6f7);color:var(--br,#4d148c);font:700 11px/18px Montserrat,sans-serif;text-align:center;opacity:.55;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
 .exon [data-ex]::after{content:attr(data-ex);position:absolute;left:14px;bottom:calc(100% + 12px);width:max-content;max-width:min(360px,calc(100% - 28px));box-sizing:border-box;padding:10px 13px;border-radius:12px;background:#1d1430;color:#fff;font:500 12.5px/1.55 Montserrat,sans-serif;text-align:left;white-space:normal;letter-spacing:0;text-transform:none;box-shadow:0 12px 30px rgba(29,20,48,.35);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
 .exon [data-ex].exb::after{bottom:auto;top:calc(100% + 10px);left:auto;right:0;max-width:300px;width:300px}
 .exon [data-ex].exb::before{display:none}
-.exon [data-ex]:hover{z-index:40}
+.exon [data-ex]:not(.exb)::after{bottom:auto;top:44px;left:auto;right:16px}
+.exon [data-ex]:hover{z-index:40}.exon [data-ex].exb:hover{z-index:90}
 .exon [data-ex]:hover::before{opacity:1;transform:scale(1.1)}
 .exon [data-ex]:hover::after{opacity:1;transform:none;transition-delay:.35s}
-.ldr{position:absolute;inset:0;z-index:200;background:#f6f3fb;display:flex;justify-content:center;padding-top:22vh;animation:ldout .45s ease .9s forwards;pointer-events:none}
+.ldr{position:absolute;inset:0;z-index:200;background:var(--bg,#f6f3fb);display:flex;justify-content:center;padding-top:22vh;animation:ldout .45s ease .9s forwards;pointer-events:none}
 .ldr-in{display:flex;flex-direction:column;align-items:center;gap:18px;height:max-content}
-.ldr-logo{font:700 30px Quicksand,sans-serif;letter-spacing:.5px;color:#4d148c}.ldr-logo span{color:#ed7d31}
+.ldr-logo{font:700 30px Quicksand,sans-serif;letter-spacing:.5px;color:var(--br,#4d148c)}.ldr-logo span{color:#ed7d31}
 .ldr-bars{display:flex;gap:6px;align-items:flex-end;height:40px}
-.ldr-bars i{display:block;width:8px;height:22px;border-radius:4px;background:#4d148c;animation:ldb 1s ease-in-out 3}
+.ldr-bars i{display:block;width:8px;height:22px;border-radius:4px;background:var(--fill,#4d148c);animation:ldb 1s ease-in-out 3}
 .ldr-bars i:nth-child(2){background:#ed7d31;animation-delay:.15s}.ldr-bars i:nth-child(3){background:#8b5cc7;animation-delay:.3s}.ldr-bars i:nth-child(4){background:#ed7d31;animation-delay:.45s}
-.ldr-txt{font:600 13px Montserrat,sans-serif;color:#5d5470}
+.ldr-txt{font:600 13px Montserrat,sans-serif;color:var(--mut,#5d5470)}
 @keyframes ldb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-8px) scaleY(1.3)}}
 @keyframes ldout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.ldr{display:none!important}}
-.tabs{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:#f0eaf8;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.tabs>.tgl{position:absolute;top:4px;left:4px;height:38px;border-radius:10px;background:#4d148c;box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
+.tabs{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:var(--tr,#f0eaf8);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs>.tgl{position:absolute;top:4px;left:4px;height:38px;border-radius:10px;background:var(--fill,#4d148c);box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
 .tabs>button{position:relative;flex:none;height:38px;padding:0 8px;border:0;border-radius:10px;background:transparent;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .tabs>button:focus-visible{outline:2px solid #ed7d31;outline-offset:-2px}
 .tabs .tbn{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
@@ -84,17 +86,17 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 </style>
 </helmet>
 
-<div class="{{exCls}}" style="position: relative; width: 390px; height: 844px; background: #f6f3fb; color: #1d1430; font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div class="{{exCls}}" style="position: relative; width: 390px; height: 844px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
 <div class="ldr" aria-hidden="true"><div class="ldr-in"><span class="ldr-logo">TRUST<span>ANA</span></span><span class="ldr-bars"><i></i><i></i><i></i><i></i></span><span class="ldr-txt">{{loadTxt}}</span></div></div>
-  <header style="padding: 12px 14px 10px; background: #fff; border-bottom: 1px solid #e8e1f2">
-    <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 22px; margin-right: auto">Follow-up</h1><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button></div>
+  <header style="padding: 12px 14px 10px; background: var(--sf,#fff); border-bottom: 1px solid var(--ln,#e8e1f2)">
+    <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 22px; margin-right: auto">Follow-up</h1><button type="button" onClick="{{onDark}}" class="btn s" aria-label="{{dkLabel}}" title="{{dkLabel}}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dkIcon}}"/></svg></button><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button></div>
     <div class="seg" style="margin-top: 10px; padding: 3px"><span class="gl" aria-hidden="true" style="top: 3px; left: 3px; width: calc((100% - 6px) / 3); height: 38px; transform: {{gl}}"></span><sc-for list="{{tabs}}" as="x" hint-placeholder-count="3"><button type="button" onClick="{{x.pick}}" style="flex: 1; padding: 0 4px; font-size: 13px; color: {{x.ink}}">{{x.label}} {{x.n}}</button></sc-for></div>
   </header>
   <main style="flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
-    <sc-if value="{{warnOn}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 12px; border-radius: 12px; background: #fde2e2; color: #7a1414; font-size: 13px"><b>{{warnN}}</b> {{t.warn}}</div></sc-if>
+    <sc-if value="{{warnOn}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 12px; border-radius: 12px; background: var(--rbg,#fde2e2); color: var(--rtx,#7a1414); font-size: 13px"><b>{{warnN}}</b> {{t.warn}}</div></sc-if>
     <sc-for list="{{cards}}" as="k" hint-placeholder-count="4">
       <article class="card rise" style="padding: 12px 14px; border-color: {{k.line}}">
-        <div style="display: flex; align-items: center; gap: 6px"><a href="PChiTiet.dc.html" style="font-weight: 700; color: #4d148c; text-decoration: none">{{k.job}}</a><span class="chip" style="margin-left: auto; font-size: 11px; background: #f0eaf8; color: #4d148c">{{k.prod}}</span></div>
+        <div style="display: flex; align-items: center; gap: 6px"><a href="PChiTiet.dc.html" style="font-weight: 700; color: var(--br,#4d148c); text-decoration: none">{{k.job}}</a><span class="chip" style="margin-left: auto; font-size: 11px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{k.prod}}</span></div>
         <div style="font-weight: 600; margin-top: 4px">{{k.cust}} <span class="muted" style="font-weight: 500">· {{k.route}}</span></div>
         <div style="margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: {{k.nBg}}; color: {{k.nInk}}; font-size: 13px">{{k.next}}</div>
         <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px"><span class="chip {{k.cls}}" style="background: {{k.dBg}}; color: {{k.dInk}}">{{k.left}}</span><span class="muted" style="font-size: 12px">{{k.pic}}</span><button type="button" class="btn s" onClick="{{k.act}}" style="margin-left: auto">{{k.actLbl}}</button></div>
@@ -110,12 +112,14 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 class Component extends DCLogic {
   constructor(p){super(p);this.state={lang:this.langInit(),tab:1,moved:{}};}
   langInit(){let l='vi';try{l=localStorage.getItem('ct-lang')||'vi';}catch(e){}return l==='en'?'en':'vi';}
+  dkInit(){try{return localStorage.getItem('ct-dark')==='1';}catch(e){return false;}}
+  setDark(v){try{localStorage.setItem('ct-dark',v?'1':'0');window.dispatchEvent(new Event('ct-dark'));}catch(e){}this.setState({dk:v});}
   exInit(){try{return localStorage.getItem('ct-explain')==='1';}catch(e){return false;}}
-  componentDidMount(){this._sync=()=>{const v=this.langInit();const x=this.exInit();if(v!==this.state.lang||x!==!!this.state.exOn)this.setState({lang:v,exOn:x});};this._sync();try{window.addEventListener('storage',this._sync);window.addEventListener('ct-lang',this._sync);window.addEventListener('ct-explain',this._sync);}catch(e){}if(this.mount2)this.mount2();}
-  componentWillUnmount(){try{window.removeEventListener('storage',this._sync);window.removeEventListener('ct-lang',this._sync);window.removeEventListener('ct-explain',this._sync);}catch(e){}clearTimeout(this._tt);if(this.unmount2)this.unmount2();}
+  componentDidMount(){if(this.histKeys){this._hk=(e)=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=(e.key||'').toLowerCase();if(k!=='z'&&k!=='y')return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();if(k==='y'||e.shiftKey)this.redo();else this.undo();};try{window.addEventListener('keydown',this._hk);}catch(_){}}this._sync=()=>{const v=this.langInit();const x=this.exInit();const d=this.dkInit();if(v!==this.state.lang||x!==!!this.state.exOn||d!==this.state.dk)this.setState({lang:v,exOn:x,dk:d});};this._sync();try{window.addEventListener('storage',this._sync);window.addEventListener('ct-lang',this._sync);window.addEventListener('ct-explain',this._sync);window.addEventListener('ct-dark',this._sync);}catch(e){}if(this.mount2)this.mount2();}
+  componentWillUnmount(){try{if(this._hk)window.removeEventListener('keydown',this._hk);}catch(_){}try{window.removeEventListener('storage',this._sync);window.removeEventListener('ct-lang',this._sync);window.removeEventListener('ct-explain',this._sync);window.removeEventListener('ct-dark',this._sync);}catch(e){}clearTimeout(this._tt);if(this.unmount2)this.unmount2();}
   setLang(v){try{localStorage.setItem('ct-lang',v);}catch(e){}this.setState({lang:v});try{window.dispatchEvent(new Event('ct-lang'));}catch(e){}}
   tabBar(id,keys,labels,w,counts){const cur=this.state['tab_'+id]||keys[0];const i=Math.max(0,keys.indexOf(cur));const go=(k)=>this.setState({['tab_'+id]:k});
-    return {cur,w,glide:'translateX('+(i*w)+'px)',items:keys.map((k,j)=>({label:labels[j],n:counts&&counts[j]!=null?String(counts[j]):'',hasN:!!(counts&&counts[j]!=null),onStr:k===cur?'true':'false',ink:k===cur?'#fff':'#5d5470',nBg:k===cur?'rgba(255,255,255,.22)':'#e2d6f3',pick:()=>go(k),key:(e)=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(keys[(j+d+keys.length)%keys.length]);try{const bs=e.currentTarget.parentElement.querySelectorAll('[role=tab]');const b=bs[(j+d+keys.length)%keys.length];if(b)b.focus();}catch(_){}}}}))};}
+    return {cur,w,glide:'translateX('+(i*w)+'px)',items:keys.map((k,j)=>({label:labels[j],n:counts&&counts[j]!=null?String(counts[j]):'',hasN:!!(counts&&counts[j]!=null),onStr:k===cur?'true':'false',ink:k===cur?'#fff':'var(--mut,#5d5470)',nBg:k===cur?'rgba(255,255,255,.22)':'var(--sel2,#e2d6f3)',pick:()=>go(k),key:(e)=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(keys[(j+d+keys.length)%keys.length]);try{const bs=e.currentTarget.parentElement.querySelectorAll('[role=tab]');const b=bs[(j+d+keys.length)%keys.length];if(b)b.focus();}catch(_){}}}}))};}
   toast(m){this.setState({toast:m,tk:(this.state.tk||0)+1});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:null}),2600);}
   base(){const lang=this.state.lang;const EX={
 m_progress:['Tiến trình: lô gấp nhất đứng đầu. Chọn một lô để xem nó đang ở bước nào trong 6 bước, việc tiếp theo và thời gian còn lại. Copy cập nhật để báo khách nhanh; ‹ › để lướt qua từng lô.','Progress: most urgent shipment first. Pick one to see which of the 6 steps it is in, its next action and time left. Copy update to brief the customer; ‹ › to step through shipments.'],
@@ -129,7 +133,7 @@ b_filter:['Bộ lọc: tìm theo số JOB, WO, khách, tuyến; lọc trạng th
 b_table:['Bảng lô: thay cho 8 sheet follow-up trong Excel. Mỗi dòng có số JOB và WO, tình hình hiện tại, việc tiếp theo, thời gian còn lại, CX, trạng thái. Lô thiếu việc tiếp theo tô đỏ nhạt. Menu ⋯ có thao tác nhanh.','Shipment table: replaces the 8 Excel follow-up sheets. Each row: JOB and WO, current info, next action, time left, CX, status. Rows missing a next action are tinted red. The ⋯ menu holds quick actions.'],
 c_stages:['6 bước của lô và cảnh báo nổi bật (ví dụ luồng đỏ). Bấm "Đã đọc" để xác nhận đã biết cảnh báo.','The 6 shipment steps and any key alert (e.g. red lane). Press "Got it" to acknowledge.'],
 c_miles:['Mốc công việc theo loại hình, mỗi mốc có hạn tính theo giờ bay (ví dụ ETD − 7 giờ). Tick xong thì tự ghi vào Nhật ký. Thay cho các cột tick trong Excel.','Milestones per product, each with a deadline relative to departure (e.g. ETD − 7 h). Ticking one writes to the change log. Replaces the tick columns in Excel.'],
-c_route:['Hành trình: bản đồ đường đi của lô (dùng chung với Dashboard) và các chặng với giờ cụ thể: kiểm hoá, cất cánh, transit, hạ cánh, giao hàng.','Route: map of this shipment (shared with the Dashboard) plus each leg with times: inspection, departure, transit, landing, delivery.'],
+c_route:['Hành trình: bản đồ đường đi của lô (dùng chung với trang Điều hành) và các chặng với giờ cụ thể: kiểm hoá, cất cánh, transit, hạ cánh, giao hàng.','Route: map of this shipment (shared with the Dashboard) plus each leg with times: inspection, departure, transit, landing, delivery.'],
 c_log:['Nhật ký thay đổi: ai đổi gì, lúc nào, từ giá trị nào sang giá trị nào. Dùng khi bàn giao ca hoặc khi cần đối chiếu với khách.','Change log: who changed what, when, from which value to which. Used for shift handover or when checking with the customer.'],
 c_next:['Việc kế tiếp (bắt buộc): lô đang chạy không được để trống ô này. Ghi việc cần làm và hạn; nút Lưu chỉ bật khi đã điền.','Next action (required): an active shipment cannot leave this empty. Write the task and its deadline; Save only enables once filled in.'],
 c_msg:['Tin cập nhật cho khách: soạn sẵn bằng tiếng Việt hoặc tiếng Anh từ tình hình lô, sửa được rồi Copy, gửi WhatsApp hoặc Email.','Customer update: drafted in Vietnamese or English from the shipment status, editable, then Copy, WhatsApp or Email.'],
@@ -144,7 +148,7 @@ y_quote:['Báo giá: các dòng giá lấy từ bảng Công thức. Pricing s�
 y_msg:['Tin gửi khách kèm báo giá. Khi khách chốt, bấm WIN để vào SMS lấy số JOB và tạo thư mục SharePoint cho lô.','Message to the customer with the quote. When they confirm, press WIN to get the JOB number from SMS and create the SharePoint folder.'],
 d_list:['Danh bạ: tìm và lọc theo 7 loại đầu mối: khách, shipper, consignee, đại lý, nhà cung cấp, hãng vận chuyển, flyer.','Contacts: search and filter across 7 types: customers, shippers, consignees, agents, suppliers, carriers, flyers.'],
 d_card:['Thông tin đầu mối đang chọn. Giá trị do người dùng nhập, không dịch.','Selected contact\'s details. Values are user-entered and not translated.'],
-d_carrier:['Hãng vận chuyển: link tra cứu có chỗ trống {AWB}, {BL}, {CONT}, {PLATE}. Nút hãng ở Dashboard lấy link từ đây. Thử link với lô mẫu để kiểm tra.','Carrier: tracking link with {AWB}, {BL}, {CONT}, {PLATE} placeholders. The Dashboard carrier button uses it. Test with a sample shipment.'],
+d_carrier:['Hãng vận chuyển: link tra cứu có chỗ trống {AWB}, {BL}, {CONT}, {PLATE}. Nút hãng ở trang Điều hành lấy link từ đây. Thử link với lô mẫu để kiểm tra.','Carrier: tracking link with {AWB}, {BL}, {CONT}, {PLATE} placeholders. The Dashboard carrier button uses it. Test with a sample shipment.'],
 d_send:['Gửi file cho khách: chọn file trong thư mục SharePoint của lô, tick xác nhận rồi mới gửi.','Send files to the customer: pick files from the shipment\'s SharePoint folder, tick to confirm, then send.'],
 d_jobs:['Lô liên quan: các lô của đầu mối này, bấm để mở chi tiết.','Related shipments: this contact\'s shipments, click to open.'],
 f_col:['Follow-up theo trạng thái: Báo giá → Chưa bắt đầu → Đang làm → Gần xong (chờ thu tiền). Chuyển thẻ bằng nút; thẻ thiếu việc tiếp theo có cảnh báo.','Follow-up by status: Quote → Not started → Processing → Almost done (awaiting payment). Move cards with the buttons; cards missing a next action are flagged.'],
@@ -171,9 +175,16 @@ h_refresh:['Tải lại dữ liệu mới nhất từ SharePoint.','Reload the l
 h_bell:['Nhắc việc: số việc cần chú ý, bấm để xem.','Reminders: items needing attention, click to view.'],
 h_cta:['Yêu cầu mới: mở form nhận yêu cầu, báo giá và mở lô.','New request: open the form to take a request, quote and open a shipment.'],
 h_lang:['Đổi ngôn ngữ cho mọi trang. Chỉ đổi chữ của hệ thống, nội dung người dùng nhập giữ nguyên.','Switch language on every page. Only system text changes; user-entered content stays as typed.'],
-h_tabs:['Các trang: Dashboard, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, Quản trị.','Pages: Dashboard, Shipments, Follow-up, Contacts, Cases, Feedback, Admin.']
-};const ex={};for(const k in EX)ex[k]=EX[k][lang==='en'?1:0];return {lang,ex,exCls:this.state.exOn?'exon':'',loadTxt:lang==='en'?'Loading…':'Đang tải…',L:(vi,en)=>lang==='en'?en:vi,onLang:(v)=>this.setLang(v),toastOn:!!this.state.toast,toastMsg:this.state.toast||''};}
+h_tabs:['Các trang: Điều hành, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, Quản trị.','Pages: Dashboard, Shipments, Follow-up, Contacts, Cases, Feedback, Admin.']
+};const ex={};for(const k in EX)ex[k]=EX[k][lang==='en'?1:0];return {lang,ex,exCls:(this.state.exOn?'exon ':'')+'th'+((this.state.dk??this.dkInit())?' dk':''),dark:!!(this.state.dk??this.dkInit()),dkLabel:lang==='en'?'Switch light or dark mode':'Đổi giao diện sáng hoặc tối',dkIcon:(this.state.dk??this.dkInit())?'M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z':'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',onDark:()=>this.setDark(!(this.state.dk??this.dkInit())),loadTxt:lang==='en'?'Loading…':'Đang tải…',L:(vi,en)=>lang==='en'?en:vi,onLang:(v)=>this.setLang(v),toastOn:!!this.state.toast,toastMsg:this.state.toast||''};}
 
+  setState(c){const ks=this.histKeys&&!this._hb?this.histKeys():null;if(!ks)return super.setState(c);const n=typeof c==='function'?c(this.state,this.props):c;const ch=n?ks.filter(k=>Object.prototype.hasOwnProperty.call(n,k)&&JSON.stringify(n[k])!==JSON.stringify(this.state[k])):[];if(ch.length){const sig=ch.join()+'|'+(typeof document!=='undefined'&&document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)?document.activeElement.getAttribute('aria-label')||document.activeElement.id||'f':'');const now=Date.now();if(!(sig===this._hs&&now-(this._ht||0)<1500&&sig.split('|')[1])){this._un=(this._un||[]).concat([this.snap(ks)]).slice(-50);}this._hs=sig;this._ht=now;this._re=[];}return super.setState(n);}
+  snap(ks){const o={};ks.forEach(k=>{o[k]=this.state[k]===undefined?undefined:JSON.parse(JSON.stringify(this.state[k]));});return o;}
+  undo(){this.hist('_un','_re',['Đã hoàn tác (Ctrl+Y để làm lại)','Undone (Ctrl+Y to redo)'],['Không còn gì để hoàn tác','Nothing to undo']);}
+  redo(){this.hist('_re','_un',['Đã làm lại','Redone'],['Không còn gì để làm lại','Nothing to redo']);}
+  hist(a,b,ok,none){const en=this.state.lang==='en'?1:0;const st=this[a]||[];if(!st.length){this.toast(none[en]);return;}const ks=this.histKeys();const s=st.pop();this[b]=(this[b]||[]).concat([this.snap(ks)]);this._hb=true;super.setState(Object.assign({},s,this.histExtra?this.histExtra():{}));this._hb=false;this.toast(ok[en]);}
+
+  histKeys(){return ['moved'];}
   renderVals(){
     const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
     const PROD={obc:['OBC','OBC'],af:['Hàng không','Air Freight'],tran:['Chuyển tải','Transhipment'],rail:['Đường sắt','Rail'],sea:['Biển xuất','Sea Export'],pet:['Thú cưng','Pet'],imp:['Nhập khẩu','Import'],oth:['Khác','Other']};
@@ -211,12 +222,12 @@ h_tabs:['Các trang: Dashboard, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, 
     const lessonsFor=(s,list)=>(list||LES).filter(l=>l.st!=='rej'&&l.st!=='pending').map(l=>({l,sc:lessonMatch(l,s)})).filter(x=>x.sc>0).sort((a,b)=>(b.l.sev==='must')-(a.l.sev==='must')||b.sc-a.sc).slice(0,3).map(x=>x.l);
 
     const T=L({warn:'lô chưa có việc kế tiếp',missing:'Chưa có việc kế tiếp',move:'Chuyển tiếp →',done:'Xong',moved:'Đã chuyển ',empty:'Không còn lô ở cột này.'},{warn:'shipments have no next action',missing:'No next action',move:'Move on →',done:'Done',moved:'Moved ',empty:'Nothing left in this column.'});
-    const chip={red:['#fde2e2','#9b1c1c'],amber:['#fdecd8','#8a3b06'],green:['#dcf3e6','#1d6b3c'],gray:['#f0eaf8','#5d5470']};
+    const chip={red:['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)'],amber:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],green:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],gray:['var(--tr,#f0eaf8)','var(--mut,#5d5470)']};
     const flow=['ns','pr','ad','dn'];const stOf=(s)=>this.state.moved[s.job]||s.st;const missing=(s)=>!s.nextVi&&stOf(s)!=='dn';
     const cols=['ns','pr','ad'];
-    const tabs=cols.map((c,i)=>({label:STAT[c][en],n:SHIP.filter(s=>stOf(s)===c).length,ink:i===this.state.tab?'#fff':'#5d5470',pick:()=>this.setState({tab:i})}));
+    const tabs=cols.map((c,i)=>({label:STAT[c][en],n:SHIP.filter(s=>stOf(s)===c).length,ink:i===this.state.tab?'#fff':'var(--mut,#5d5470)',pick:()=>this.setState({tab:i})}));
     const cards=SHIP.filter(s=>stOf(s)===cols[this.state.tab]).map(s=>{const m=missing(s);const d=chip[s.tone==='gray'?'red':s.tone];const ni=flow.indexOf(stOf(s))+1;
-      return{job:s.job,prod:PROD[s.prod][en],cust:s.cust,route:s.route.join('→'),next:m?T.missing:s.nextVi,nBg:m?'#fde2e2':'#f6f3fb',nInk:m?'#9b1c1c':'#1d1430',line:m?'#f3b4b4':'#e8e1f2',left:m?'!':(en?s.leftEn:s.leftVi),dBg:d[0],dInk:d[1],cls:s.tone==='red'?'hot':'',pic:s.pic,
+      return{job:s.job,prod:PROD[s.prod][en],cust:s.cust,route:s.route.join('→'),next:m?T.missing:s.nextVi,nBg:m?'var(--rbg,#fde2e2)':'var(--bg,#f6f3fb)',nInk:m?'var(--rtx,#9b1c1c)':'var(--ink,#1d1430)',line:m?'var(--rln,#f3b4b4)':'var(--ln,#e8e1f2)',left:m?'!':(en?s.leftEn:s.leftVi),dBg:d[0],dInk:d[1],cls:s.tone==='red'?'hot':'',pic:s.pic,
         actLbl:ni>=3?T.done:T.move,act:()=>{const nx=flow[Math.min(ni,3)];this.setState({moved:{...this.state.moved,[s.job]:nx}});this.toast(T.moved+s.job);}};});
     const warnN=SHIP.filter(missing).length;
     return {...B,t:T,tabs,gl:'translateX('+(this.state.tab*100)+'%)',cards,empty:cards.length===0,warnOn:warnN>0,warnN,otherLang:en?'VI':'EN',flipLang:()=>this.setLang(en?'vi':'en')};

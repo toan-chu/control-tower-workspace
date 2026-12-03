@@ -17,7 +17,7 @@ A shipment coordination workspace for Trustana's logistics CX team.
 
 👉 **<https://toan-chu.github.io/control-tower-workspace/>**
 
-Works in Chrome or Edge, on a laptop or a phone. A laptop opens the Dashboard; a phone opens the phone layout.
+Works in Chrome or Edge, on a laptop or a phone. A laptop opens the Dashboard; a phone opens the lite phone layout (dashboard, shipments, follow-up, contacts, new request).
 
 ### 🧭 Pages
 
@@ -29,14 +29,16 @@ Works in Chrome or Edge, on a laptop or a phone. A laptop opens the Dashboard; a
 | ➕ | New request | Create a request, quote, WIN check | `#/new-request` | `#/m/new-request` |
 | 📌 | Follow-up | Board of open jobs, drag and drop, Undo | `#/follow-up` | `#/m/follow-up` |
 | 📇 | Contacts | Carriers, agents, files | `#/contacts` | `#/m/contacts` |
-| 📚 | Cases | Lessons learned from past shipments | `#/cases` | `#/m/cases` |
-| ⚙️ | Admin | Milestone templates, users | `#/admin` | `#/m/admin` |
-| 🧮 | Price sheet | OBC price calculation | `#/price-sheet` | `#/m/price-sheet` |
+| 📚 | Cases | Lessons learned from past shipments | `#/cases` | — |
+| ⚙️ | Admin | Milestone templates, users | `#/admin` | — |
+| 🧮 | Price sheet | OBC price calculation | `#/price-sheet` | — |
 | 💬 | Feedback | Send comments about the app | `#/feedback` | — |
 
 ### ✨ Tips
 
 - 🌏 **VI / EN** in the header switches language; the choice stays when you change pages.
+- 🌙 The light/dark switch in the header (next to VI/EN on a phone) changes every page.
+- ↩️ **Ctrl+Z** undoes the last change on a page, **Ctrl+Y** redoes it.
 - ❓ Turn on **?** and hover over any block to read what it does.
 - ↩️ On Follow-up, a card moved by mistake can be dragged back or undone.
 
@@ -96,9 +98,9 @@ A `.dc.html` file is HTML with a few extra tags. A browser cannot show it on its
 
 ```text
 python -m http.server 8080              # then open http://localhost:8080/
-node --test tests/runtime.test.mjs      # reader, addresses, all 27 page files
+node --test tests/runtime.test.mjs      # reader, addresses, all 24 page files
 node --test tests/logic.test.mjs        # business rules
-node tests/e2e/interactions.mjs         # 17 click-through checks
+node tests/e2e/interactions.mjs         # 20 click-through checks
 node tests/e2e/capture.mjs              # capture app + references
 python tests/compare.py                 # screenshot diff, must be ≤ 1.5 % per page
 ```

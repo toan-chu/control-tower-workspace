@@ -17,26 +17,28 @@ Không gian làm việc điều phối lô hàng cho team CX logistics Trustana.
 
 👉 **<https://toan-chu.github.io/control-tower-workspace/>**
 
-Dùng Chrome hoặc Edge, trên laptop hay điện thoại đều được. Laptop mở vào Dashboard; điện thoại mở bản điện thoại. Hướng dẫn test chi tiết: [docs/HUONG-DAN-TEST.md](docs/HUONG-DAN-TEST.md).
+Dùng Chrome hoặc Edge, trên laptop hay điện thoại đều được. Laptop mở vào trang Điều hành; điện thoại mở bản lite (Điều hành, Lô hàng, Follow-up, Danh bạ, Yêu cầu mới). Hướng dẫn test chi tiết: [docs/HUONG-DAN-TEST.md](docs/HUONG-DAN-TEST.md).
 
 ### 🧭 Các trang
 
 | | Trang | Dùng để | Laptop | Điện thoại |
 |---|---|---|---|---|
-| 📊 | Dashboard | Tình hình trong ngày: lô hàng, việc sắp đến hạn, bản đồ | `#/dashboard` | `#/m` |
+| 📊 | Điều hành | Tình hình trong ngày: lô hàng, việc sắp đến hạn, bản đồ | `#/dashboard` | `#/m` |
 | 📦 | Lô hàng | Danh sách lô, bộ lọc | `#/shipments` | `#/m/shipments` |
 | 🔎 | Chi tiết lô | Mốc công việc, chứng từ, bài học của một lô | `#/shipment` | `#/m/shipment` |
 | ➕ | Yêu cầu mới | Tạo yêu cầu, báo giá, kiểm WIN | `#/new-request` | `#/m/new-request` |
 | 📌 | Follow-up | Bảng việc đang mở, kéo thả, Hoàn tác | `#/follow-up` | `#/m/follow-up` |
 | 📇 | Danh bạ | Hãng bay, đại lý, file | `#/contacts` | `#/m/contacts` |
-| 📚 | Case | Bài học từ các lô đã làm | `#/cases` | `#/m/cases` |
-| ⚙️ | Quản trị | Mẫu mốc, người dùng | `#/admin` | `#/m/admin` |
-| 🧮 | Bảng tính giá | Tính giá OBC | `#/price-sheet` | `#/m/price-sheet` |
+| 📚 | Case | Bài học từ các lô đã làm | `#/cases` | — |
+| ⚙️ | Quản trị | Mẫu mốc, người dùng | `#/admin` | — |
+| 🧮 | Bảng tính giá | Tính giá OBC | `#/price-sheet` | — |
 | 💬 | Góp ý | Gửi nhận xét về web | `#/feedback` | — |
 
 ### ✨ Mẹo
 
 - 🌏 Nút **VI / EN** trên đầu trang đổi ngôn ngữ; đổi trang vẫn giữ.
+- 🌙 Nút sáng/tối trên đầu trang (trên điện thoại nằm cạnh VI/EN) đổi giao diện cho mọi trang.
+- ↩️ **Ctrl+Z** hoàn tác thao tác vừa làm trên trang, **Ctrl+Y** làm lại.
 - ❓ Bật **?** rồi rê chuột vào một khối để đọc khối đó dùng làm gì.
 - ↩️ Ở Follow-up, thẻ kéo nhầm có thể kéo lại hoặc bấm Hoàn tác.
 
@@ -96,9 +98,9 @@ File `.dc.html` là HTML có thêm vài thẻ riêng. Trình duyệt không tự
 
 ```text
 python -m http.server 8080              # rồi mở http://localhost:8080/
-node --test tests/runtime.test.mjs      # bộ đọc, địa chỉ, 27 file trang
+node --test tests/runtime.test.mjs      # bộ đọc, địa chỉ, 24 file trang
 node --test tests/logic.test.mjs        # quy tắc nghiệp vụ
-node tests/e2e/interactions.mjs         # 17 nhóm thao tác bấm thử
+node tests/e2e/interactions.mjs         # 20 nhóm thao tác bấm thử
 node tests/e2e/capture.mjs              # chụp web và ảnh chuẩn
 python tests/compare.py                 # so ảnh, mỗi trang lệch ≤ 1,5 %
 ```

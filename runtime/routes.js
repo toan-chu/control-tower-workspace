@@ -3,7 +3,7 @@ export const ROUTES={
   'dashboard':'Main','shipments':'BangLo','shipment':'ChiTietLo','new-request':'YeuCauMoi',
   'follow-up':'FollowUp','contacts':'DanhBa','cases':'Case','feedback':'GopY','admin':'Report','price-sheet':'CongThuc',
   'm':'Phone','m/shipments':'PBangLo','m/shipment':'PChiTiet','m/new-request':'PYeuCau',
-  'm/follow-up':'PFollowUp','m/contacts':'PDanhBa','m/cases':'PCase','m/admin':'PReport','m/price-sheet':'PCongThuc'
+  'm/follow-up':'PFollowUp','m/contacts':'PDanhBa'
 };
 export const SLUGS=Object.fromEntries(Object.entries(ROUTES).map(([slug,file])=>[file,slug]));
 // Reads the page file from an address. Old addresses (#/BangLo) still open and are rewritten to the English one.

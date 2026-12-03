@@ -13,12 +13,12 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; display: {{disp}}; width: {{w}}; font-family: Montserrat, system-ui, sans-serif; color: #1d1430; z-index: {{z}}">
-  <button type="button" class="ddt" onClick="{{toggle}}" aria-haspopup="listbox" aria-expanded="{{openStr}}" aria-label="{{aria}}" style="width: 100%; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; border-radius: 12px; border: 1px solid {{line}}; background: #fff; box-shadow: {{ring}}; color: #1d1430; font: 600 14px Montserrat, sans-serif; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s">
+<div style="position: relative; display: {{disp}}; width: {{w}}; font-family: Montserrat, system-ui, sans-serif; color: var(--ink,#1d1430); z-index: {{z}}">
+  <button type="button" class="ddt" onClick="{{toggle}}" aria-haspopup="listbox" aria-expanded="{{openStr}}" aria-label="{{aria}}" style="width: 100%; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; border-radius: 12px; border: 1px solid {{line}}; background: var(--sf,#fff); box-shadow: {{ring}}; color: var(--ink,#1d1430); font: 600 14px Montserrat, sans-serif; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s">
     <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{value}}</span>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d148c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{rot}}; transition: transform .3s cubic-bezier(.34,1.4,.64,1)"><path d="m6 9 6 6 6-6"/></svg>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--br,#4d148c)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{rot}}; transition: transform .3s cubic-bezier(.34,1.4,.64,1)"><path d="m6 9 6 6 6-6"/></svg>
   </button>
-  <div role="listbox" aria-label="{{aria}}" style="position: absolute; left: 0; top: 50px; min-width: 100%; box-sizing: border-box; padding: 6px; border-radius: 14px; background: #fff; border: 1px solid #e8e1f2; box-shadow: 0 14px 34px rgba(29,20,48,.16); opacity: {{op}}; transform: {{drop}}; visibility: {{vis}}; transition: opacity .25s, transform .3s cubic-bezier(.34,1.3,.64,1), visibility .25s">
+  <div role="listbox" aria-label="{{aria}}" style="position: absolute; left: 0; top: 50px; min-width: 100%; box-sizing: border-box; padding: 6px; border-radius: 14px; background: var(--sf,#fff); border: 1px solid var(--ln,#e8e1f2); box-shadow: 0 14px 34px rgba(29,20,48,.16); opacity: {{op}}; transform: {{drop}}; visibility: {{vis}}; transition: opacity .25s, transform .3s cubic-bezier(.34,1.3,.64,1), visibility .25s">
     <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
       <button type="button" role="option" class="ddo" aria-selected="{{o.selStr}}" onClick="{{o.pick}}" style="width: 100%; min-height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 0; border-radius: 10px; background: {{o.bg}}; color: {{o.ink}}; font: {{o.weight}} 14px Montserrat, sans-serif; cursor: pointer; text-align: left; white-space: nowrap; transition: background .2s, padding-left .2s">
         <span style="flex: 1">{{o.label}}</span>
@@ -36,9 +36,9 @@ class Component extends DCLogic {
     const val=(this.state.val&&list.includes(this.state.val))?this.state.val:(this.props.value??list[0]);
     const open=this.state.open??(this.props.open??false);
     const w=this.props.width??'180px';
-    const opts=list.map(label=>{const sel=label===val;return{label,sel,selStr:sel?'true':'false',bg:sel?'#efe6fb':'transparent',ink:sel?'#4d148c':'#1d1430',weight:sel?700:500,pick:()=>{this.setState({val:label,open:false});if(this.props.onChange)this.props.onChange(label);}};});
+    const opts=list.map(label=>{const sel=label===val;return{label,sel,selStr:sel?'true':'false',bg:sel?'var(--sel,#efe6fb)':'transparent',ink:sel?'var(--br,#4d148c)':'var(--ink,#1d1430)',weight:sel?700:500,pick:()=>{this.setState({val:label,open:false});if(this.props.onChange)this.props.onChange(label);}};});
     return {opts,value:val,aria:this.props.label??'Chọn',w,disp:w==='100%'?'block':'inline-block',z:open?50:1,
-      openStr:open?'true':'false',rot:open?'rotate(180deg)':'rotate(0)',line:open?'#4d148c':'#d8cdea',ring:open?'0 0 0 3px rgba(77,20,140,.18)':'none',
+      openStr:open?'true':'false',rot:open?'rotate(180deg)':'rotate(0)',line:open?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',ring:open?'0 0 0 3px rgba(77,20,140,.18)':'none',
       op:open?1:0,vis:open?'visible':'hidden',drop:open?'translateY(0) scale(1)':'translateY(-10px) scale(.96)',
       toggle:()=>this.setState({open:!open})};
   }

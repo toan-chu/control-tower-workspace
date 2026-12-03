@@ -13,16 +13,16 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; display: inline-block; font-family: Montserrat, system-ui, sans-serif; color: #1d1430; z-index: {{z}}">
+<div style="position: relative; display: inline-block; font-family: Montserrat, system-ui, sans-serif; color: var(--ink,#1d1430); z-index: {{z}}">
   <button type="button" class="amb" onClick="{{toggle}}" aria-haspopup="menu" aria-expanded="{{openStr}}" aria-label="{{tx.btn}} {{code}}" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid {{line}}; background: {{btnBg}}; cursor: pointer; overflow: hidden; transition: background .25s, border-color .25s, transform .15s">
     <span style="position: absolute; left: 13px; top: 15px; width: 18px; height: 2.4px; border-radius: 2px; background: {{bar}}; transform: {{b1}}; transition: transform .3s, background .25s"></span>
     <span style="position: absolute; left: 13px; top: 21px; width: 18px; height: 2.4px; border-radius: 2px; background: {{bar}}; transform: {{b2}}; transition: transform .3s, background .25s"></span>
     <span style="position: absolute; left: 13px; top: 27px; width: 18px; height: 2.4px; border-radius: 2px; background: {{bar}}; transform: {{b3}}; transition: transform .3s, background .25s"></span>
   </button>
-  <nav aria-label="{{tx.btn}} {{code}}" style="position: absolute; {{side}}: 0; top: 52px; min-width: 230px; box-sizing: border-box; padding: 8px 6px; border-radius: 14px; background: #fff; border: 1px solid #e8e1f2; box-shadow: 0 14px 34px rgba(29,20,48,.18); transform-origin: {{origin}}; opacity: {{op}}; visibility: {{vis}}; transform: {{pop}}; transition: opacity .2s, transform .25s cubic-bezier(.34,1.4,.64,1), visibility .2s">
-    <div style="padding: 4px 12px 6px; font: 700 11px Montserrat, sans-serif; letter-spacing: .6px; color: #5d5470">{{tx.head}} · {{code}}</div>
+  <nav aria-label="{{tx.btn}} {{code}}" style="position: absolute; {{side}}: 0; top: 52px; min-width: 230px; box-sizing: border-box; padding: 8px 6px; border-radius: 14px; background: var(--sf,#fff); border: 1px solid var(--ln,#e8e1f2); box-shadow: 0 14px 34px rgba(29,20,48,.18); transform-origin: {{origin}}; opacity: {{op}}; visibility: {{vis}}; transform: {{pop}}; transition: opacity .2s, transform .25s cubic-bezier(.34,1.4,.64,1), visibility .2s">
+    <div style="padding: 4px 12px 6px; font: 700 11px Montserrat, sans-serif; letter-spacing: .6px; color: var(--mut,#5d5470)">{{tx.head}} · {{code}}</div>
     <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
-      <sc-if value="{{it.sep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; margin: 5px 8px; background: #e8e1f2"></div></sc-if>
+      <sc-if value="{{it.sep}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; margin: 5px 8px; background: var(--ln,#e8e1f2)"></div></sc-if>
       <button type="button" class="ami" onClick="{{close}}" style="width: 100%; min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: {{it.ink}}; font: 600 14px Montserrat, sans-serif; cursor: pointer; text-align: left; white-space: nowrap; transition: background .2s, color .2s">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{it.icon}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.d}}"/></svg>{{it.label}}
       </button>
@@ -36,7 +36,7 @@ class Component extends DCLogic {
   renderVals(){
     const open=this.state.open??(this.props.open??false);
     const right=(this.props.align??'right')==='right';
-    const en=this.props.lang==='en';const I=(label,d,tone,sep)=>({label,d,sep:!!sep,ink:tone==='red'?'#9b1c1c':'#1d1430',icon:tone==='red'?'#d93a3a':tone==='orange'?'#a94308':'#4d148c'});
+    const en=this.props.lang==='en';const I=(label,d,tone,sep)=>({label,d,sep:!!sep,ink:tone==='red'?'var(--rtx,#9b1c1c)':'var(--ink,#1d1430)',icon:tone==='red'?'#d93a3a':tone==='orange'?'var(--atx,#a94308)':'var(--br,#4d148c)'});
     const items=[
       I(en?'Open shipment':'Mở chi tiết lô','M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'),
       I(en?'Copy customer update':'Copy cập nhật cho khách','M8 8h12v12H8zM4 16V4h12','orange'),
@@ -47,7 +47,7 @@ class Component extends DCLogic {
     const c=()=>this.setState({open:false});
     return {tx:en?{btn:'Actions for',head:'ACTIONS'}:{btn:'Thao tác cho lô',head:'THAO TÁC'},items,code:this.props.code??'EXHANA26120004',z:open?60:1,openStr:open?'true':'false',
       side:right?'right':'left',origin:right?'top right':'top left',
-      btnBg:open?'#4d148c':'#fff',line:open?'#4d148c':'#e8e1f2',bar:open?'#fff':'#4d148c',
+      btnBg:open?'var(--fill,#4d148c)':'var(--sf,#fff)',line:open?'var(--fill,#4d148c)':'var(--ln,#e8e1f2)',bar:open?'var(--sf,#fff)':'var(--br,#4d148c)',
       b1:open?'translateY(6px) rotate(45deg)':'none',b2:open?'translateX(-40px)':'none',b3:open?'translateY(-6px) rotate(-45deg)':'none',
       op:open?1:0,vis:open?'visible':'hidden',pop:open?'scale(1)':'scale(.85)',
       toggle:()=>this.setState({open:!open}),close:c};

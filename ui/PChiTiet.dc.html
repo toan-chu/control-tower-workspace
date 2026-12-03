@@ -10,6 +10,7 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
+.th.dk{--sf:#1f1830;--bg:#15101f;--tr:#2a2140;--sel:#2f2250;--sel2:#3a2a5c;--sf2:#241c36;--tr2:#2a2140;--rbg:#4a1d24;--abg:#4a2a12;--gbg:#173a2a;--bbg:#1a2a47;--fill:#6d2fd6;--ink:#f3eefb;--mut:#b3a9c6;--mut2:#8f86a3;--br:#c9a6ff;--rtx:#ffb3b3;--atx:#ffc690;--gtx:#8fe0b0;--btx:#9cc3ff;--ln:#332a47;--ln2:#4a3e63;--rln:#7a3040;--ln3:#6b5a8f;color-scheme:dark}.th.dk textarea,.th.dk input:not([type=checkbox]):not([type=radio]),.th.dk select{background-color:#241c36;color:#f3eefb;border-color:#4a3e63}.th.dk ::placeholder{color:#8f86a3}
 body{margin:0}
 *{box-sizing:border-box}
 h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
@@ -20,24 +21,24 @@ h1,h2,h3{font-family:Quicksand,sans-serif;margin:0}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-5deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sbtn{transition:transform .15s,box-shadow .25s}.sbtn:hover{box-shadow:0 0 0 4px rgba(237,125,49,.25)}.sbtn:hover svg{animation:seek 1s ease-in-out infinite}.sbtn:active{transform:scale(.86)}.sbtn.go svg{animation:seek .5s ease-in-out 2}.sbtn.go{box-shadow:0 0 0 6px rgba(237,125,49,.3)}
-.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hs:hover svg{animation:spin .8s linear infinite}
-.card{background:#fff;border:1px solid #e8e1f2;border-radius:18px}
-.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid #e8e1f2;background:#fff;color:#1d1430;font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
+.hb svg{transform-origin:50% 10%;animation:ring 2.6s ease-in-out 3}.hb:hover svg,.hb[aria-expanded=true] svg{animation:ring2 .9s ease-in-out 1}@keyframes ring2{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}.hs:hover svg{animation:spin .8s linear infinite}
+.card{background:var(--sf,#fff);border:1px solid var(--ln,#e8e1f2);border-radius:18px}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln,#e8e1f2);background:var(--sf,#fff);color:var(--ink,#1d1430);font:600 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s,color .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,20,140,.16)}.btn:active{transform:scale(.97)}
-.btn.p{background:#4d148c;border-color:#4d148c;color:#fff}.btn.o{background:#ed7d31;border-color:#ed7d31;color:#1d1430;font-weight:700}.btn.g{background:#1d6b3c;border-color:#1d6b3c;color:#fff}.btn.r{background:#fde2e2;border-color:#fde2e2;color:#9b1c1c}.btn.s{height:36px;padding:0 12px;font-size:13px}
+.btn.p{background:var(--fill,#4d148c);border-color:var(--fill,#4d148c);color:#fff}.btn.o{background:#ed7d31;border-color:#ed7d31;color:var(--ink,#1d1430);font-weight:700}.btn.g{background:#1d6b3c;border-color:#1d6b3c;color:#fff}.btn.r{background:var(--rbg,#fde2e2);border-color:#fde2e2;color:var(--rtx,#9b1c1c)}.btn.s{height:36px;padding:0 12px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 .clip{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button,a,td,th,label,span,div{overflow-wrap:anywhere}
-.row{transition:background .2s}.row:hover{background:#f6f3fb}
-.xc{transition:background .15s}.xc:hover{background:#faf7fe!important}
+.row{transition:background .2s}.row:hover{background:var(--bg,#f6f3fb)}
+.xc{transition:background .15s}.xc:hover{background:var(--sf2,#faf7fe)!important}
 .lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(77,20,140,.14)}
-.inp{height:44px;border-radius:12px;border:1px solid #d8cdea;padding:0 12px;font:500 14px Montserrat,sans-serif;color:#1d1430;background:#fff;transition:border-color .2s,box-shadow .2s}.inp:focus{outline:0;border-color:#4d148c;box-shadow:0 0 0 3px rgba(77,20,140,.18)}
-.lbl{display:block;font-size:12px;font-weight:700;color:#4d148c;margin-bottom:4px}
-.muted{color:#5d5470}
-.seg{position:relative;display:flex;padding:4px;border-radius:14px;background:#f0eaf8}.seg>span.gl{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;background:#4d148c;box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+.inp{height:44px;border-radius:12px;border:1px solid var(--ln2,#d8cdea);padding:0 12px;font:500 14px Montserrat,sans-serif;color:var(--ink,#1d1430);background:var(--sf,#fff);transition:border-color .2s,box-shadow .2s}.inp:focus{outline:0;border-color:var(--fill,#4d148c);box-shadow:0 0 0 3px rgba(77,20,140,.18)}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--br,#4d148c);margin-bottom:4px}
+.muted{color:var(--mut,#5d5470)}
+.seg{position:relative;display:flex;padding:4px;border-radius:14px;background:var(--tr,#f0eaf8)}.seg>span.gl{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:10px;background:var(--fill,#4d148c);box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
 .seg button{position:relative;height:38px;padding:0 14px;border:0;border-radius:10px;background:transparent;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap}
-.ddt:hover{border-color:#b79be0!important}.ddo:hover{background:#f6f3fb!important;padding-left:16px!important}.amb:hover{transform:scale(1.06)}.amb:active{transform:scale(.94)}.ami:hover{background:#4d148c!important;color:#fff!important}.ami:hover svg{stroke:#fff}
+.ddt:hover{border-color:var(--ln3,#b79be0)!important}.ddo:hover{background:var(--bg,#f6f3fb)!important;padding-left:16px!important}.amb:hover{transform:scale(1.06)}.amb:active{transform:scale(.94)}.ami:hover{background:var(--fill,#4d148c)!important;color:#fff!important}.ami:hover svg{stroke:#fff}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .ov{animation:fade .25s}.dlg{animation:pop .35s cubic-bezier(.34,1.3,.64,1)}.sheet{animation:up .35s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,16px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,8px)}}
@@ -57,25 +58,26 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 *::-webkit-scrollbar-button{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:transparent}
 .exon [data-ex]{position:relative}
-.exon [data-ex]::before{content:"?";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:#ede6f7;color:#4d148c;font:700 11px/18px Montserrat,sans-serif;text-align:center;opacity:.55;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
+.exon [data-ex]::before{content:"?";position:absolute;top:-9px;right:16px;width:18px;height:18px;border-radius:50%;background:var(--sel,#ede6f7);color:var(--br,#4d148c);font:700 11px/18px Montserrat,sans-serif;text-align:center;opacity:.55;transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
 .exon [data-ex]::after{content:attr(data-ex);position:absolute;left:14px;bottom:calc(100% + 12px);width:max-content;max-width:min(360px,calc(100% - 28px));box-sizing:border-box;padding:10px 13px;border-radius:12px;background:#1d1430;color:#fff;font:500 12.5px/1.55 Montserrat,sans-serif;text-align:left;white-space:normal;letter-spacing:0;text-transform:none;box-shadow:0 12px 30px rgba(29,20,48,.35);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
 .exon [data-ex].exb::after{bottom:auto;top:calc(100% + 10px);left:auto;right:0;max-width:300px;width:300px}
 .exon [data-ex].exb::before{display:none}
-.exon [data-ex]:hover{z-index:40}
+.exon [data-ex]:not(.exb)::after{bottom:auto;top:44px;left:auto;right:16px}
+.exon [data-ex]:hover{z-index:40}.exon [data-ex].exb:hover{z-index:90}
 .exon [data-ex]:hover::before{opacity:1;transform:scale(1.1)}
 .exon [data-ex]:hover::after{opacity:1;transform:none;transition-delay:.35s}
-.ldr{position:absolute;inset:0;z-index:200;background:#f6f3fb;display:flex;justify-content:center;padding-top:22vh;animation:ldout .45s ease .9s forwards;pointer-events:none}
+.ldr{position:absolute;inset:0;z-index:200;background:var(--bg,#f6f3fb);display:flex;justify-content:center;padding-top:22vh;animation:ldout .45s ease .9s forwards;pointer-events:none}
 .ldr-in{display:flex;flex-direction:column;align-items:center;gap:18px;height:max-content}
-.ldr-logo{font:700 30px Quicksand,sans-serif;letter-spacing:.5px;color:#4d148c}.ldr-logo span{color:#ed7d31}
+.ldr-logo{font:700 30px Quicksand,sans-serif;letter-spacing:.5px;color:var(--br,#4d148c)}.ldr-logo span{color:#ed7d31}
 .ldr-bars{display:flex;gap:6px;align-items:flex-end;height:40px}
-.ldr-bars i{display:block;width:8px;height:22px;border-radius:4px;background:#4d148c;animation:ldb 1s ease-in-out 3}
+.ldr-bars i{display:block;width:8px;height:22px;border-radius:4px;background:var(--fill,#4d148c);animation:ldb 1s ease-in-out 3}
 .ldr-bars i:nth-child(2){background:#ed7d31;animation-delay:.15s}.ldr-bars i:nth-child(3){background:#8b5cc7;animation-delay:.3s}.ldr-bars i:nth-child(4){background:#ed7d31;animation-delay:.45s}
-.ldr-txt{font:600 13px Montserrat,sans-serif;color:#5d5470}
+.ldr-txt{font:600 13px Montserrat,sans-serif;color:var(--mut,#5d5470)}
 @keyframes ldb{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-8px) scaleY(1.3)}}
 @keyframes ldout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.ldr{display:none!important}}
-.tabs{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:#f0eaf8;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.tabs>.tgl{position:absolute;top:4px;left:4px;height:38px;border-radius:10px;background:#4d148c;box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
+.tabs{position:relative;display:inline-flex;padding:4px;border-radius:14px;background:var(--tr,#f0eaf8);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs>.tgl{position:absolute;top:4px;left:4px;height:38px;border-radius:10px;background:var(--fill,#4d148c);box-shadow:0 4px 12px rgba(77,20,140,.3);transition:transform .45s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
 .tabs>button{position:relative;flex:none;height:38px;padding:0 8px;border:0;border-radius:10px;background:transparent;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:color .3s;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .tabs>button:focus-visible{outline:2px solid #ed7d31;outline-offset:-2px}
 .tabs .tbn{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
@@ -84,19 +86,19 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 </style>
 </helmet>
 
-<div class="{{exCls}}" style="position: relative; width: 390px; height: 1700px; background: #f6f3fb; color: #1d1430; font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
+<div class="{{exCls}}" style="position: relative; width: 390px; height: 1700px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
 <div class="ldr" aria-hidden="true"><div class="ldr-in"><span class="ldr-logo">TRUST<span>ANA</span></span><span class="ldr-bars"><i></i><i></i><i></i><i></i></span><span class="ldr-txt">{{loadTxt}}</span></div></div>
-  <header style="padding: 12px 14px; background: #fff; border-bottom: 1px solid #e8e1f2">
-    <div style="display: flex; align-items: center; gap: 8px"><a href="PBangLo.dc.html" style="color: #4d148c; font-weight: 600; text-decoration: none; margin-right: auto">← {{t.back}}</a><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button><dc-import name="ActionMenu" code="EXHANA26120004" lang="{{lang}}" open="{{ false }}" hint-size="44px,44px"></dc-import></div>
+  <header style="padding: 12px 14px; background: var(--sf,#fff); border-bottom: 1px solid var(--ln,#e8e1f2)">
+    <div style="display: flex; align-items: center; gap: 8px"><a href="PBangLo.dc.html" style="color: var(--br,#4d148c); font-weight: 600; text-decoration: none; margin-right: auto">← {{t.back}}</a><button type="button" onClick="{{onDark}}" class="btn s" aria-label="{{dkLabel}}" title="{{dkLabel}}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dkIcon}}"/></svg></button><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button><dc-import name="ActionMenu" code="EXHANA26120004" lang="{{lang}}" open="{{ false }}" hint-size="44px,44px"></dc-import></div>
     <h1 style="font-size: 22px; margin-top: 4px">EXHANA26120004</h1>
     <div class="muted" style="font-size: 13px">OBC · NORTHWIND · HAN → NRT → ORD · {{t.pieces}}</div>
     <div style="display: flex; align-items: center; margin-top: 12px"><sc-for list="{{steps}}" as="s" hint-placeholder-count="6"><span title="{{s.title}}" style="width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: {{s.bg}}; color: {{s.ink}}; border: 2px solid {{s.line}}">{{s.mark}}</span><span style="flex: 1; height: 2px; background: {{s.bar}}"></span></sc-for></div>
     <div class="muted" style="font-size: 12px; margin-top: 6px">{{t.stepTxt}}</div>
   </header>
   <main style="flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px">
-    <div style="position: sticky; top: 0; z-index: 15; margin: -12px -14px 0; padding: 8px 14px; background: #f6f3fb"><div role="tablist" aria-label="{{t.tabsL}}" class="tabs" style="width: 100%"><span class="tgl" aria-hidden="true" style="width: {{tb.w}}px; transform: {{tb.glide}}"></span><sc-for list="{{tb.items}}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.onStr}}" onClick="{{b.pick}}" onKeyDown="{{b.key}}" style="width: {{tb.w}}px; color: {{b.ink}}">{{b.label}}<sc-if value="{{b.hasN}}" hint-placeholder-val="{{ false }}"><span class="tbn" style="background: {{b.nBg}}">{{b.n}}</span></sc-if></button></sc-for></div></div>
+    <div style="position: sticky; top: 0; z-index: 15; margin: -12px -14px 0; padding: 8px 14px; background: var(--bg,#f6f3fb)"><div role="tablist" aria-label="{{t.tabsL}}" class="tabs" style="width: 100%"><span class="tgl" aria-hidden="true" style="width: {{tb.w}}px; transform: {{tb.glide}}"></span><sc-for list="{{tb.items}}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.onStr}}" onClick="{{b.pick}}" onKeyDown="{{b.key}}" style="width: {{tb.w}}px; color: {{b.ink}}">{{b.label}}<sc-if value="{{b.hasN}}" hint-placeholder-val="{{ false }}"><span class="tbn" style="background: {{b.nBg}}">{{b.n}}</span></sc-if></button></sc-for></div></div>
     <sc-if value="{{alertOn}}" hint-placeholder-val="{{ true }}">
-      <div class="rise" role="alert" style="padding: 12px 14px; border-radius: 14px; background: #fde2e2; color: #7a1414; border: 1px solid #f3b4b4"><b>{{t.red}}</b><div style="font-size: 13px; margin: 2px 0 8px">{{t.redBody}}</div><button type="button" onClick="{{ack}}" class="btn" style="width: 100%; background: #9b1c1c; border-color: #9b1c1c; color: #fff">{{t.ack}}</button></div>
+      <div class="rise" role="alert" style="padding: 12px 14px; border-radius: 14px; background: var(--rbg,#fde2e2); color: var(--rtx,#7a1414); border: 1px solid var(--rln,#f3b4b4)"><b>{{t.red}}</b><div style="font-size: 13px; margin: 2px 0 8px">{{t.redBody}}</div><button type="button" onClick="{{ack}}" class="btn" style="width: 100%; background: #9b1c1c; border-color: #9b1c1c; color: #fff">{{t.ack}}</button></div>
     </sc-if>
     <sc-if value="{{tb.is_ov}}" hint-placeholder-val="{{ true }}"><div class="tabpane" style="display: flex; flex-direction: column; gap: 12px">
     <section class="card rise d1" style="padding: 12px 14px; border: 2px solid #ed7d31">
@@ -104,14 +106,14 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
       <input id="pnx" class="inp" value="{{nextTxt}}" onInput="{{onNext}}" style="width: 100%">
       <button type="button" class="btn o" onClick="{{saveNext}}" disabled="{{nextEmpty}}" style="width: 100%; margin-top: 8px">{{t.save}}</button>
     </section>
-    <section class="card rise d1" style="padding: 12px 14px; background: linear-gradient(180deg, #fffaf4, #fff)">
-      <div style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true">💡</span><b style="flex: 1; font: 700 16px Quicksand, sans-serif">{{t.lessons}}</b><a href="PCase.dc.html" style="font-size: 12px; font-weight: 600; color: #4d148c; text-decoration: none">{{t.allLessons}} →</a></div>
+    <section class="card rise d1" style="padding: 12px 14px; background: linear-gradient(180deg, var(--abg,#fffaf4), var(--sf,#fff))">
+      <div style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true">💡</span><b style="flex: 1; font: 700 16px Quicksand, sans-serif">{{t.lessons}}</b></div>
       <sc-for list="{{lessons}}" as="l" hint-placeholder-count="3">
         <div style="padding: 8px 10px; border-radius: 10px; border: 1px solid {{l.line}}; background: {{l.bg}}; margin-top: 6px; font-size: 13px">
           <div style="display: flex; align-items: center; gap: 6px; min-width: 0"><span class="chip" style="flex: none; font-size: 10px; background: {{l.sevBg}}; color: {{l.sevInk}}">{{l.sev}}</span><b class="clip" style="flex: 1">{{l.title}}</b></div>
           <div style="margin-top: 3px">{{l.avoid}}</div>
           <sc-if value="{{l.needAck}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn s" onClick="{{l.ack}}" style="width: 100%; margin-top: 6px; background: #9b1c1c; border-color: #9b1c1c; color: #fff">{{t.gotIt}}</button></sc-if>
-          <sc-if value="{{l.acked}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; font-weight: 600; color: #1d6b3c; margin-top: 4px">✓ {{l.ackTxt}}</div></sc-if>
+          <sc-if value="{{l.acked}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; font-weight: 600; color: var(--gtx,#1d6b3c); margin-top: 4px">✓ {{l.ackTxt}}</div></sc-if>
         </div>
       </sc-for>
     </section>
@@ -123,14 +125,14 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
     </section>
     <section class="card rise d6" style="padding: 12px 14px">
       <h2 style="font-size: 17px; margin-bottom: 4px">{{t.parties}}</h2>
-      <sc-for list="{{parties}}" as="p" hint-placeholder-count="4"><div style="display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #e8e1f2; font-size: 13px"><span class="muted" style="width: 80px; flex: none">{{p.role}}</span><b style="flex: 1">{{p.name}}</b><span class="chip" style="font-size: 11px; background: {{p.bg}}; color: {{p.fg}}">{{p.ch}}</span></div></sc-for>
+      <sc-for list="{{parties}}" as="p" hint-placeholder-count="4"><div style="display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px"><span class="muted" style="width: 80px; flex: none">{{p.role}}</span><b style="flex: 1">{{p.name}}</b><span class="chip" style="font-size: 11px; background: {{p.bg}}; color: {{p.fg}}">{{p.ch}}</span></div></sc-for>
     </section>
     </div></sc-if>
     <sc-if value="{{tb.is_ms}}" hint-placeholder-val="{{ false }}"><div class="tabpane" style="display: flex; flex-direction: column; gap: 12px">
     <section class="card rise d2" style="padding: 12px 14px">
       <div style="display: flex; align-items: center; margin-bottom: 4px"><h2 style="font-size: 17px; margin-right: auto">{{t.miles}}</h2><span class="muted" style="font-size: 12px">{{doneN}}/{{totalN}}</span></div>
       <sc-for list="{{miles}}" as="m" hint-placeholder-count="8">
-        <label style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid #e8e1f2; font-size: 13px"><input type="checkbox" checked="{{m.done}}" onChange="{{m.toggle}}" style="width: 22px; height: 22px; flex: none; accent-color: #4d148c"><span style="flex: 1; color: {{m.ink}}; text-decoration: {{m.strike}}">{{m.title}}</span><span class="chip {{m.cls}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.due}}</span></label>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px"><input type="checkbox" checked="{{m.done}}" onChange="{{m.toggle}}" style="width: 22px; height: 22px; flex: none; accent-color: var(--br,#4d148c)"><span style="flex: 1; color: {{m.ink}}; text-decoration: {{m.strike}}">{{m.title}}</span><span class="chip {{m.cls}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.due}}</span></label>
       </sc-for>
     </section>
     <section class="card rise d3" style="padding: 12px 14px">
@@ -140,8 +142,8 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
         <svg role="img" aria-label="HAN → NRT → ORD" viewBox="0 0 700 260" style="position: absolute; inset: 0; width: 100%; height: 100%">
           <path d="M115.6,195L141.5,178.2L168.8,163.1L197.5,150.1L227.4,139.7" fill="none" stroke="#d93a3a" stroke-width="5" stroke-dasharray="12 10" class="leg"/>
           <path d="M227.4,139.7L240.4,122.1L254.7,105.3L270.5,89.6L288.4,75.3L308.9,62.7L332.3,52.4L359.2,44.9L389.3,40.6L421.8,40L455.1,43L487.8,49.5L518.8,58.9L547.8,70.7L574.5,84.5L599.1,99.8L621.6,116.2" fill="none" stroke="#d93a3a" stroke-opacity=".4" stroke-width="5" stroke-dasharray="12 10"/>
-          <circle cx="115.6" cy="195" r="11" fill="#ed7d31" stroke="#fff" stroke-width="3"/><circle cx="227.4" cy="139.7" r="9" fill="#fff" stroke="#4d148c" stroke-width="4"/><circle cx="621.6" cy="116.2" r="9" fill="#fff" stroke="#4d148c" stroke-width="4"/>
-          <g font-family="Montserrat" font-weight="700" font-size="24" fill="#1d1430" paint-order="stroke" stroke="#fff" stroke-width="6"><text x="115.6" y="236" text-anchor="middle">HAN</text><text x="227.4" y="180" text-anchor="middle">NRT</text><text x="621.6" y="158" text-anchor="middle">ORD</text></g>
+          <circle cx="115.6" cy="195" r="11" fill="#ed7d31" stroke="#fff" stroke-width="3"/><circle cx="227.4" cy="139.7" r="9" fill="#fff" stroke="var(--br,#4d148c)" stroke-width="4"/><circle cx="621.6" cy="116.2" r="9" fill="#fff" stroke="var(--br,#4d148c)" stroke-width="4"/>
+          <g font-family="Montserrat" font-weight="700" font-size="24" fill="var(--ink,#1d1430)" paint-order="stroke" stroke="#fff" stroke-width="6"><text x="115.6" y="236" text-anchor="middle">HAN</text><text x="227.4" y="180" text-anchor="middle">NRT</text><text x="621.6" y="158" text-anchor="middle">ORD</text></g>
         </svg>
       </div>
       <sc-for list="{{legs}}" as="m" hint-placeholder-count="5">
@@ -159,19 +161,19 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
     <section class="card rise d4" style="padding: 12px 14px">
       <h2 style="font-size: 17px; margin-bottom: 4px">{{t.log}}</h2>
       <sc-for list="{{log}}" as="g" hint-placeholder-count="4">
-        <div style="padding: 8px 0; border-top: 1px solid #e8e1f2; font-size: 13px"><span class="muted">{{g.time}} · {{g.who}}</span><div><b style="color: #4d148c">{{g.field}}:</b> <span style="text-decoration: line-through; color: #8a8296">{{g.from}}</span> → <b>{{g.to}}</b></div></div>
+        <div style="padding: 8px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px"><span class="muted">{{g.time}} · {{g.who}}</span><div><b style="color: var(--br,#4d148c)">{{g.field}}:</b> <span style="text-decoration: line-through; color: var(--mut2,#8a8296)">{{g.from}}</span> → <b>{{g.to}}</b></div></div>
       </sc-for>
     </section>
     </div></sc-if>
   </main>
-  <div style="display: flex; gap: 8px; padding: 12px 14px 18px; background: #fff; border-top: 1px solid #e8e1f2"><button type="button" class="btn o" onClick="{{openClose}}">{{t.close}}</button><button type="button" disabled class="btn" style="flex: 1">{{t.delivered}}</button></div>
+  <div style="display: flex; gap: 8px; padding: 12px 14px 18px; background: var(--sf,#fff); border-top: 1px solid var(--ln,#e8e1f2)"><button type="button" class="btn o" onClick="{{openClose}}">{{t.close}}</button><button type="button" disabled class="btn" style="flex: 1">{{t.delivered}}</button></div>
   <sc-if value="{{closeOpen}}" hint-placeholder-val="{{ false }}">
     <div class="ov" style="position: absolute; inset: 0; z-index: 50; background: rgba(29,20,48,.45); display: flex; align-items: flex-end">
-      <div role="dialog" aria-modal="true" aria-label="{{t.close}}" class="sheet" style="width: 100%; background: #fff; border-radius: 20px 20px 0 0; padding: 16px 16px 22px">
-        <div style="width: 44px; height: 5px; border-radius: 3px; background: #e8e1f2; margin: 0 auto 12px"></div>
+      <div role="dialog" aria-modal="true" aria-label="{{t.close}}" class="sheet" style="width: 100%; background: var(--sf,#fff); border-radius: 20px 20px 0 0; padding: 16px 16px 22px">
+        <div style="width: 44px; height: 5px; border-radius: 3px; background: var(--ln,#e8e1f2); margin: 0 auto 12px"></div>
         <b style="font: 700 19px Quicksand, sans-serif">{{t.closeTitle}}</b>
-        <sc-for list="{{docs}}" as="d" hint-placeholder-count="5"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid #e8e1f2; font-size: 14px"><input type="checkbox" checked="{{d.on}}" style="width: 22px; height: 22px; accent-color: #4d148c">{{d.name}}<span style="margin-left: auto; font-size: 12px; font-weight: 700; color: {{d.stInk}}">{{d.st}}</span></label></sc-for>
-        <div style="margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #fdecd8; color: #8a3b06; font-size: 13px">{{t.podMissing}}</div>
+        <sc-for list="{{docs}}" as="d" hint-placeholder-count="5"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--ln,#e8e1f2); font-size: 14px"><input type="checkbox" checked="{{d.on}}" style="width: 22px; height: 22px; accent-color: var(--br,#4d148c)">{{d.name}}<span style="margin-left: auto; font-size: 12px; font-weight: 700; color: {{d.stInk}}">{{d.st}}</span></label></sc-for>
+        <div style="margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--abg,#fdecd8); color: var(--atx,#8a3b06); font-size: 13px">{{t.podMissing}}</div>
         <div style="display: flex; gap: 8px; margin-top: 12px"><button type="button" class="btn" onClick="{{cancelClose}}" style="flex: 1">{{t.cancel}}</button><button type="button" class="btn p" disabled style="flex: 2">{{t.closeGo}}</button></div>
       </div>
     </div>
@@ -183,12 +185,14 @@ section:focus-within,.card:focus-within,.rise:focus-within,form:focus-within,sec
 class Component extends DCLogic {
   constructor(p){super(p);this.state={lang:this.langInit(),alert:true,done:{0:1,1:1,2:1,3:1},next:null,close:0,ackL:{}};}
   langInit(){let l='vi';try{l=localStorage.getItem('ct-lang')||'vi';}catch(e){}return l==='en'?'en':'vi';}
+  dkInit(){try{return localStorage.getItem('ct-dark')==='1';}catch(e){return false;}}
+  setDark(v){try{localStorage.setItem('ct-dark',v?'1':'0');window.dispatchEvent(new Event('ct-dark'));}catch(e){}this.setState({dk:v});}
   exInit(){try{return localStorage.getItem('ct-explain')==='1';}catch(e){return false;}}
-  componentDidMount(){this._sync=()=>{const v=this.langInit();const x=this.exInit();if(v!==this.state.lang||x!==!!this.state.exOn)this.setState({lang:v,exOn:x});};this._sync();try{window.addEventListener('storage',this._sync);window.addEventListener('ct-lang',this._sync);window.addEventListener('ct-explain',this._sync);}catch(e){}if(this.mount2)this.mount2();}
-  componentWillUnmount(){try{window.removeEventListener('storage',this._sync);window.removeEventListener('ct-lang',this._sync);window.removeEventListener('ct-explain',this._sync);}catch(e){}clearTimeout(this._tt);if(this.unmount2)this.unmount2();}
+  componentDidMount(){if(this.histKeys){this._hk=(e)=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=(e.key||'').toLowerCase();if(k!=='z'&&k!=='y')return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();if(k==='y'||e.shiftKey)this.redo();else this.undo();};try{window.addEventListener('keydown',this._hk);}catch(_){}}this._sync=()=>{const v=this.langInit();const x=this.exInit();const d=this.dkInit();if(v!==this.state.lang||x!==!!this.state.exOn||d!==this.state.dk)this.setState({lang:v,exOn:x,dk:d});};this._sync();try{window.addEventListener('storage',this._sync);window.addEventListener('ct-lang',this._sync);window.addEventListener('ct-explain',this._sync);window.addEventListener('ct-dark',this._sync);}catch(e){}if(this.mount2)this.mount2();}
+  componentWillUnmount(){try{if(this._hk)window.removeEventListener('keydown',this._hk);}catch(_){}try{window.removeEventListener('storage',this._sync);window.removeEventListener('ct-lang',this._sync);window.removeEventListener('ct-explain',this._sync);window.removeEventListener('ct-dark',this._sync);}catch(e){}clearTimeout(this._tt);if(this.unmount2)this.unmount2();}
   setLang(v){try{localStorage.setItem('ct-lang',v);}catch(e){}this.setState({lang:v});try{window.dispatchEvent(new Event('ct-lang'));}catch(e){}}
   tabBar(id,keys,labels,w,counts){const cur=this.state['tab_'+id]||keys[0];const i=Math.max(0,keys.indexOf(cur));const go=(k)=>this.setState({['tab_'+id]:k});
-    return {cur,w,glide:'translateX('+(i*w)+'px)',items:keys.map((k,j)=>({label:labels[j],n:counts&&counts[j]!=null?String(counts[j]):'',hasN:!!(counts&&counts[j]!=null),onStr:k===cur?'true':'false',ink:k===cur?'#fff':'#5d5470',nBg:k===cur?'rgba(255,255,255,.22)':'#e2d6f3',pick:()=>go(k),key:(e)=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(keys[(j+d+keys.length)%keys.length]);try{const bs=e.currentTarget.parentElement.querySelectorAll('[role=tab]');const b=bs[(j+d+keys.length)%keys.length];if(b)b.focus();}catch(_){}}}}))};}
+    return {cur,w,glide:'translateX('+(i*w)+'px)',items:keys.map((k,j)=>({label:labels[j],n:counts&&counts[j]!=null?String(counts[j]):'',hasN:!!(counts&&counts[j]!=null),onStr:k===cur?'true':'false',ink:k===cur?'#fff':'var(--mut,#5d5470)',nBg:k===cur?'rgba(255,255,255,.22)':'var(--sel2,#e2d6f3)',pick:()=>go(k),key:(e)=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(keys[(j+d+keys.length)%keys.length]);try{const bs=e.currentTarget.parentElement.querySelectorAll('[role=tab]');const b=bs[(j+d+keys.length)%keys.length];if(b)b.focus();}catch(_){}}}}))};}
   toast(m){this.setState({toast:m,tk:(this.state.tk||0)+1});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:null}),2600);}
   base(){const lang=this.state.lang;const EX={
 m_progress:['Tiến trình: lô gấp nhất đứng đầu. Chọn một lô để xem nó đang ở bước nào trong 6 bước, việc tiếp theo và thời gian còn lại. Copy cập nhật để báo khách nhanh; ‹ › để lướt qua từng lô.','Progress: most urgent shipment first. Pick one to see which of the 6 steps it is in, its next action and time left. Copy update to brief the customer; ‹ › to step through shipments.'],
@@ -202,7 +206,7 @@ b_filter:['Bộ lọc: tìm theo số JOB, WO, khách, tuyến; lọc trạng th
 b_table:['Bảng lô: thay cho 8 sheet follow-up trong Excel. Mỗi dòng có số JOB và WO, tình hình hiện tại, việc tiếp theo, thời gian còn lại, CX, trạng thái. Lô thiếu việc tiếp theo tô đỏ nhạt. Menu ⋯ có thao tác nhanh.','Shipment table: replaces the 8 Excel follow-up sheets. Each row: JOB and WO, current info, next action, time left, CX, status. Rows missing a next action are tinted red. The ⋯ menu holds quick actions.'],
 c_stages:['6 bước của lô và cảnh báo nổi bật (ví dụ luồng đỏ). Bấm "Đã đọc" để xác nhận đã biết cảnh báo.','The 6 shipment steps and any key alert (e.g. red lane). Press "Got it" to acknowledge.'],
 c_miles:['Mốc công việc theo loại hình, mỗi mốc có hạn tính theo giờ bay (ví dụ ETD − 7 giờ). Tick xong thì tự ghi vào Nhật ký. Thay cho các cột tick trong Excel.','Milestones per product, each with a deadline relative to departure (e.g. ETD − 7 h). Ticking one writes to the change log. Replaces the tick columns in Excel.'],
-c_route:['Hành trình: bản đồ đường đi của lô (dùng chung với Dashboard) và các chặng với giờ cụ thể: kiểm hoá, cất cánh, transit, hạ cánh, giao hàng.','Route: map of this shipment (shared with the Dashboard) plus each leg with times: inspection, departure, transit, landing, delivery.'],
+c_route:['Hành trình: bản đồ đường đi của lô (dùng chung với trang Điều hành) và các chặng với giờ cụ thể: kiểm hoá, cất cánh, transit, hạ cánh, giao hàng.','Route: map of this shipment (shared with the Dashboard) plus each leg with times: inspection, departure, transit, landing, delivery.'],
 c_log:['Nhật ký thay đổi: ai đổi gì, lúc nào, từ giá trị nào sang giá trị nào. Dùng khi bàn giao ca hoặc khi cần đối chiếu với khách.','Change log: who changed what, when, from which value to which. Used for shift handover or when checking with the customer.'],
 c_next:['Việc kế tiếp (bắt buộc): lô đang chạy không được để trống ô này. Ghi việc cần làm và hạn; nút Lưu chỉ bật khi đã điền.','Next action (required): an active shipment cannot leave this empty. Write the task and its deadline; Save only enables once filled in.'],
 c_msg:['Tin cập nhật cho khách: soạn sẵn bằng tiếng Việt hoặc tiếng Anh từ tình hình lô, sửa được rồi Copy, gửi WhatsApp hoặc Email.','Customer update: drafted in Vietnamese or English from the shipment status, editable, then Copy, WhatsApp or Email.'],
@@ -217,7 +221,7 @@ y_quote:['Báo giá: các dòng giá lấy từ bảng Công thức. Pricing s�
 y_msg:['Tin gửi khách kèm báo giá. Khi khách chốt, bấm WIN để vào SMS lấy số JOB và tạo thư mục SharePoint cho lô.','Message to the customer with the quote. When they confirm, press WIN to get the JOB number from SMS and create the SharePoint folder.'],
 d_list:['Danh bạ: tìm và lọc theo 7 loại đầu mối: khách, shipper, consignee, đại lý, nhà cung cấp, hãng vận chuyển, flyer.','Contacts: search and filter across 7 types: customers, shippers, consignees, agents, suppliers, carriers, flyers.'],
 d_card:['Thông tin đầu mối đang chọn. Giá trị do người dùng nhập, không dịch.','Selected contact\'s details. Values are user-entered and not translated.'],
-d_carrier:['Hãng vận chuyển: link tra cứu có chỗ trống {AWB}, {BL}, {CONT}, {PLATE}. Nút hãng ở Dashboard lấy link từ đây. Thử link với lô mẫu để kiểm tra.','Carrier: tracking link with {AWB}, {BL}, {CONT}, {PLATE} placeholders. The Dashboard carrier button uses it. Test with a sample shipment.'],
+d_carrier:['Hãng vận chuyển: link tra cứu có chỗ trống {AWB}, {BL}, {CONT}, {PLATE}. Nút hãng ở trang Điều hành lấy link từ đây. Thử link với lô mẫu để kiểm tra.','Carrier: tracking link with {AWB}, {BL}, {CONT}, {PLATE} placeholders. The Dashboard carrier button uses it. Test with a sample shipment.'],
 d_send:['Gửi file cho khách: chọn file trong thư mục SharePoint của lô, tick xác nhận rồi mới gửi.','Send files to the customer: pick files from the shipment\'s SharePoint folder, tick to confirm, then send.'],
 d_jobs:['Lô liên quan: các lô của đầu mối này, bấm để mở chi tiết.','Related shipments: this contact\'s shipments, click to open.'],
 f_col:['Follow-up theo trạng thái: Báo giá → Chưa bắt đầu → Đang làm → Gần xong (chờ thu tiền). Chuyển thẻ bằng nút; thẻ thiếu việc tiếp theo có cảnh báo.','Follow-up by status: Quote → Not started → Processing → Almost done (awaiting payment). Move cards with the buttons; cards missing a next action are flagged.'],
@@ -244,9 +248,16 @@ h_refresh:['Tải lại dữ liệu mới nhất từ SharePoint.','Reload the l
 h_bell:['Nhắc việc: số việc cần chú ý, bấm để xem.','Reminders: items needing attention, click to view.'],
 h_cta:['Yêu cầu mới: mở form nhận yêu cầu, báo giá và mở lô.','New request: open the form to take a request, quote and open a shipment.'],
 h_lang:['Đổi ngôn ngữ cho mọi trang. Chỉ đổi chữ của hệ thống, nội dung người dùng nhập giữ nguyên.','Switch language on every page. Only system text changes; user-entered content stays as typed.'],
-h_tabs:['Các trang: Dashboard, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, Quản trị.','Pages: Dashboard, Shipments, Follow-up, Contacts, Cases, Feedback, Admin.']
-};const ex={};for(const k in EX)ex[k]=EX[k][lang==='en'?1:0];return {lang,ex,exCls:this.state.exOn?'exon':'',loadTxt:lang==='en'?'Loading…':'Đang tải…',L:(vi,en)=>lang==='en'?en:vi,onLang:(v)=>this.setLang(v),toastOn:!!this.state.toast,toastMsg:this.state.toast||''};}
+h_tabs:['Các trang: Điều hành, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, Quản trị.','Pages: Dashboard, Shipments, Follow-up, Contacts, Cases, Feedback, Admin.']
+};const ex={};for(const k in EX)ex[k]=EX[k][lang==='en'?1:0];return {lang,ex,exCls:(this.state.exOn?'exon ':'')+'th'+((this.state.dk??this.dkInit())?' dk':''),dark:!!(this.state.dk??this.dkInit()),dkLabel:lang==='en'?'Switch light or dark mode':'Đổi giao diện sáng hoặc tối',dkIcon:(this.state.dk??this.dkInit())?'M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z':'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401',onDark:()=>this.setDark(!(this.state.dk??this.dkInit())),loadTxt:lang==='en'?'Loading…':'Đang tải…',L:(vi,en)=>lang==='en'?en:vi,onLang:(v)=>this.setLang(v),toastOn:!!this.state.toast,toastMsg:this.state.toast||''};}
 
+  setState(c){const ks=this.histKeys&&!this._hb?this.histKeys():null;if(!ks)return super.setState(c);const n=typeof c==='function'?c(this.state,this.props):c;const ch=n?ks.filter(k=>Object.prototype.hasOwnProperty.call(n,k)&&JSON.stringify(n[k])!==JSON.stringify(this.state[k])):[];if(ch.length){const sig=ch.join()+'|'+(typeof document!=='undefined'&&document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)?document.activeElement.getAttribute('aria-label')||document.activeElement.id||'f':'');const now=Date.now();if(!(sig===this._hs&&now-(this._ht||0)<1500&&sig.split('|')[1])){this._un=(this._un||[]).concat([this.snap(ks)]).slice(-50);}this._hs=sig;this._ht=now;this._re=[];}return super.setState(n);}
+  snap(ks){const o={};ks.forEach(k=>{o[k]=this.state[k]===undefined?undefined:JSON.parse(JSON.stringify(this.state[k]));});return o;}
+  undo(){this.hist('_un','_re',['Đã hoàn tác (Ctrl+Y để làm lại)','Undone (Ctrl+Y to redo)'],['Không còn gì để hoàn tác','Nothing to undo']);}
+  redo(){this.hist('_re','_un',['Đã làm lại','Redone'],['Không còn gì để làm lại','Nothing to redo']);}
+  hist(a,b,ok,none){const en=this.state.lang==='en'?1:0;const st=this[a]||[];if(!st.length){this.toast(none[en]);return;}const ks=this.histKeys();const s=st.pop();this[b]=(this[b]||[]).concat([this.snap(ks)]);this._hb=true;super.setState(Object.assign({},s,this.histExtra?this.histExtra():{}));this._hb=false;this.toast(ok[en]);}
+
+  histKeys(){return ['done','next','close','ackL'];}
   renderVals(){
     const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
     const PROD={obc:['OBC','OBC'],af:['Hàng không','Air Freight'],tran:['Chuyển tải','Transhipment'],rail:['Đường sắt','Rail'],sea:['Biển xuất','Sea Export'],pet:['Thú cưng','Pet'],imp:['Nhập khẩu','Import'],oth:['Khác','Other']};
@@ -284,19 +295,19 @@ h_tabs:['Các trang: Dashboard, Lô hàng, Follow-up, Danh bạ, Case, Góp ý, 
     const lessonsFor=(s,list)=>(list||LES).filter(l=>l.st!=='rej'&&l.st!=='pending').map(l=>({l,sc:lessonMatch(l,s)})).filter(x=>x.sc>0).sort((a,b)=>(b.l.sev==='must')-(a.l.sev==='must')||b.sc-a.sc).slice(0,3).map(x=>x.l);
 
     const T=L({tabsL:'Các phần của lô',tOv:'Tổng quan',tMs:'Mốc',tDocs:'Chứng từ',tLog:'Nhật ký',lessons:'Bài học cho lô này',allLessons:'Tất cả',gotIt:'Đã đọc',files:'Chứng từ của lô',upTitle:'Chụp ảnh hoặc chọn file',upHint:'POD, chứng từ, ảnh hiện trường',back:'Lô hàng',pieces:'12 kiện, 186 kg',stepTxt:'Bước 3/6 · Làm hàng',red:'Tờ khai luồng đỏ',redBody:'Không tự mở chì khi chưa có hải quan giám sát.',ack:'Đã đọc',next:'Việc kế tiếp (bắt buộc)',save:'Lưu',miles:'Mốc công việc',route:'Hành trình & mốc',log:'Nhật ký thay đổi',msg:'Tin cho khách · EN',waNote:'Trên điện thoại: copy tin rồi mở WhatsApp. Soạn thẳng vào nhóm khách cần AOG Watcher trên laptop.',parties:'Các bên',close:'Đóng lô',delivered:'Delivered · còn 3 mốc',closeTitle:'Đóng lô · copy sang CX',podMissing:'Thiếu POD · tải POD trước khi đóng.',cancel:'Huỷ',closeGo:'Copy & đóng lô',saved:'Đã lưu việc kế tiếp',copied:'Đã copy tin',wa:'Đã mở WhatsApp với tin soạn sẵn',acked:'Đã ghi: đã đọc cảnh báo',tick:'Đã ghi mốc'},{tabsL:'Shipment sections',tOv:'Overview',tMs:'Milestones',tDocs:'Docs',tLog:'Log',lessons:'Lessons for this shipment',allLessons:'All',gotIt:'Got it',files:'Shipment documents',upTitle:'Take a photo or pick files',upHint:'POD, documents, site photos',back:'Shipments',pieces:'12 pcs, 186 kg',stepTxt:'Step 3/6 · Operations',red:'Red-lane declaration',redBody:'Do not break the seal without customs supervision.',ack:'Got it',next:'Next action (required)',save:'Save',miles:'Milestones',route:'Route & milestones',log:'Change log',msg:'Customer update · EN',waNote:'On phone: copy the text, then open WhatsApp. Drafting straight into the group needs AOG Watcher on a laptop.',parties:'Parties',close:'Close',delivered:'Delivered · 3 milestones left',closeTitle:'Close · copy to CX',podMissing:'POD missing · upload before closing.',cancel:'Cancel',closeGo:'Copy & close',saved:'Next action saved',copied:'Text copied',wa:'WhatsApp opened with the text',acked:'Logged: alert read',tick:'Milestone logged'});
-    const st=(vi,e,s)=>({title:en?e:vi,mark:s==='done'?'✓':s==='now'?'•':'',bg:s==='done'?'#4d148c':'#fff',ink:s==='done'?'#fff':'#4d148c',line:s==='wait'?'#e8e1f2':'#4d148c',bar:s==='done'?'#4d148c':'#e8e1f2'});
+    const st=(vi,e,s)=>({title:en?e:vi,mark:s==='done'?'✓':s==='now'?'•':'',bg:s==='done'?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:s==='done'?'#fff':'var(--br,#4d148c)',line:s==='wait'?'var(--ln,#e8e1f2)':'var(--fill,#4d148c)',bar:s==='done'?'var(--br,#4d148c)':'var(--ln,#e8e1f2)'});
     const steps=[st('Báo giá','Quote','done'),st('Chốt','Confirmed','done'),st('Làm hàng','Operations','now'),st('Vận chuyển','In transit','wait'),st('Đã giao','Delivered','wait'),st('Đối soát','Billing','wait')];
     const M=[['Đủ bộ chứng từ','Document set complete','ETD−12h','green'],['Xếp xe lấy hàng','Trucking arranged','ETD−10h','green'],['Lấy hàng tại nhà máy','Cargo collected','ETD−8h','green'],['Đặt flyer, xác nhận ops','Flyer confirmed','ETD−8h','green'],['Truyền tờ khai xuất','Export declaration','ETD−7h','red'],['Bàn giao hàng cho flyer','Tender to flyer','ETD−4h','amber'],['Thanh lý tờ khai','Final customs','ETD−4h','amber'],['Báo hàng đã bay','On-board update','ETD','gray']];
-    const chip={red:['#fde2e2','#9b1c1c'],amber:['#fdecd8','#8a3b06'],green:['#dcf3e6','#1d6b3c'],gray:['#f0eaf8','#5d5470']};const done=this.state.done;
-    const miles=M.map((m,i)=>{const d=!!done[i];const c=d?chip.green:chip[m[3]];return{title:m[en],done:d,ink:d?'#5d5470':'#1d1430',strike:d?'line-through':'none',due:d?L('Xong','Done'):m[2],bg:c[0],fg:c[1],cls:!d&&m[3]==='red'?'hot':'',toggle:()=>{const n={...done};if(n[i])delete n[i];else n[i]=1;this.setState({done:n});this.toast(T.tick);}};});
-    const LG=(time,what,sub,now)=>({time,what,sub,bg:now?'#fdecd8':'#fff',line:now?'#ed7d31':'#e8e1f2'});
+    const chip={red:['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)'],amber:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],green:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],gray:['var(--tr,#f0eaf8)','var(--mut,#5d5470)']};const done=this.state.done;
+    const miles=M.map((m,i)=>{const d=!!done[i];const c=d?chip.green:chip[m[3]];return{title:m[en],done:d,ink:d?'var(--mut,#5d5470)':'var(--ink,#1d1430)',strike:d?'line-through':'none',due:d?L('Xong','Done'):m[2],bg:c[0],fg:c[1],cls:!d&&m[3]==='red'?'hot':'',toggle:()=>{const n={...done};if(n[i])delete n[i];else n[i]=1;this.setState({done:n});this.toast(T.tick);}};});
+    const LG=(time,what,sub,now)=>({time,what,sub,bg:now?'var(--abg,#fdecd8)':'var(--sf,#fff)',line:now?'#ed7d31':'var(--ln,#e8e1f2)'});
     const legs=[LG('15:00',L('Kiểm hoá HAN','HAN inspection'),L('luồng đỏ · đang làm','red lane · in progress'),1),LG('16:55',L('Cất cánh HAN · VN 1','Depart HAN · VN 1'),'(16:55 HAN)'),LG('21:25',L('Đáp NRT · transit 3 giờ','Land NRT · 3 h transit'),'(23:25 NRT)'),LG('00:25',L('Cất cánh NRT · JL 10','Depart NRT · JL 10'),'02/12 · (02:25 NRT)'),LG('12:15',L('Hạ cánh ORD','Arrive ORD'),'02/12 · (23:15 01/12 ORD)')];
     const log=[{time:'02/12 14:20',who:'Nancy',field:L('Tờ khai','Declaration'),from:L('Đang truyền','Submitting'),to:'Luồng đỏ'},{time:'02/12 12:05',who:'Ryan',field:L('Chuyến bay','Flight'),from:L('Chưa có','None'),to:'VN 1 + JL 10'},{time:'30/11 11:40',who:'Ryan',field:L('Trạng thái','Status'),from:L('Chưa bắt đầu','Not started'),to:L('Đang làm','Processing')}];
-    const parties=[[L('Khách','Customer'),'NORTHWIND','WhatsApp','#dcf3e6','#1d6b3c'],['Shipper',L('Nhà máy A','Factory A'),'Zalo','#e6f0fd','#1f5fbf'],['Flyer','Konstantin K.','WhatsApp','#dcf3e6','#1d6b3c'],[L('Xe','Truck'),'ACE','Zalo','#e6f0fd','#1f5fbf']].map(([role,name,ch,bg,fg])=>({role,name,ch,bg,fg}));
-    const docs=[{name:'AWB',on:true,st:L('Có','Yes'),stInk:'#1d6b3c'},{name:'Invoice',on:true,st:L('Có','Yes'),stInk:'#1d6b3c'},{name:L('Ảnh đóng gói','Packing photos'),on:true,st:L('Có','Yes'),stInk:'#1d6b3c'},{name:L('Tờ khai','Declaration'),on:true,st:L('Có','Yes'),stInk:'#1d6b3c'},{name:'POD',on:false,st:L('Thiếu','Missing'),stInk:'#9b1c1c'}];
+    const parties=[[L('Khách','Customer'),'NORTHWIND','WhatsApp','var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],['Shipper',L('Nhà máy A','Factory A'),'Zalo','var(--bbg,#e6f0fd)','var(--btx,#1f5fbf)'],['Flyer','Konstantin K.','WhatsApp','var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],[L('Xe','Truck'),'ACE','Zalo','var(--bbg,#e6f0fd)','var(--btx,#1f5fbf)']].map(([role,name,ch,bg,fg])=>({role,name,ch,bg,fg}));
+    const docs=[{name:'AWB',on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:'Invoice',on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:L('Ảnh đóng gói','Packing photos'),on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:L('Tờ khai','Declaration'),on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:'POD',on:false,st:L('Thiếu','Missing'),stInk:'var(--rtx,#9b1c1c)'}];
     const nextTxt=this.state.next??'Nancy: truyền lại tờ khai sau kiểm hoá';
     const lot=SHIP.find(x=>x.job==='EXHANA26120004');const acks=this.state.ackL;
-    const lessons=lessonsFor(lot).map(l=>{const must=l.sev==='must';const ak=!!acks[l.id];return{title:l.title,avoid:l.avoid,sev:must?L('Bắt buộc đọc','Must read'):L('Lưu ý','Note'),sevBg:must?'#fde2e2':'#efe6fb',sevInk:must?'#9b1c1c':'#4d148c',line:must&&!ak?'#f3b4b4':'#e8e1f2',bg:must&&!ak?'#fff6f6':'#fff',needAck:must&&!ak,acked:must&&ak,ackTxt:L('Ryan đã đọc · 14:52','Read by Ryan · 14:52'),ack:()=>{this.setState({ackL:{...acks,[l.id]:1}});this.toast(L('Đã ghi: đã đọc ','Logged: read ')+l.id);}};});
+    const lessons=lessonsFor(lot).map(l=>{const must=l.sev==='must';const ak=!!acks[l.id];return{title:l.title,avoid:l.avoid,sev:must?L('Bắt buộc đọc','Must read'):L('Lưu ý','Note'),sevBg:must?'var(--rbg,#fde2e2)':'var(--sel,#efe6fb)',sevInk:must?'var(--rtx,#9b1c1c)':'var(--br,#4d148c)',line:must&&!ak?'var(--rln,#f3b4b4)':'var(--ln,#e8e1f2)',bg:must&&!ak?'var(--rbg,#fff6f6)':'var(--sf,#fff)',needAck:must&&!ak,acked:must&&ak,ackTxt:L('Ryan đã đọc · 14:52','Read by Ryan · 14:52'),ack:()=>{this.setState({ackL:{...acks,[l.id]:1}});this.toast(L('Đã ghi: đã đọc ','Logged: read ')+l.id);}};});
     const tb=this.tabBar('plot',['ov','ms','docs','log'],[T.tOv,T.tMs,T.tDocs,T.tLog],88,null);['ov','ms','docs','log'].forEach(k=>tb['is_'+k]=tb.cur===k);
     return {...B,tb,lessons,t:T,steps,alertOn:this.state.alert,ack:()=>{this.setState({alert:false});this.toast(T.acked);},nextTxt,onNext:(e)=>this.setState({next:e.target.value}),nextEmpty:!nextTxt.trim(),saveNext:()=>this.toast(T.saved),
       miles,doneN:Object.keys(done).length,totalN:M.length,legs,log,parties,docs,msg:'Update EXHANA26120004: cargo under customs inspection at HAN. Expected departure 16:55 today (VN 1) via NRT, arriving ORD 23:15 local time on 1 Dec.',

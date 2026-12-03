@@ -169,6 +169,7 @@ document.addEventListener('click',event=>{
   if(link){event.preventDefault();const file=link.getAttribute('href').replace(/\.dc\.html$/,'');location.hash=`#/${SLUGS[file]||file}`;}
 });
 function syncBand(){
+  document.documentElement.classList.toggle('dk',localStorage.getItem('ct-dark')==='1');
   const english=localStorage.getItem('ct-lang')==='en';
   document.documentElement.lang=english?'en':'vi';
   document.querySelector('#demo-band strong').textContent=english?'Test build – sample data':'Bản test – dữ liệu giả';
@@ -178,6 +179,7 @@ function syncBand(){
 document.getElementById('reset-demo').addEventListener('click',()=>{if(confirm(document.documentElement.lang==='en'?'Reset sample data?':'Đặt lại dữ liệu mẫu?')){resetSamples();location.reload();}});
 document.getElementById('export-demo').addEventListener('click',exportFeedback);
 window.addEventListener('ct-lang',syncBand);
+window.addEventListener('ct-dark',syncBand);
 window.addEventListener('storage',syncBand);
 window.addEventListener('hashchange',route);
 syncBand();
