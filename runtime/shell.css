@@ -1,1 +1,7 @@
-html,body{margin:0;min-height:100%;background:#f6f3fb}#app{margin-inline:auto}#app[data-page="Phone"],#app[data-page^="P"]{max-width:390px}#app:not([data-page="Phone"]):not([data-page^="P"]){max-width:1440px}#demo-band{position:fixed;z-index:300;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #e8e1f2;border-radius:12px;background:#fff;color:#4d148c;box-shadow:0 4px 16px #1d14302e;font:600 11px Montserrat,sans-serif}#demo-band button{min-height:32px;border:1px solid #d8cdea;border-radius:8px;background:#fff;color:#4d148c;font:600 11px Montserrat,sans-serif;cursor:pointer}@media(max-width:600px){#demo-band{left:8px;right:8px;bottom:78px;justify-content:center;gap:5px}#demo-band button{font-size:10px}}
+html,body{margin:0;min-height:100%;background:#fff}
+#app{margin-inline:auto}
+#app[data-page="Phone"],#app[data-page^="P"]{max-width:390px}
+#app:not([data-page="Phone"]):not([data-page^="P"]){max-width:1440px}
+#demo-band{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;max-width:1440px;min-height:52px;margin:0 auto;padding:6px 14px;border-top:1px solid #e8e1f2;background:#fff;color:#4d148c;font:600 12px Montserrat,sans-serif}
+#demo-band button{min-height:44px;padding:0 12px;border:1px solid #d8cdea;border-radius:8px;background:#fff;color:#4d148c;font:600 12px Montserrat,sans-serif;cursor:pointer}
+@media(max-width:600px){#demo-band{display:grid;grid-template-columns:1fr 1fr;max-width:390px;padding:8px}#demo-band strong{grid-column:span 2;text-align:center}#demo-band button{font-size:11px}}

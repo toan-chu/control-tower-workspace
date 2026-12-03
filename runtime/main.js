@@ -1,11 +1,11 @@
 import {h,render,Component as PreactComponent,Fragment} from '../vendor/preact.module.js';
 import htm from '../vendor/htm.module.js';
-import {resetSamples,exportFeedback} from '../js/core/store.js';
+import {resetSamples,exportFeedback,saveGroup} from '../js/core/store.js';
 
 const html=htm.bind(h);
 const templates=new Map();
 const expression=/{{\s*([^{}]+?)\s*}}/g;
-const booleanAttributes=new Set(['checked','disabled','open','selected','multiple','required','readonly','autofocus','hidden']);
+const booleanAttributes=new Set(['checked','disabled','open','selected','multiple','required','readonly','autofocus','hidden','draggable']);
 const eventNames={onclick:'onClick',oninput:'onInput',onchange:'onChange',onkeydown:'onKeyDown',onfocus:'onFocus',onblur:'onBlur',ondragstart:'onDragStart',ondragend:'onDragEnd',ondragover:'onDragOver',ondragleave:'onDragLeave',ondrop:'onDrop',onpointerdown:'onPointerDown',onpointermove:'onPointerMove',onpointerup:'onPointerUp',onpointerleave:'onPointerLeave',onpointercancel:'onPointerCancel',onwheel:'onWheel'};
 
 export function valueOf(source,scope){
@@ -23,11 +23,20 @@ export function interpolate(source,scope){
 }
 export function propName(name){return name.replace(/-([a-z])/g,(_match,letter)=>letter.toUpperCase());}
 
+// HTML's table parser moves unknown sc-for/sc-if tags outside tbody. Native
+// template tags are allowed there and retain the row markup in .content.
+export function prepareMarkup(source){
+  return source.replace(/(<x-dc\b[^>]*>)([\s\S]*?)(<\/x-dc>)/i,(_all,open,body,close)=>
+    open+body.replace(/<sc-for(?=[\s>])/gi,'<template data-dc-for').replace(/<\/sc-for\s*>/gi,'</template>')
+      .replace(/<sc-if(?=[\s>])/gi,'<template data-dc-if').replace(/<\/sc-if\s*>/gi,'</template>')+close);
+}
+
 class DCLogic{
   constructor(props){this.props=props;this.state={};}
   setState(change){
     const next=typeof change==='function'?change(this.state,this.props):change;
     this.state={...this.state,...next};
+    if(this.__name==='GopY'&&Object.hasOwn(next,'added'))saveGroup('feedback',this.state.added);
     this.__host?.forceUpdate();
   }
 }
@@ -36,16 +45,29 @@ function nodesOf(nodes,scope){return Array.from(nodes).flatMap(node=>{
   const result=nodeOf(node,scope);
   return Array.isArray(result)?result:result==null?[]:[result];
 });}
+function textOf(node,scope){
+  const source=node.textContent;
+  if(!source.includes('{{')||node.parentElement?.namespaceURI==='http://www.w3.org/2000/svg')return interpolate(source,scope);
+  const parts=[];let position=0;
+  for(const match of source.matchAll(/{{\s*([^{}]+?)\s*}}/g)){
+    if(match.index>position)parts.push(source.slice(position,match.index));
+    parts.push(h('span',{class:'sc-interp'},valueOf(match[1],scope)??''));
+    position=match.index+match[0].length;
+  }
+  if(position<source.length)parts.push(source.slice(position));
+  return parts;
+}
 export function nodeOf(node,scope){
-  if(node.nodeType===Node.TEXT_NODE)return interpolate(node.textContent,scope);
+  if(node.nodeType===Node.TEXT_NODE)return textOf(node,scope);
   if(node.nodeType!==Node.ELEMENT_NODE)return null;
   const tag=node.localName;
   if(tag==='helmet')return null;
-  if(tag==='sc-if')return interpolate(node.getAttribute('value')||'',scope)?nodesOf(node.childNodes,scope):null;
-  if(tag==='sc-for'){
+  const children=tag==='template'?node.content.childNodes:node.childNodes;
+  if(tag==='sc-if'||tag==='template'&&node.hasAttribute('data-dc-if'))return interpolate(node.getAttribute('value')||'',scope)?nodesOf(children,scope):null;
+  if(tag==='sc-for'||tag==='template'&&node.hasAttribute('data-dc-for')){
     const list=interpolate(node.getAttribute('list')||'',scope);
     if(!Array.isArray(list))return null;
-    return list.flatMap((item,index)=>{const inner=Object.create(scope);inner[node.getAttribute('as')||'item']=item;inner.$index=index;return nodesOf(node.childNodes,inner);});
+    return list.flatMap((item,index)=>{const inner=Object.create(scope);inner[node.getAttribute('as')||'item']=item;inner.$index=index;return nodesOf(children,inner);});
   }
   const props={};
   for(const attribute of node.attributes){
@@ -62,7 +84,7 @@ export function nodeOf(node,scope){
     const importProps=Object.fromEntries(Object.entries(props).map(([key,value])=>[propName(key),value]));
     return h(template.Component,{...template.defaults,...importProps});
   }
-  return h(tag,props,...nodesOf(node.childNodes,scope));
+  return h(tag,props,...nodesOf(children,scope));
 }
 
 async function loadTemplate(name){
@@ -74,7 +96,8 @@ async function loadTemplate(name){
   }
   const response=await fetch(new URL(`../ui/${name}.dc.html`,import.meta.url));
   if(!response.ok)throw new Error(`Missing mockup: ${name}`);
-  const document=new DOMParser().parseFromString(await response.text(),'text/html');
+  const source=await response.text();
+  const document=new DOMParser().parseFromString(prepareMarkup(source),'text/html');
   const root=document.querySelector('x-dc');
   const script=document.querySelector('script[data-dc-script]');
   if(!root||!script)throw new Error(`Invalid mockup: ${name}`);
@@ -82,13 +105,19 @@ async function loadTemplate(name){
   const defaults=Object.fromEntries(Object.entries(metadata).filter(([key])=>!key.startsWith('$')).map(([key,definition])=>[key,definition.default]));
   const Logic=new Function('DCLogic',`${script.textContent}\nreturn Component;`)(DCLogic);
   class Host extends PreactComponent{
-    constructor(props){super(props);this.logic=new Logic(props);this.logic.__host=this;}
+    constructor(props){
+      super(props);this.logic=new Logic(props);this.logic.__host=this;this.logic.__name=name;
+      if(name==='GopY'){
+        try{const added=JSON.parse(localStorage.getItem('cw09:feedback')||'null');if(Array.isArray(added))this.logic.state.added=added;}catch(_error){}
+      }
+    }
     render(){this.logic.props=this.props;return h(Fragment,null,...nodesOf(root.childNodes,this.logic.renderVals()));}
     componentDidMount(){this.logic.componentDidMount?.();}
     componentDidUpdate(previous){this.logic.componentDidUpdate?.(previous);}
     componentWillUnmount(){this.logic.componentWillUnmount?.();this.logic.__host=null;}
   }
-  const result={Component:Host,defaults,helmet:root.querySelector(':scope > helmet')?.querySelector('style')?.textContent||'',imports:[...root.querySelectorAll('dc-import[name]')].map(el=>el.getAttribute('name'))};
+  const imports=[...source.matchAll(/<dc-import\b[^>]*\bname=["']([A-Za-z][A-Za-z0-9]*)["']/g)].map(match=>match[1]);
+  const result={Component:Host,defaults,helmet:root.querySelector(':scope > helmet')?.querySelector('style')?.textContent||'',imports};
   templates.set(name,result);
   result.ready=Promise.all(result.imports.map(loadTemplate));
   await result.ready;

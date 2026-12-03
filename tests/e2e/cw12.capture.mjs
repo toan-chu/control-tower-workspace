@@ -34,7 +34,7 @@ for(const [route,language,width,height] of variants){
     return elements.map(element=>{const box=element.getBoundingClientRect();return{x:box.x,y:box.y+scrollY,w:box.width,h:box.height};});
   });
   await page.screenshot({path:resolve(root,'handoff/shots',`20261203_CW-12_${name}_web.png`),fullPage:route==='Main',animations:'disabled'});
-  await page.screenshot({path:resolve(root,'handoff/shots',`20261203_CW-12_${name}.png`),fullPage:route==='Main',animations:'disabled',style:'#demo-band{visibility:hidden!important}'});
+  await page.screenshot({path:resolve(root,'handoff/shots',`20261203_CW-12_${name}.png`),fullPage:route==='Main',animations:'disabled',style:'#demo-band{display:none!important}'});
   console.log(`${name}: errors=${errors.length}, external=${external.length}`);
   if(errors.length||external.length)throw new Error(JSON.stringify({errors,external}));
   await page.close();

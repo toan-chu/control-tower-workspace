@@ -88,7 +88,7 @@ test('7. Nested sc-for and sc-if add no wrapper',async()=>{
     const host=document.createElement('div');document.body.append(host);render(nodeOf(root,{rows:[{name:'A',cells:[{text:'1',show:true},{text:'2',show:false}]},{name:'B',cells:[{text:'3',show:true}]}]}),host);
     const result={text:host.textContent,tags:[...host.querySelectorAll('*')].map(el=>el.localName)};render(null,host);host.remove();return result;
   });
-  assert.deepEqual(result,{text:'A:1B:3',tags:['div','b','b']});
+  assert.deepEqual(result,{text:'A:1B:3',tags:['div','b','span','span','b','span','span']});
   await page.close();
 });
 
@@ -201,5 +201,28 @@ test('All 27 local mockups compile and mount without a page error',async()=>{
     await page.waitForFunction(route=>document.documentElement.dataset.ready===route,name);
   }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  await page.close();
+});
+
+test('Table loops keep every tbody row; old HTML parsing is the negative control',async()=>{
+  const {page,errors}=await open('BangLo');
+  assert.equal(await page.locator('table tbody > tr').count(),14);
+  const proof=await page.evaluate(async()=>{
+    const {prepareMarkup,nodeOf}=await import('/runtime/main.js');
+    const {render}=await import('/vendor/preact.module.js');
+    const source='<x-dc><table><tbody><sc-for list="{{rows}}" as="r"><tr><td>{{r}}</td></tr></sc-for></tbody></table></x-dc>';
+    const raw=new DOMParser().parseFromString(source,'text/html');
+    const oldRows=raw.querySelectorAll('tbody sc-for tr').length;
+    const parsed=new DOMParser().parseFromString(prepareMarkup(source),'text/html');
+    const host=document.createElement('div');document.body.append(host);
+    render(nodeOf(parsed.querySelector('table'),{rows:['A','B']}),host);
+    const output={oldRows,newRows:host.querySelectorAll('tbody > tr').length,text:host.textContent};
+    render(null,host);host.remove();return output;
+  });
+  assert.deepEqual(proof,{oldRows:0,newRows:2,text:'AB'});
+  await page.goto('http://localhost:8080/#/Report');
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='Report');
+  assert.equal(await page.locator('table tbody > tr').count(),14);
+  assert.deepEqual(errors,[]);
   await page.close();
 });

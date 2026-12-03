@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp: CW-12
 Người làm: codex
 Người soát: claude
-Trạng thái: đang-làm
+Trạng thái: chờ-soát
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -31,20 +31,87 @@ Kịch bản test:
 Tuyệt đối không được xảy ra: sửa `ui/`; tự vẽ lại giao diện; lỗi console; cuộn ngang trên điện thoại; gọi mạng ngoài.
 
 ## TODO
-- [ ] Sửa bảng trong bộ chạy + phép thử.
-- [ ] So ảnh 17 trang, ghi %.
-- [ ] Bấm thử theo mục 3, ghi kết quả.
-- [ ] Dải bản test đồng nhất.
-- [ ] Hướng dẫn test cho team.
-- [ ] AUDIT, chờ-soát, push; đóng CW-12 (đóng-đạt, chuyển vào done/, STATE).
+- [x] Sửa bảng trong bộ chạy + phép thử.
+- [x] So ảnh 17 trang, ghi %.
+- [x] Bấm thử theo mục 3, ghi kết quả.
+- [x] Dải bản test đồng nhất.
+- [x] Hướng dẫn test cho team.
+- [x] AUDIT, chờ-soát, push; đóng CW-12 (đóng-đạt, chuyển vào done/, STATE).
 
 ## AUDIT
-Báo cáo của người làm:
-Giả định kỹ thuật:
-Soát:
-Kết quả:
+### Báo cáo của người làm — codex, 2026-12-03
+
+CW-12 đã được Claude soát ĐẠT, chuyển nguyên phiếu sang `handoff/done/`, cập nhật `STATE.md` và push trong commit `636123c`. Không sửa file nào trong `ui/`; không gọi Graph/SharePoint, không đụng các list `AOG_`.
+
+Sửa bộ chạy `runtime/main.js`: trước khi DOMParser đọc phần `<x-dc>`, đổi các thẻ điều khiển `sc-for`/`sc-if` thành `<template>` để HTML giữ nguyên hàng trong `<tbody>`. Phép thử có đối chứng: cách đọc cũ cho 0 hàng, cách mới cho 2 hàng; bảng Lô hàng và bảng báo cáo Quản trị đều hiện 14 hàng. Sửa kiểu `draggable` để thẻ báo giá không bị kéo nhầm trong Follow-up. Dải bản test là chân trang trong luồng tài liệu, ở sau `#app` thay cho lớp che nội dung; nút cao 44 px. Góp ý đã gửi được giữ trong trình duyệt và có trong tệp Xuất góp ý. Hướng dẫn team ở `docs/HUONG-DAN-TEST.md`.
+
+[GIẢ ĐỊNH KỸ THUẬT] Dùng `<template>` làm vỏ nội bộ chỉ khi bộ chạy phân tích file mockup; không thay byte nào của `ui/`.
+Vì sao chọn: `<template>` được phép nằm trong bảng HTML, giữ hàng và không tự tạo vỏ hiển thị.
+Sai thì làm lại: thay cách phân tích cú pháp ở `runtime/main.js` và chạy lại 17 phép so ảnh cùng phép thử bảng.
+
+[GIẢ ĐỊNH KỸ THUẬT] Góp ý bản test lưu bằng `localStorage` của từng trình duyệt, nút Xuất tạo JSON; chưa gửi tới máy chủ.
+Vì sao chọn: phiếu yêu cầu bản test không đăng nhập, không Graph và team cần gửi tệp góp ý cho user.
+Sai thì làm lại: chuyển nơi lưu góp ý ở runtime/store và sửa hướng dẫn team sau khi có phiếu kết nối SharePoint.
+
+**Lệnh và kết quả trên Chrome máy này:**
+
+- `node --test tests/runtime.test.mjs`: 13/13 đạt, có đối chứng làm hỏng cho bảng; 27/27 file mockup dựng được.
+- `node tests/e2e/cw13.interactions.mjs`: 17/17 nhóm thao tác đạt; 0 lỗi console, 0 yêu cầu ra ngoài repo.
+- `node tests/e2e/cw13.capture.mjs`: 17/17 ảnh được chụp; 0 lỗi trang, 0 yêu cầu ra ngoài repo, không cuộn ngang ở khung điện thoại.
+- `python tests/compare_cw13.py`: 17/17 đạt. Web và DOM chuẩn được chụp trong cùng Chrome, chèn `fonts-test.css`, tắt chuyển động, ẩn dải bản test, che canvas/ô giờ. Ảnh khác biệt ở `handoff/shots/20261203_CW-13_diff_*.png`; ảnh sau bấm thử ở cùng thư mục. Chiều cao mọi trang laptop lệch 0 px.
+
+| Trang | Lệch điểm ảnh | Kết quả |
+| --- | ---: | --- |
+| BangLo_laptop_vi | 0,000% | Đạt |
+| Case_laptop_vi | 0,000% | Đạt |
+| ChiTietLo_laptop_vi | 0,022% | Đạt |
+| CongThuc_laptop_vi | 0,000% | Đạt |
+| DanhBa_laptop_vi | 0,000% | Đạt |
+| FollowUp_laptop_vi | 0,000% | Đạt |
+| GopY_laptop_vi | 0,000% | Đạt |
+| PBangLo_vi | 0,000% | Đạt |
+| PCase_vi | 0,000% | Đạt |
+| PChiTiet_vi | 0,259% | Đạt |
+| PCongThuc_vi | 0,000% | Đạt |
+| PDanhBa_vi | 0,000% | Đạt |
+| PFollowUp_vi | 0,000% | Đạt |
+| PReport_vi | 0,000% | Đạt |
+| PYeuCau_vi | 0,000% | Đạt |
+| Report_laptop_vi | 0,000% | Đạt |
+| YeuCauMoi_laptop_vi | 0,047% | Đạt |
+
+**Bấm thử theo mục 3 (mỗi yêu cầu một dòng):**
+
+- 7 tab trên cùng: ĐẠT, đi hai chiều qua đủ bảy trang và khối tím chuyển theo tab; ảnh `20261203_CW-13_click_tabs.png`.
+- VI/EN và dấu ?: ĐẠT, cả hai giữ trạng thái sau khi đổi trang.
+- Dashboard 3 ô số: ĐẠT, mỗi ô mở Lô hàng với số hàng đã lọc, ô Thiếu việc tiếp theo bật đúng bộ lọc.
+- Lô hàng → Chi tiết lô: ĐẠT.
+- Chi tiết lô 5 tab, tick mốc, thêm mốc riêng, Đã đọc bài học: ĐẠT; ảnh `20261203_CW-13_click_detail.png`.
+- Follow-up kéo thả + Hoàn tác: ĐẠT; thẻ báo giá không kéo được, thẻ JOB chuyển cột rồi trở lại; ảnh `20261203_CW-13_click_followup.png`.
+- Danh bạ đổi loại và 3 tab: ĐẠT.
+- Case thêm/bỏ thẻ, 3 tab, duyệt: ĐẠT; ảnh `20261203_CW-13_click_case.png`.
+- Quản trị 3 tab, Mẫu mốc ↑↓, thêm và lưu: ĐẠT; ảnh `20261203_CW-13_click_admin.png`.
+- Quản trị → Công thức giá → về đúng tab Mẫu mốc: ĐẠT.
+- Công thức sửa ô và tự tính lại: ĐẠT; ảnh `20261203_CW-13_click_formula.png`.
+- Yêu cầu mới thanh 6 bước cuộn tới phần: ĐẠT.
+- WIN kiểm số JOB: ĐẠT, số sai khoá nút, số đúng mở nút; ảnh `20261203_CW-13_click_win.png`.
+- Tải file bằng nút và kéo thả: ĐẠT, tên hai file xuất hiện; ảnh `20261203_CW-13_click_upload.png`.
+- Điện thoại thanh dưới đáy đi đủ các trang có nút trên thanh: ĐẠT; ảnh `20261203_CW-13_click_phone-nav.png`.
+- Dải Bản test: ĐẠT trên cả 19 trang, ở sau nội dung, không che thanh điện thoại, hai nút cao tối thiểu 44 px; Đặt lại và Xuất góp ý hoạt động.
+- Góp ý: ĐẠT, gửi xong tải lại trang vẫn còn, tệp Xuất góp ý chứa đúng nội dung đã nhập.
+
+Phạm vi chưa làm theo phiếu: đăng nhập, kết nối SharePoint, lưu các thao tác nghiệp vụ như lô thật. Hộp WIN và các nút mang tên SharePoint vẫn chỉ minh hoạ; đã ghi rõ trong README và hướng dẫn team. Chờ Claude soát CW-13.
+
+-- codex - 2026-12-03 11:33 Asia/Saigon
+
+Soát: chờ claude.
+Kết quả: chờ-soát.
 
 ## HISTORY
+### 2026-12-03 (codex bàn giao)
+Đã sửa bộ chạy, kiểm ảnh và thao tác trên Chrome, viết hướng dẫn team, chuyển chờ-soát.
+-- codex - 2026-12-03 11:33 Asia/Saigon
+
 ### 2026-12-03
 Claude mở phiếu sau khi soát CW-12 đạt; DOM chuẩn 17 trang đã đặt trong `tests/ref/`.
 -- claude - 2026-12-03 11:30 Asia/Saigon

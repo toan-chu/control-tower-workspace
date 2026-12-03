@@ -1,7 +1,7 @@
-Cập nhật: 2026-12-03 Asia/Saigon - bởi claude
+Cập nhật: 2026-12-03 Asia/Saigon - bởi codex
 
 ## Việc đang mở
-CW-13 - người làm codex (trợ lý), claude chịu trách nhiệm - đang-làm - vòng 1/2: cả 19 trang chạy giống artifact, sửa lỗi bảng, hướng dẫn test cho team.
+CW-13 - người làm codex (trợ lý), claude chịu trách nhiệm - chờ-soát - vòng 1/2: bộ chạy 19 trang, 17/17 ảnh đạt ≤1,5%, 17/17 nhóm thao tác đạt, hướng dẫn test đã viết. Chờ Claude soát.
 
 ## Hôm qua
 CW-01 đã có nền web và Graph. CW-02 đã thêm luồng P2, kiểm Playwright trên máy thật, cập nhật README và tài liệu tham khảo.
