@@ -1,4 +1,4 @@
-# 🛰️ Control Tower Workspace
+<h1><img src="icons/icon.svg" width="44" align="top" alt=""> Control Tower Workspace</h1>
 
 [English](README.md) · **Tiếng Việt**
 

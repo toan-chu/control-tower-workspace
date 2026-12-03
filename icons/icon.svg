@@ -1,1 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#101d33"/><path d="M30 108h132M96 30v132M46 62l50 46 50-46" fill="none" stroke="#65d4bb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<?xml version="1.0"?>
+<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <title id="title">Control Tower icon</title>
+ <desc id="desc">A balanced Tower of Babel inspired control tower with simple signal arcs.</desc>
+ <defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+   <stop offset="0" stop-color="#fff7e8"/>
+   <stop offset="0.55" stop-color="#edf7f2"/>
+   <stop offset="1" stop-color="#e7f0ff"/>
+  </linearGradient>
+  <linearGradient id="stone" x1="0" x2="0" y1="0" y2="1">
+   <stop offset="0" stop-color="#f0c977"/>
+   <stop offset="1" stop-color="#c88f3c"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" x2="1" y1="0" y2="0">
+   <stop offset="0" stop-color="#8a5a26" stop-opacity="0.08"/>
+   <stop offset="1" stop-color="#25364c" stop-opacity="0.28"/>
+  </linearGradient>
+ </defs>
+ <g class="layer">
+  <title>Layer 1</title>
+  <rect fill="url(#bg)" height="256" id="svg_1" rx="54" width="256"/>
+  <circle cx="128" cy="137" fill="#ffffff" id="svg_2" opacity="0.48" r="83"/>
+  <g fill="none" id="svg_3" stroke="#2c9b91" stroke-linecap="round" transform="matrix(1 0 0 1 0 0) translate(94 15.5) scale(1 1.26415) translate(-94 -15.5)">
+   <path d="m105,42c8,-14 38,-14 46,0" id="svg_4" opacity="0.9" stroke-width="6"/>
+   <path d="m94,32c13,-22 55,-22 68,0" id="svg_5" opacity="0.5" stroke-width="6"/>
+  </g>
+  <g id="svg_6" stroke="#2a3445" stroke-linejoin="round" stroke-width="7" transform="matrix(1 0 0 1 0 0) matrix(1 0 0 1.02184 0 -1.21763)">
+   <path d="m95,61c11,-7 55,-7 66,0l-4,24c-13,-5 -45,-5 -58,0l-4,-24z" fill="url(#stone)" id="svg_7"/>
+   <path d="m80,86c16,-10 80,-10 96,0l-6,29c-19,-8 -65,-8 -84,0l-6,-29z" fill="url(#stone)" id="svg_8"/>
+   <path d="m66,116c21,-13 103,-13 124,0l-8,32c-23,-10 -85,-10 -108,0l-8,-32z" fill="url(#stone)" id="svg_9"/>
+   <path d="m52,149c26,-15 126,-15 152,0l-9,34c-30,-12 -104,-12 -134,0l-9,-34z" fill="url(#stone)" id="svg_10"/>
+   <path d="m38,184c33,-18 147,-18 180,0l-9,32c-35,-13 -127,-13 -162,0l-9,-32z" fill="url(#stone)" id="svg_11"/>
+  </g>
+  <g fill="url(#side)" id="svg_12" opacity="0.95">
+   <path d="m145,62l16,-1l-4,24c-6,-3 -11,-4 -17,-4l5,-19z" id="svg_13"/>
+   <path d="m157,87l19,-1l-6,29c-8,-4 -16,-6 -26,-7l13,-21z" id="svg_14"/>
+   <path d="m169,117l21,-1l-8,32c-9,-4 -20,-7 -33,-9l20,-22z" id="svg_15"/>
+   <path d="m181,150l23,-1l-9,34c-11,-5 -25,-9 -42,-11l28,-22z" id="svg_16"/>
+   <path d="m193,185l25,-1l-9,32c-13,-5 -29,-9 -47,-11l31,-20z" id="svg_17"/>
+  </g>
+  <g fill="none" id="svg_18" opacity="0.96" stroke="#fff8e8" stroke-linecap="round" stroke-width="7" transform="matrix(1 0 0 1 0 0) translate(48 80.25) scale(1 0.985981) translate(-48 -80.25)">
+   <path d="m100,84c16,-5 40,-5 56,0" id="svg_19"/>
+   <path d="m87,113c22,-7 60,-7 82,0" id="svg_20"/>
+   <path d="m74,146c27,-9 81,-9 108,0" id="svg_21"/>
+   <path d="m61,181c33,-12 101,-12 134,0" id="svg_22"/>
+   <path d="m48,214c39,-13 121,-13 160,0" id="svg_23"/>
+  </g>
+  <g fill="#2a3445" id="svg_24" transform="matrix(1 0 0 1 0 0) translate(77.875 206.372) scale(1 0.996664) translate(-77.875 -206.372) translate(77.875 56.5042) matrix(1 0 0 0.971553 -77.875 -60.1125)">
+   <rect height="20" id="svg_25" rx="6" width="14" x="121" y="62"/>
+   <rect height="20" id="svg_26" rx="5" width="12" x="104" y="91"/>
+   <rect height="21" id="svg_27" rx="5" width="12" x="122" y="90"/>
+   <rect height="20" id="svg_28" rx="5" width="12" x="140" y="91"/>
+   <rect height="22" id="svg_29" rx="5" width="13" x="92" y="123"/>
+   <rect height="24" id="svg_30" rx="5" width="13" x="122" y="121"/>
+   <rect height="22" id="svg_31" rx="5" width="13" x="151" y="123"/>
+   <rect height="24" id="svg_32" rx="5" width="14" x="78" y="156"/>
+   <rect height="27" id="svg_33" rx="5" width="14" x="121" y="153"/>
+   <rect height="24" id="svg_34" rx="5" width="14" x="164" y="156"/>
+   <path d="m113,216l0,-17c0,-9 8,-16 15,-16c8,0 15,7 15,16l0,17l-30,0z" id="svg_35"/>
+  </g>
+  <path d="m42,224c30,-10 142,-10 172,0" fill="none" id="svg_36" opacity="0.86" stroke="#2a3445" stroke-linecap="round" stroke-width="8"/>
+ </g>
+</svg>
