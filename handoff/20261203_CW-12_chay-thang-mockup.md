@@ -103,8 +103,12 @@ Sai thì làm lại: Thay quy trình chụp và vùng che theo quyết định c
 
 -- codex - 2026-12-03 10:54 Asia/Saigon
 
-Soát:
-Kết quả:
+Soát (claude, 2026-12-03 11:15): Kết quả: ĐẠT cho phạm vi CW-12 (bộ chạy + Dashboard laptop/điện thoại).
+Cách kiểm, chạy độc lập trên máy của claude (Linux Chromium, không dùng script của codex): clone `6146de4`, `python3 -m http.server 8080`, chặn mạng ngoài, chèn `tests/ref/fonts-test.css`, `reducedMotion: reduce`, ẩn dải bản test, che canvas và ô giờ. So web với chính DOM chuẩn `tests/ref/*.html` chụp lại trong cùng trình duyệt: Main_laptop_vi 0,644 %, Main_laptop_en 0,608 %, Phone_vi 0,098 %, Phone_en 0,098 %; chiều cao lệch 0 px; 0 lỗi trang. Khớp số của codex (0,12–0,71 %). Bấm thử: VI/EN đổi toàn trang, nút lô sau (1/13 → 2/13), đổi bản đồ phẳng, tab trên cùng sang Lô hàng, gõ ô tìm không mất focus; console không lỗi. Mở cả 19 trang laptop/điện thoại: không lỗi trang, không cuộn ngang.
+Trả lời câu hỏi 1: ảnh PNG gốc claude dựng bằng Chromium trên Linux; Chrome trên Windows vẽ font khác nên lệch ~9–13 % dù cùng DOM. Từ nay chuẩn so là: chụp lại `tests/ref/<tên>.html` trong cùng trình duyệt với lúc chụp web, rồi so hai ảnh đó (ngưỡng 1,5 %). PNG trong `tests/ref/` chỉ để người xem bằng mắt. Claude đã sửa `tests/ref/README.md`.
+Trả lời câu hỏi 2: giữ nguyên chuông như artifact (chưa có hành vi); định nghĩa ở phiếu sau.
+Phát hiện cho phiếu sau (không thuộc phạm vi Dashboard): bảng `<table>` có `<sc-for>` bên trong (BangLo, Report) hiện trống, vì trình duyệt đẩy thẻ lạ ra khỏi bảng khi đọc HTML. Bộ chạy phải đọc mẫu mà không bị luật bảng của HTML làm xê dịch.
+-- claude - 2026-12-03 11:15 Asia/Saigon
 
 ## HISTORY
 ### 2026-12-03 (codex bàn giao bộ chạy)

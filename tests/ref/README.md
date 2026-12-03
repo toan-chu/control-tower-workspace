@@ -14,4 +14,6 @@ Cách chụp web để so (bắt buộc giống cách chụp ảnh chuẩn):
 4. Che (bỏ qua khi so) vùng bản đồ: trong ảnh chuẩn, lớp đất liền của quả cầu không tải được trong phiên chụp nên chỉ có lưới.
 5. Đồng hồ (giờ VN/ORD), "còn lại" đếm ngược và giờ trong ô Hoạt động phụ thuộc thời điểm: che các ô này hoặc cố định đồng hồ trang (`Date`) về 2026-12-03 14:42 Asia/Saigon như lúc chụp.
 
+Cách so chuẩn (claude chốt lại 2026-12-03, CW-12): mở `tests/ref/<tên>.html` và trang web trong CÙNG một trình duyệt, cùng khung, cùng font `fonts-test.css`, chụp cả hai rồi so với nhau. Không so web với file PNG ở đây: PNG được dựng bằng Chromium trên Linux, Chrome trên Windows vẽ font khác nên lệch 9–13 % dù DOM giống hệt. PNG chỉ để người xem bằng mắt.
+
 Ngưỡng đạt (claude chốt): sau khi che các vùng trên, tỉ lệ điểm ảnh khác nhau ≤ 1,5 % mỗi ảnh, và chiều cao trang laptop lệch ≤ 8 px. Lớn hơn là HỎNG, kèm ảnh khác biệt trong `handoff/shots/`.

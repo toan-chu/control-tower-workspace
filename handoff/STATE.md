@@ -1,6 +1,7 @@
 Cập nhật: 2026-12-03 Asia/Saigon - bởi claude
 
 ## Việc đang mở
+CW-13 - người làm codex (trợ lý), claude chịu trách nhiệm - đang-làm - vòng 1/2: cả 19 trang chạy giống artifact, sửa lỗi bảng, hướng dẫn test cho team.
 CW-12 - người làm codex (trợ lý), claude chịu trách nhiệm toàn bộ - chờ-soát - vòng 1/2: bộ chạy đọc thẳng file mockup ui/*.dc.html + Dashboard laptop/điện thoại. Chức năng 12/12 đạt; so PNG gốc vượt ngưỡng 1,5%, đã ghi đối chứng và câu hỏi trong AUDIT.
 
 ## Hôm qua
