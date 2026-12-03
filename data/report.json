@@ -1,0 +1,102 @@
+{
+ "weeks": [
+  {
+   "id": "W47",
+   "scale": 0.85
+  },
+  {
+   "id": "W48",
+   "scale": 0.95
+  },
+  {
+   "id": "W49",
+   "scale": 1
+  }
+ ],
+ "byCx": [
+  {
+   "cx": "Nancy",
+   "processing": 12,
+   "almost": 3,
+   "done": 18,
+   "noNext": 6
+  },
+  {
+   "cx": "Julia",
+   "processing": 10,
+   "almost": 4,
+   "done": 15,
+   "noNext": 5
+  },
+  {
+   "cx": "Leah",
+   "processing": 11,
+   "almost": 2,
+   "done": 12,
+   "noNext": 7
+  },
+  {
+   "cx": "Aliva",
+   "processing": 9,
+   "almost": 2,
+   "done": 9,
+   "noNext": 4
+  },
+  {
+   "cx": "Bilbo",
+   "processing": 4,
+   "almost": 1,
+   "done": 6,
+   "noNext": 3
+  },
+  {
+   "cx": "Ethan",
+   "processing": 3,
+   "almost": 0,
+   "done": 4,
+   "noNext": 5
+  }
+ ],
+ "byProduct": {
+  "obc": {
+   "processing": 11,
+   "almost": 0,
+   "done": 1
+  },
+  "af": {
+   "processing": 22,
+   "almost": 4,
+   "done": 7
+  },
+  "tran": {
+   "processing": 4,
+   "almost": 0,
+   "done": 1
+  },
+  "rail": {
+   "processing": 0,
+   "almost": 0,
+   "done": 3
+  },
+  "sea": {
+   "processing": 4,
+   "almost": 1,
+   "done": 11
+  },
+  "pet": {
+   "processing": 2,
+   "almost": 0,
+   "done": 5
+  },
+  "imp": {
+   "processing": 11,
+   "almost": 4,
+   "done": 14
+  },
+  "oth": {
+   "processing": 10,
+   "almost": 3,
+   "done": 7
+  }
+ }
+}

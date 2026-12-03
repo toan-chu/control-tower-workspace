@@ -1,0 +1,22 @@
+[
+ {
+  "id": "Q-2612-021",
+  "prod": "af",
+  "cust": "VECTOR AERO",
+  "route": "HAN→SIN",
+  "cur": "Đã gửi 3,960 USD lúc 13:20",
+  "next": "Nhắc khách nếu 15:20 chưa trả lời",
+  "pic": "Ethan",
+  "waiting": "chờ 1 giờ 20"
+ },
+ {
+  "id": "Q-2612-019",
+  "prod": "sea",
+  "cust": "DELTA HOME",
+  "route": "HPH→PEN",
+  "cur": "Đã gửi cước tháng 12",
+  "next": "Khách xác nhận ETD 08/12",
+  "pic": "Aliva",
+  "waiting": "chờ 1 ngày"
+ }
+]

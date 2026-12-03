@@ -1,0 +1,156 @@
+{
+ "roles": [
+  "cx",
+  "pricing",
+  "sales",
+  "manager",
+  "admin"
+ ],
+ "users": [
+  {
+   "name": "Nancy",
+   "email": "nancy@example.com",
+   "role": "cx",
+   "lastSeen": "5 phút",
+   "active": true
+  },
+  {
+   "name": "Ethan",
+   "email": "ethan@example.com",
+   "role": "cx",
+   "lastSeen": "1 giờ",
+   "active": true
+  },
+  {
+   "name": "Leah",
+   "email": "leah@example.com",
+   "role": "cx",
+   "lastSeen": "hôm nay",
+   "active": true
+  },
+  {
+   "name": "Bilbo",
+   "email": "bilbo@example.com",
+   "role": "cx",
+   "lastSeen": "hôm nay",
+   "active": true
+  },
+  {
+   "name": "Julia",
+   "email": "julia@example.com",
+   "role": "cx",
+   "lastSeen": "hôm qua",
+   "active": true
+  },
+  {
+   "name": "Aliva",
+   "email": "aliva@example.com",
+   "role": "cx",
+   "lastSeen": "hôm qua",
+   "active": true
+  },
+  {
+   "name": "Margaret",
+   "email": "margaret@example.com",
+   "role": "sales",
+   "lastSeen": "2 ngày",
+   "active": true
+  },
+  {
+   "name": "Monica",
+   "email": "monica@example.com",
+   "role": "manager",
+   "lastSeen": "hôm nay",
+   "active": true
+  },
+  {
+   "name": "Ryan",
+   "email": "ryan@example.com",
+   "role": "admin",
+   "lastSeen": "vừa xong",
+   "active": true
+  }
+ ],
+ "permissions": [
+  {
+   "key": "view_all_shipments",
+   "grant": {
+    "cx": true,
+    "pricing": true,
+    "sales": true,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "edit_shipments_tick_milestones",
+   "grant": {
+    "cx": true,
+    "pricing": false,
+    "sales": false,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "create_requests_quotes",
+   "grant": {
+    "cx": true,
+    "pricing": true,
+    "sales": true,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "edit_price_formula",
+   "grant": {
+    "cx": false,
+    "pricing": true,
+    "sales": false,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "log_cases",
+   "grant": {
+    "cx": true,
+    "pricing": true,
+    "sales": true,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "approve_cases_edit_templates",
+   "grant": {
+    "cx": false,
+    "pricing": false,
+    "sales": false,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "view_reports",
+   "grant": {
+    "cx": false,
+    "pricing": true,
+    "sales": false,
+    "manager": true,
+    "admin": true
+   }
+  },
+  {
+   "key": "manage_users",
+   "grant": {
+    "cx": false,
+    "pricing": false,
+    "sales": false,
+    "manager": false,
+    "admin": true
+   }
+  }
+ ]
+}

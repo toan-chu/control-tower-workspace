@@ -1,0 +1,68 @@
+{
+ "tags": {
+  "luong-do": "luồng-đỏ",
+  "transit-ngan": "transit-ngắn",
+  "pin-lithium": "pin-lithium",
+  "gio-giao": "giờ-giao",
+  "telex": "telex",
+  "giay-kiem-dich": "giấy-kiểm-dịch",
+  "giao-dien": "giao-diện"
+ },
+ "items": [
+  {
+   "kind": 2,
+   "screen": 1,
+   "text": "Lô Biển chưa có telex release lúc ETA−3, khách gọi hỏi.",
+   "who": "Aliva · 02/12 10:05",
+   "tags": [
+    "telex"
+   ]
+  },
+  {
+   "kind": 2,
+   "screen": 2,
+   "text": "Transit NRT chỉ 2 tiếng, suýt lỡ chuyến nối.",
+   "who": "Nancy · 01/12 15:04",
+   "tags": [
+    "transit-ngan"
+   ]
+  },
+  {
+   "kind": 0,
+   "screen": 2,
+   "text": "Cảnh báo luồng đỏ phải bấm Đã đọc: rất ổn.",
+   "who": "Nancy · 01/12 15:10",
+   "tags": [
+    "luong-do"
+   ]
+  },
+  {
+   "kind": 2,
+   "screen": 3,
+   "text": "Khách hỏi pin lithium trong hành lý, chưa có hướng dẫn.",
+   "who": "Ethan · 01/12 15:12",
+   "tags": [
+    "pin-lithium"
+   ]
+  },
+  {
+   "kind": 2,
+   "screen": 3,
+   "text": "Hiện rõ hơn lý do chuyến bị loại.",
+   "who": "Leah · 01/12 15:20",
+   "tags": [
+    "transit-ngan",
+    "giao-dien"
+   ]
+  },
+  {
+   "kind": 1,
+   "screen": 1,
+   "text": "Cột Khách chiếm chỗ, đã có trong chi tiết.",
+   "who": "Ethan · 30/11 16:12",
+   "tags": [
+    "giao-dien"
+   ]
+  }
+ ]
+}

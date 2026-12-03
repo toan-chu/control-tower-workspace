@@ -1,0 +1,193 @@
+{
+ "_note": "Tên khoản mục là nội dung của Pricing, không dịch; tiêu đề nhóm và ô cài đặt là chữ hệ thống (labelKey).",
+ "fxKey": "B6",
+ "outputCell": "F20",
+ "rows": [
+  {
+   "kind": "head",
+   "a": "ĐẦU VÀO TỪ LÔ",
+   "labelKey": "shipment_input"
+  },
+  {
+   "kind": "lot",
+   "a": "Tuyến",
+   "b": "HAN → SIN"
+  },
+  {
+   "kind": "lot",
+   "a": "Trọng lượng (kg) · số kiện",
+   "b": "386 · 22"
+  },
+  {
+   "kind": "lot",
+   "a": "Chuyến bay",
+   "b": "SQ191 04/11"
+  },
+  {
+   "kind": "head",
+   "a": "CÀI ĐẶT",
+   "labelKey": "settings"
+  },
+  {
+   "kind": "set",
+   "a": "Tỷ giá VND / USD",
+   "b": 25500,
+   "key": "B6",
+   "labelKey": "fx_vnd_per_usd"
+  },
+  {
+   "kind": "set",
+   "a": "Hệ số VAT, phí",
+   "b": 1.08,
+   "key": "B7",
+   "labelKey": "vat_fee_factor"
+  },
+  {
+   "kind": "head",
+   "a": "KHOẢN MỤC",
+   "labelKey": "line_items"
+  },
+  {
+   "kind": "line",
+   "a": "Vé điều flyer SGN → HAN",
+   "b": 0,
+   "c": "VND",
+   "d": 1,
+   "e": 1,
+   "g": ""
+  },
+  {
+   "kind": "line",
+   "a": "Vé máy bay",
+   "b": 9000000,
+   "c": "VND",
+   "d": 3,
+   "e": 1,
+   "g": "Tiền vé"
+  },
+  {
+   "kind": "line",
+   "a": "Vé chiều về",
+   "b": 6500000,
+   "c": "VND",
+   "d": 3,
+   "e": 1.08,
+   "g": "Tiền vé"
+  },
+  {
+   "kind": "line",
+   "a": "Ngày công flyer",
+   "b": 200,
+   "c": "USD",
+   "d": 3,
+   "e": 1.25,
+   "g": "Phí flyer"
+  },
+  {
+   "kind": "line",
+   "a": "Khách sạn + taxi",
+   "b": 100,
+   "c": "USD",
+   "d": 3,
+   "e": 1.2,
+   "g": "Phí flyer"
+  },
+  {
+   "kind": "line",
+   "a": "Last mile",
+   "b": 1800000,
+   "c": "VND",
+   "d": 0,
+   "e": 1,
+   "g": ""
+  },
+  {
+   "kind": "line",
+   "a": "Trucking",
+   "b": 180,
+   "c": "USD",
+   "d": 1,
+   "e": 1,
+   "g": ""
+  },
+  {
+   "kind": "line",
+   "a": "Hải quan",
+   "b": 70,
+   "c": "USD",
+   "d": 1,
+   "e": 1,
+   "g": ""
+  },
+  {
+   "kind": "line",
+   "a": "Cuối tuần + ngoài giờ",
+   "b": 150,
+   "c": "USD",
+   "d": 1,
+   "e": 1,
+   "g": ""
+  },
+  {
+   "kind": "line",
+   "a": "Excess hành lý",
+   "b": 18000000,
+   "c": "VND",
+   "d": 1,
+   "e": 1.08,
+   "g": "Excess"
+  },
+  {
+   "kind": "line",
+   "a": "Lợi nhuận",
+   "b": 300,
+   "c": "USD",
+   "d": 1,
+   "e": 1,
+   "g": "Lợi nhuận"
+  },
+  {
+   "kind": "out",
+   "a": "GIÁ BÁO KHÁCH",
+   "labelKey": "price_to_customer"
+  }
+ ],
+ "history": [
+  {
+   "v": "v7",
+   "when": "02/12 10:20",
+   "who": "Pricing Manager",
+   "what": "Đổi hệ số OBC cuối tuần 1.25 → 1.2"
+  },
+  {
+   "v": "v6",
+   "when": "28/11 16:05",
+   "who": "Pricing Manager",
+   "what": "Thêm dòng phí xe sân bay"
+  },
+  {
+   "v": "v5",
+   "when": "25/11 09:12",
+   "who": "Ryan",
+   "what": "Tỷ giá 25,400 → 25,500"
+  },
+  {
+   "v": "v4",
+   "when": "20/11 14:30",
+   "who": "Pricing Manager",
+   "what": "Lợi nhuận cố định 250 → 300"
+  },
+  {
+   "v": "v3",
+   "when": "14/11 11:00",
+   "who": "Ryan",
+   "what": "Nhập bảng giá từ Excel Guideline-OBC"
+  },
+  {
+   "v": "v2",
+   "when": "10/11 17:45",
+   "who": "Ryan",
+   "what": "Gán F20 làm tổng giá cho web"
+  }
+ ]
+}
