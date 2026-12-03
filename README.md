@@ -1,83 +1,122 @@
-# Control Tower Workspace
+# 🛰️ Control Tower Workspace
 
 **English** · [Tiếng Việt](README.vi.md)
 
-A shipment coordination web app for Trustana's logistics CX team. This is currently a **UI test build**: every shipment, rate, document and display name is public sample data. There is no sign-in, no SharePoint connection, and it is not used for real shipments yet.
+A shipment coordination workspace for Trustana's logistics CX team.
 
-## Open the app
+> 🧪 **Test build.** Every shipment, rate, document and name is sample data. No sign-in, no SharePoint, not used for real shipments yet.
 
-- Online: <https://toan-chu.github.io/control-tower-workspace/>
-- Locally: from the repo root run `python -m http.server 8080`, then open `http://localhost:8080/`. There is no build step.
-- Guide for the test team (Vietnamese): [docs/HUONG-DAN-TEST.md](docs/HUONG-DAN-TEST.md).
+- [👤 Part 1 — For users](#-part-1--for-users)
+- [🛠️ Part 2 — For developers](#️-part-2--for-developers)
 
-## Page addresses
+---
 
-Opening the app without an address shows the Dashboard on a laptop and the phone layout on a phone. Old addresses such as `#/GopY` still open and are rewritten to the new ones.
+## 👤 Part 1 — For users
 
-| Page | Laptop | Phone |
-|---|---|---|
-| Dashboard | `#/dashboard` | `#/m` |
-| Shipments | `#/shipments` | `#/m/shipments` |
-| Shipment detail | `#/shipment` | `#/m/shipment` |
-| New request | `#/new-request` | `#/m/new-request` |
-| Follow-up | `#/follow-up` | `#/m/follow-up` |
-| Contacts | `#/contacts` | `#/m/contacts` |
-| Cases | `#/cases` | `#/m/cases` |
-| Admin | `#/admin` | `#/m/admin` |
-| Price sheet | `#/price-sheet` | `#/m/price-sheet` |
-| Feedback | `#/feedback` | — |
+### 🌐 Open the app
 
-The **Test build – sample data** band at the bottom has **Reset sample data** (clears changes saved on that device) and **Export feedback** (downloads a JSON file with the feedback, to send back to Ryan). Business actions only illustrate the workflow; the WIN box and the "SharePoint" labels do not create real shipments or folders.
+👉 **<https://toan-chu.github.io/control-tower-workspace/>**
 
-## How it works
+Works in Chrome or Edge, on a laptop or a phone. A laptop opens the Dashboard; a phone opens the phone layout.
 
-The UI is designed and approved in Claude Design (an artifact). The web app runs **those design files themselves**; nobody redraws them in code, so the app always matches the approved design.
+### 🧭 Pages
+
+| | Page | What it is for | Laptop | Phone |
+|---|---|---|---|---|
+| 📊 | Dashboard | Today at a glance: shipments, due soon, map | `#/dashboard` | `#/m` |
+| 📦 | Shipments | All shipments, filters | `#/shipments` | `#/m/shipments` |
+| 🔎 | Shipment detail | Milestones, documents, lessons for one shipment | `#/shipment` | `#/m/shipment` |
+| ➕ | New request | Create a request, quote, WIN check | `#/new-request` | `#/m/new-request` |
+| 📌 | Follow-up | Board of open jobs, drag and drop, Undo | `#/follow-up` | `#/m/follow-up` |
+| 📇 | Contacts | Carriers, agents, files | `#/contacts` | `#/m/contacts` |
+| 📚 | Cases | Lessons learned from past shipments | `#/cases` | `#/m/cases` |
+| ⚙️ | Admin | Milestone templates, users | `#/admin` | `#/m/admin` |
+| 🧮 | Price sheet | OBC price calculation | `#/price-sheet` | `#/m/price-sheet` |
+| 💬 | Feedback | Send comments about the app | `#/feedback` | — |
+
+### ✨ Tips
+
+- 🌏 **VI / EN** in the header switches language; the choice stays when you change pages.
+- ❓ Turn on **?** and hover over any block to read what it does.
+- ↩️ On Follow-up, a card moved by mistake can be dragged back or undone.
+
+### 💬 Send feedback
+
+1. Write your comments on the **Feedback** page (they are saved in your browser).
+2. Click **Export feedback** in the band at the bottom of the page.
+3. Send the downloaded file to Ryan.
+
+**Reset sample data** clears everything you changed on that device.
+
+---
+
+## 🛠️ Part 2 — For developers
+
+### 🧩 How it works
 
 ```
-Claude Design (artifact)  ──copied as-is──►  ui/*.dc.html  ──►  runtime/ reads and draws  ──►  browser
-   review and comments                         design files       (small reader + Preact)
+Claude Design (artifact)  ──copy as-is──►  ui/*.dc.html  ──►  runtime/  ──►  HTML in the browser
+   design, review, comments                  design files       reader         (drawn at run time)
+                                           ╰───────────── all inside this repo ─────────────╯
 ```
 
-How a UI change is made:
-1. Ryan comments on the artifact.
-2. Claude fixes the artifact; Ryan reviews and approves.
-3. Claude copies the files into `ui/`, runs the tests and compares screenshots with the artifact (threshold ≤ 1.5 %), and only then publishes to the web.
+The UI is designed and approved in Claude Design. Each page is saved as a `.dc.html` file and copied unchanged into `ui/`. A small reader in `runtime/` (~200 lines, plus Preact) reads those files in the browser and draws the page. Nobody re-types the design into code, so the app always matches what was approved.
 
-Why this approach: in ticket CW-09 the UI was rewritten by hand from the mockup and ended up far from the approved design. Running the design files directly removes the rewrite step, so there is nothing left to drift.
+A `.dc.html` file is HTML with a few extra tags. A browser cannot show it on its own (you would see `{{...}}`); the reader fills it in:
 
-Speed (measured in Chrome on a network with 150 ms latency): the first page appears after about 1 second; the app then loads the other pages in the background while idle, so switching pages takes under 0.1 second. Each page file is 50–80 KB, and GitHub Pages compresses it to about a third when sending.
+```html
+<x-dc>
+  <sc-for list="{{rows}}" as="r">          <!-- repeat -->
+    <tr><td>{{r.job}}</td></tr>            <!-- fill in a value -->
+  </sc-for>
+  <sc-if value="{{open}}">…</sc-if>        <!-- show or hide -->
+  <dc-import name="Header"></dc-import>    <!-- reuse another file -->
+</x-dc>
+<script data-dc-script>
+  class Component extends DCLogic { renderVals(){ return {rows:…, open:…}; } }
+</script>
+```
 
-Limits, and how we keep it maintainable:
-- **The file format belongs to Claude Design.** If Claude Design later changes how it writes files, the files already in `ui/` keep working, because the reader and the files live in this repo and do not depend on Claude Design at run time. Only newly copied files might need a reader update, and the tests and screenshot comparison fail immediately when that happens.
-- **Some logic lives inside the design files.** Business rules are being moved into `logic/` and `data/` (with tests) so the design files hold only the UI.
-- **Size.** Each page file repeats the shared CSS and carries sample data. Before connecting SharePoint we will share the common CSS, move the data out, and add size and load-time checks to the test suite.
+**Why not hand-written HTML?** We tried (ticket CW-09): rewriting 27 designed screens by hand lost hundreds of small details (spacing, motion, states) and drifted far from the design. Running the design files directly removes that step.
 
-## Folders
+### 📁 Folders
 
 | Folder | Contents |
 |---|---|
-| `ui/` | One `.dc.html` file per page, copied as-is from the artifact (file names match the artifact). Do not edit here. |
-| `runtime/` | The reader: `main.js` reads and draws pages, `routes.js` maps addresses to pages, `store.js` keeps test-build changes in the browser, plus base CSS and fonts. |
-| `vendor/` | Preact 10.27.2 (MIT) and htm 3.1.1 (Apache-2.0), stored locally, about 13 KB. Nothing is loaded from external sites. |
-| `logic/` | Business rules written separately from the UI (lessons, milestone templates, follow-up, contacts, price sheet, feedback) and VI/EN text. |
-| `data/` | Initial sample data. No customer data. |
-| `assets/` | Montserrat and Quicksand fonts and map data. |
-| `tests/` | Test suite; `tests/ref/` holds reference captures from the artifact. Generated screenshots go to `tests/output/` (not committed). |
-| `docs/` | User guides. |
-| `handoff/` | Work tickets and the working rules between Claude and Codex. |
+| `ui/` | One `.dc.html` per page, copied from the artifact; names match the artifact. Change them in Claude Design, not here. |
+| `runtime/` | `main.js` reader, `routes.js` address → page table, `store.js` test-build storage in the browser, base CSS and fonts. |
+| `vendor/` | Preact 10.27.2 (MIT) and htm 3.1.1 (Apache-2.0), stored locally (~13 KB). |
+| `logic/` | Business rules separated from the UI, with tests, and VI/EN text. |
+| `data/` | Sample data. No customer data. |
+| `assets/` | Fonts and map data. |
+| `tests/` | Tests. `tests/ref/` = reference captures from the artifact; `tests/output/` = generated screenshots (not committed). |
+| `handoff/` | Tickets and working rules between Claude and Codex; `handoff/MAP.md` is the code map. |
 
-Rules: do not touch `AOG_` lists; never commit customer data, tokens, `.local/` or Excel files. The old Graph version is kept at tag `cw08-graph-baseline`. Microsoft sign-in and SharePoint come after the team approves the UI.
-
-## Tests
-
-With the server running on port 8080:
+### ▶️ Run and test
 
 ```text
+python -m http.server 8080              # then open http://localhost:8080/
 node --test tests/runtime.test.mjs      # reader, addresses, all 27 page files
 node --test tests/logic.test.mjs        # business rules
-node tests/e2e/interactions.mjs         # 17 groups of click-through checks
-node tests/e2e/capture.mjs              # capture the app and the references
-python tests/compare.py                 # compare screenshots, threshold ≤ 1.5 %
+node tests/e2e/interactions.mjs         # 17 click-through checks
+node tests/e2e/capture.mjs              # capture app + references
+python tests/compare.py                 # screenshot diff, must be ≤ 1.5 % per page
 ```
 
-How screenshots are compared and the threshold: see [tests/ref/README.md](tests/ref/README.md).
+Changing the UI: comment on the artifact → fix in Claude Design → copy files into `ui/` → all tests and the screenshot diff pass → push. To add a page, add one line to `runtime/routes.js`. Old addresses (`#/GopY`) still work and are rewritten.
+
+### 📈 Speed and capacity
+
+- First page about 1 s on a 150 ms-latency network; other pages load in the background, so switching takes under 0.1 s.
+- The site is static files on GitHub Pages; each visitor's browser does the work, so 10–15 internal users is far below the limits ([GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits): 1 GB site, 100 GB/month soft bandwidth; one full visit is about 1 MB).
+
+### 🔒 Long-term risks
+
+- **Claude Design changes its file format.** Nothing breaks: the files and the reader in this repo are fixed versions and do not call Claude Design at run time. Only newly copied files might use new syntax; the tests fail at copy time and the reader is updated (usually a small change).
+- **Logic inside design files.** Being moved to `logic/` and `data/` with tests.
+- **Size.** Shared CSS and sample data are repeated per page; to be split out before SharePoint.
+- **Public repo.** The code is public by design: no secrets, no customer data, no tokens are ever committed. Real data will sit behind Microsoft sign-in.
+
+### 🤝 Continuing the work
+
+Anyone who knows HTML and JavaScript can maintain this: `ui/` files are readable HTML, the reader is short (about 200 lines), and Preact is a common library. Without Claude Design access, a developer can edit `ui/` directly; the only cost is that the artifact is no longer the source of truth for that page. Rules: never touch `AOG_` lists; never commit customer data, tokens, `.local/` or Excel files. The old Graph version is kept at tag `cw08-graph-baseline`.
