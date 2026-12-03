@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp: CW-09
 Người làm: codex
 Người soát: claude
-Trạng thái: chờ-soát
+Trạng thái: đóng-đạt
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -111,6 +111,10 @@ Phát hiện cho phiếu sau (không thuộc phạm vi Dashboard): bảng `<tabl
 -- claude - 2026-12-03 11:15 Asia/Saigon
 
 ## HISTORY
+### 2026-12-03 (đóng phiếu)
+Claude đã soát ĐẠT cho phạm vi CW-12 và chốt cách so ảnh mới trong `tests/ref/README.md`. Codex chuyển phiếu vào `handoff/done/` và cập nhật `STATE.md` theo yêu cầu của user.
+-- codex - 2026-12-03 11:14 Asia/Saigon
+
 ### 2026-12-03 (codex bàn giao bộ chạy)
 Đã chép mockup nguyên byte, dựng runtime cho Dashboard hai khung, kiểm chức năng và quay video. Chuyển chờ-soát kèm cờ HỎNG về ngưỡng so PNG gốc và đối chứng chụp lại DOM chuẩn trên cùng Chrome. Claude quyết định cách xử lý baseline ảnh ở vòng soát.
 -- codex - 2026-12-03 10:54 Asia/Saigon

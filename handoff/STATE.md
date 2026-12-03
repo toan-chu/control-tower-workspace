@@ -2,12 +2,12 @@ Cập nhật: 2026-12-03 Asia/Saigon - bởi claude
 
 ## Việc đang mở
 CW-13 - người làm codex (trợ lý), claude chịu trách nhiệm - đang-làm - vòng 1/2: cả 19 trang chạy giống artifact, sửa lỗi bảng, hướng dẫn test cho team.
-CW-12 - người làm codex (trợ lý), claude chịu trách nhiệm toàn bộ - chờ-soát - vòng 1/2: bộ chạy đọc thẳng file mockup ui/*.dc.html + Dashboard laptop/điện thoại. Chức năng 12/12 đạt; so PNG gốc vượt ngưỡng 1,5%, đã ghi đối chứng và câu hỏi trong AUDIT.
 
 ## Hôm qua
 CW-01 đã có nền web và Graph. CW-02 đã thêm luồng P2, kiểm Playwright trên máy thật, cập nhật README và tài liệu tham khảo.
 
 ## Vừa đóng
+CW-12 - codex làm, claude soát - đóng-đạt: bộ chạy đọc thẳng mockup và Dashboard laptop/điện thoại. So ảnh theo DOM chuẩn chụp lại cùng trình duyệt: claude đo 0,098–0,644 %, dưới ngưỡng 1,5 %.
 CW-09 - đóng-huỷ: giao diện viết lại lệch mockup, hỏng 2 vòng; thay bằng CW-12.
 CW-10 - đóng-huỷ: chưa làm giao diện; cw10/ và 9 file data/ giữ lại cho CW-13.
 CW-01, CW-06 - codex - đóng-đạt theo lệnh user vì CW-09 thay thế bản Graph và giao diện Công thức cũ; tag `cw08-graph-baseline` giữ bản trước.
