@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lô hàng điện thoại</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; width: 390px; height: 844px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
+<!--LOADER-->
+  <header style="padding: 12px 14px 10px; background: var(--sf,#fff); border-bottom: 1px solid var(--ln,#e8e1f2)">
+    <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 22px; margin-right: auto">{{t.title}} <span class="muted" style="font-size: 14px">{{shown}}</span></h1><button type="button" onClick="{{onDark}}" class="btn s" aria-label="{{dkLabel}}" title="{{dkLabel}}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dkIcon}}"/></svg></button><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button></div>
+    <label for="pq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{t.search}}</label>
+    <input id="pq" class="inp" value="{{q}}" onInput="{{onQ}}" placeholder="{{t.searchPh}}" style="width: 100%; margin-top: 10px">
+    <div style="display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; padding-bottom: 2px">
+      <sc-for list="{{prods}}" as="p" hint-placeholder-count="9"><button type="button" aria-pressed="{{p.selStr}}" onClick="{{p.pick}}" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{p.line}}; background: {{p.bg}}; color: {{p.ink}}; font: 600 13px Montserrat, sans-serif; transition: all .2s">{{p.label}} {{p.n}}</button></sc-for>
+    </div>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <div class="card rise" style="position: relative; z-index: {{r.z}}; border-color: {{r.line}}">
+        <a href="PChiTiet.dc.html" style="display: block; text-decoration: none; color: inherit; padding: 12px 60px 12px 14px">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><b style="color: var(--br,#4d148c)">{{r.job}}</b><span class="chip" style="font-size: 11px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{r.prod}}</span><span class="chip" style="font-size: 11px; background: {{r.sBg}}; color: {{r.sInk}}">{{r.status}}</span></div>
+          <div style="margin-top: 4px; font-weight: 600">{{r.cust}} <span class="muted" style="font-weight: 500">· {{r.route}}</span></div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span style="flex: 1; font-size: 12px; color: {{r.nInk}}">{{r.next}}</span><span class="chip {{r.cls}}" style="background: {{r.dBg}}; color: {{r.dInk}}">{{r.left}}</span></div>
+        </a>
+        <div style="position: absolute; top: 8px; right: 8px"><dc-import name="ActionMenu" code="{{r.job}}" lang="{{lang}}" open="{{ false }}" hint-size="44px,44px"></dc-import></div>
+      </div>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="muted" style="text-align: center; padding: 20px">{{t.empty}}</div></sc-if>
+  </main>
+  <dc-import name="PhoneNav" active="Bảng lô" lang="{{lang}}" hint-size="390px,76px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),prod:'all',q:''};}
+/*@MIX*/
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({title:'Lô hàng',search:'Tìm',searchPh:'Số JOB, khách, tuyến…',all:'Tất cả',missing:'Chưa có việc kế tiếp',empty:'Không có lô khớp.'},{title:'Shipments',search:'Search',searchPh:'JOB, customer, route…',all:'All',missing:'No next action',empty:'No matching shipments.'});
+    const chip={red:['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)'],amber:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],green:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],purple:['var(--sel,#efe6fb)','var(--br,#4d148c)'],gray:['var(--tr,#f0eaf8)','var(--mut,#5d5470)']};
+    const keys=['all',...Object.keys(PROD)];
+    const prods=keys.map(k=>{const on=k===this.state.prod;return{label:k==='all'?T.all:PROD[k][en],n:k==='all'?SHIP.length:SHIP.filter(s=>s.prod===k).length,selStr:on?'true':'false',bg:on?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:on?'#fff':'var(--br,#4d148c)',line:on?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',pick:()=>this.setState({prod:k})};});
+    const q=this.state.q.trim().toLowerCase();
+    const list=SHIP.filter(s=>(this.state.prod==='all'||s.prod===this.state.prod)&&(!q||[s.job,s.cust,s.route.join(' ')].join(' ').toLowerCase().includes(q)));
+    const rows=list.map((s,i)=>{const st=STAT[s.st];const m=!s.nextVi&&s.st!=='dn';const d=chip[s.st==='dn'?'gray':s.tone==='gray'?'red':s.tone];
+      return{job:s.job,prod:PROD[s.prod][en],status:st[en],sBg:chip[st[2]][0],sInk:chip[st[2]][1],cust:s.cust,route:s.route.join('→'),next:m?T.missing:(s.nextVi?s.nextVi:'—'),nInk:m?'var(--rtx,#9b1c1c)':'var(--mut,#5d5470)',left:m?'!':(en?s.leftEn:s.leftVi),dBg:d[0],dInk:d[1],cls:s.tone==='red'&&s.st!=='dn'?'hot':'',line:m?'var(--rln,#f3b4b4)':'var(--ln,#e8e1f2)',z:40-i};});
+    return {...B,t:T,prods,rows,shown:rows.length,empty:rows.length===0,q:this.state.q,onQ:(e)=>this.setState({q:e.target.value}),otherLang:en?'VI':'EN',flipLang:()=>this.setLang(en?'vi':'en')};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chi tiết lô</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1800px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="lots" lang="{{lang}}" on-lang="{{onLang}}" clock="ORD 01:42" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <div class="rise" style="grid-column: span 12; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <a href="BangLo.dc.html" style="color: var(--br,#4d148c); font-weight: 600; text-decoration: none">← {{t.back}}</a>
+      <h1 style="font-size: 30px">EXHANA26120004</h1>
+      <span class="chip" style="background: var(--abg,#fdecd8); color: var(--atx,#a94308)">OBC</span>
+      <span class="chip" style="background: var(--sel,#efe6fb); color: var(--br,#4d148c)">{{t.processing}}</span>
+      <span class="muted" style="font-size: 13px">WO NORTHWIND_2612_01</span>
+      <span class="muted" style="margin-left: auto; font-size: 14px">HAN → NRT → ORD · NORTHWIND · {{t.pieces}} · CX Nancy · Sales Margaret</span>
+      <dc-import name="ActionMenu" code="EXHANA26120004" lang="{{lang}}" open="{{ false }}" hint-size="44px,44px"></dc-import>
+    </div>
+
+    <section data-ex="{{ex.c_stages}}" class="card rise d1" style="grid-column: span 12; padding: 18px 24px; display: flex">
+      <sc-for list="{{stages}}" as="s" hint-placeholder-count="6">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center"><span style="width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: {{s.bg}}; color: {{s.ink}}; border: 2px solid {{s.line}}">{{s.mark}}</span><span style="flex: 1; height: 2px; background: {{s.bar}}"></span></div>
+          <b style="font-size: 14px">{{s.title}}</b><span class="muted" style="font-size: 12px">{{s.time}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="grid-column: span 12; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{alertOn}}" hint-placeholder-val="{{ true }}">
+        <div class="rise d2" role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: var(--rbg,#fde2e2); color: var(--rtx,#7a1414); border: 1px solid var(--rln,#f3b4b4)">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div style="flex: 1"><b>{{t.redTitle}}</b><div style="font-size: 14px; margin-top: 2px">{{t.redBody}}</div></div>
+          <button type="button" class="btn s" onClick="{{ackAlert}}" style="background: #9b1c1c; border-color: #9b1c1c; color: #fff">{{t.ack}}</button>
+        </div>
+      </sc-if>
+      <div class="tabrow" style="position: sticky; top: 0; z-index: 15; padding: 6px 0; background: var(--bg,#f6f3fb)"><div role="tablist" aria-label="{{t.tabsL}}" class="tabs"><span class="tgl" aria-hidden="true" style="width: {{tb.w}}px; transform: {{tb.glide}}"></span><sc-for list="{{tb.items}}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.onStr}}" onClick="{{b.pick}}" onKeyDown="{{b.key}}" style="width: {{tb.w}}px; color: {{b.ink}}">{{b.label}}<sc-if value="{{b.hasN}}" hint-placeholder-val="{{ false }}"><span class="tbn" style="background: {{b.nBg}}">{{b.n}}</span></sc-if></button></sc-for></div><span class="muted" style="font-size: 12px">{{t.tabHint}}</span></div>
+    </div>
+    <sc-if value="{{tb.is_ov}}" hint-placeholder-val="{{ true }}">
+    <div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+      <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_next}}" class="card rise d2" style="padding: 18px 20px; border: 2px solid #ed7d31">
+        <h2 style="font-size: 18px; margin-bottom: 10px">{{t.nextTitle}}</h2>
+        <label class="lbl" for="nx">{{t.nextLbl}}</label>
+        <input id="nx" class="inp" value="{{nextTxt}}" onInput="{{onNext}}" style="width: 100%">
+        <div style="display: flex; gap: 10px; align-items: flex-end; margin-top: 10px">
+          <div style="flex: 1"><span class="lbl">{{t.dueLbl}}</span><dc-import name="Dropdown" label="{{t.dueLbl}}" options="{{dueOpts}}" value="{{dueVal}}" on-change="{{onDue}}" width="100%" hint-size="100%,44px"></dc-import></div>
+          <button type="button" class="btn o" onClick="{{saveNext}}" disabled="{{nextEmpty}}">{{t.save}}</button>
+        </div>
+        <div style="font-size: 12px; margin-top: 8px; color: {{nextHintInk}}">{{nextHint}}</div>
+      </section>
+      <section data-ex="{{ex.c_msg}}" class="card rise d3" style="padding: 18px 20px">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px">
+          <h2 style="font-size: 18px; margin-right: auto">{{t.msg}}</h2>
+          <div class="seg" style="padding: 3px"><span class="gl" aria-hidden="true" style="top: 3px; left: 3px; width: 50px; height: 34px; transform: {{mGlide}}"></span><sc-for list="{{mLangs}}" as="l" hint-placeholder-count="2"><button type="button" onClick="{{l.pick}}" style="width: 50px; height: 34px; padding: 0; font-size: 13px; color: {{l.ink}}">{{l.label}}</button></sc-for></div>
+        </div>
+        <textarea aria-label="{{t.msg}}" style="width: 100%; min-height: 110px; padding: 12px; border-radius: 12px; border: 1px solid var(--ln,#e8e1f2); font: 500 14px/1.5 Montserrat, sans-serif; color: var(--ink,#1d1430); resize: vertical" value="{{msg}}"></textarea>
+        <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap">
+          <button type="button" class="btn p" onClick="{{copyMsg}}">Copy</button>
+          <button type="button" class="btn g" onClick="{{sendWa}}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.99 16.34a10 10 0 1 1 4.66 4.66L2 22z"/></svg>{{t.wa}}</button>
+          <button type="button" class="btn" onClick="{{sendMail}}">Email</button>
+        </div>
+        <div style="margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: {{wa.bg}}; color: {{wa.ink}}; font-size: 13px; transition: background .3s"><b>{{t.group}}</b> · {{wa.text}}</div>
+      </section>
+      </div>
+      <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_lessons}}" class="card rise d1" style="padding: 16px 18px; background: linear-gradient(180deg, var(--abg,#fffaf4), var(--sf,#fff))">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px"><span aria-hidden="true" style="font-size: 18px">💡</span><h2 style="font-size: 18px; flex: 1">{{t.lessons}}</h2><a href="Case.dc.html" style="font-size: 13px; font-weight: 600; color: var(--br,#4d148c); text-decoration: none">{{t.allLessons}} →</a></div>
+        <sc-for list="{{lessons}}" as="l" hint-placeholder-count="3">
+          <div style="padding: 10px 12px; border-radius: 12px; border: 1px solid {{l.line}}; background: {{l.bg}}; margin-top: 8px">
+            <div style="display: flex; align-items: center; gap: 8px; min-width: 0"><span class="chip" style="flex: none; font-size: 11px; background: {{l.sevBg}}; color: {{l.sevInk}}">{{l.sev}}</span><a href="Case.dc.html" class="clip" style="flex: 1; font-weight: 700; color: var(--ink,#1d1430); text-decoration: none" title="{{l.title}}">{{l.title}}</a><span class="muted" style="flex: none; font-size: 11px">{{l.id}}</span></div>
+            <div style="font-size: 13px; margin-top: 4px">{{l.avoid}}</div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px"><span class="muted" style="font-size: 11px">{{t.matchBy}}</span><sc-for list="{{l.tags}}" as="g" hint-placeholder-count="2"><span class="chip" style="font-size: 11px; padding: 2px 8px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{g}}</span></sc-for>
+              <sc-if value="{{l.needAck}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn s" onClick="{{l.ack}}" style="margin-left: auto; height: 30px; background: #9b1c1c; border-color: #9b1c1c; color: #fff">{{t.gotIt}}</button></sc-if>
+              <sc-if value="{{l.acked}}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; font-size: 11px; font-weight: 600; color: var(--gtx,#1d6b3c)">✓ {{l.ackTxt}}</span></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+      <section data-ex="{{ex.c_parties}}" class="card rise d4" style="padding: 18px 20px">
+        <h2 style="font-size: 18px; margin-bottom: 6px">{{t.parties}}</h2>
+        <sc-for list="{{parties}}" as="p" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 10px; padding: 9px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px">
+            <span class="muted" style="font-weight: 600">{{p.role}}</span><span><b>{{p.name}}</b> · {{p.who}}</span>
+            <span></span><span style="display: flex; gap: 5px; flex-wrap: wrap"><sc-for list="{{p.ch}}" as="c" hint-placeholder-count="2"><span class="chip" style="font-size: 11px; background: {{c.bg}}; color: {{c.fg}}">{{c.n}}. {{c.label}}</span></sc-for></span>
+          </div>
+        </sc-for>
+      </section>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{tb.is_ms}}" hint-placeholder-val="{{ false }}">
+    <div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+      <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_miles}}" class="card rise d2" style="padding: 18px 20px">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px">
+          <h2 style="font-size: 18px; margin-right: auto">{{t.miles}}</h2>
+          <span class="muted" style="font-size: 13px">{{doneN}}/{{totalN}}</span>
+          <span style="width: 160px; height: 8px; border-radius: 4px; background: var(--tr,#f0eaf8); overflow: hidden"><span style="display: block; height: 100%; width: {{pct}}; background: var(--fill,#4d148c); border-radius: 4px; transition: width .5s cubic-bezier(.2,.8,.2,1)"></span></span>
+        </div>
+        <div class="muted" style="font-size: 12px; margin-bottom: 6px">{{t.milesSub}}</div>
+        <sc-for list="{{miles}}" as="m" hint-placeholder-count="12">
+          <label class="row" style="opacity: {{m.op}}; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto auto auto; gap: 8px; align-items: center; padding: 9px 6px; border-top: 1px solid var(--ln,#e8e1f2); border-radius: 8px; cursor: pointer">
+            <input type="checkbox" checked="{{m.done}}" disabled="{{m.skip}}" onChange="{{m.toggle}}" style="width: 22px; height: 22px; accent-color: var(--br,#4d148c)">
+            <span><span style="font-weight: 600; color: {{m.ink}}; text-decoration: {{m.strike}}">{{m.title}}</span><span style="display: block; font-size: 12px; color: var(--mut,#5d5470)">{{m.meta}}</span></span>
+            <span style="display: flex; gap: 4px; align-items: center"><sc-if value="{{m.tip}}" hint-placeholder-val="{{ false }}"><span title="{{m.tipTxt}}" aria-label="{{m.tipTxt}}" style="font-size: 15px; cursor: help">💡</span></sc-if><sc-if value="{{m.fromCase}}" hint-placeholder-val="{{ false }}"><a href="Case.dc.html" class="chip" title="{{t.fromCaseTip}}" style="font-size: 11px; background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c); text-decoration: none">{{m.caseId}}</a></sc-if></span>
+            <sc-if value="{{m.proof}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--bg,#f6f3fb); color: var(--br,#4d148c); border: 1px dashed var(--fill,#4d148c)">{{t.proof}}</span></sc-if>
+            <span class="chip {{m.cls}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.due}}</span>
+            <button type="button" onClick="{{m.side}}" title="{{m.sideLbl}}" aria-label="{{m.sideLbl}}" style="height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--mut,#5d5470); font: 600 12px Montserrat, sans-serif; cursor: pointer; white-space: nowrap">{{m.sideTxt}}</button>
+          </label>
+        </sc-for>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: 8px; align-items: end; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--ln2,#d8cdea)">
+          <div><label class="lbl" for="nm">{{t.newMs}}</label><input id="nm" class="inp" value="{{newT}}" onInput="{{onNewT}}" placeholder="{{t.newMsPh}}" style="width: 100%"></div>
+          <div><label class="lbl" for="nd">{{t.newDue}}</label><input id="nd" class="inp" value="{{newD}}" onInput="{{onNewD}}" placeholder="ETD − 3 h" style="width: 100%"></div>
+          <button type="button" class="btn p" onClick="{{addMs}}" disabled="{{noNewT}}">+ {{t.addMs}}</button>
+        </div>
+        <div class="muted" style="font-size: 12px; margin-top: 6px">{{t.msHint}}</div>
+      </section>
+      </div>
+      <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_route}}" class="card rise d3" style="padding: 18px 20px">
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><h2 style="font-size: 18px">{{t.route}}</h2><span class="chip" style="background: var(--abg,#fdecd8); color: var(--atx,#8a3b06); margin-right: auto">{{t.here}}</span><span class="muted" style="font-size: 12px">{{t.routeSub}}</span></div>
+        <div style="position: relative; border-radius: 14px; background: var(--bg,#f6f3fb); overflow: hidden">
+          <dc-import name="Globe" dark="{{dark}}" sel="EXHANA26120004" lang="{{lang}}" height="360px" hint-size="100%,360px"></dc-import>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
+          <sc-for list="{{legs}}" as="m" hint-placeholder-count="5">
+            <div class="lift" style="padding: 10px; border-radius: 12px; background: {{m.bg}}; border: 1.5px solid {{m.line}}">
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: .4px; color: {{m.tagInk}}">{{m.tag}}</div>
+              <div style="font: 700 17px Quicksand, sans-serif; margin-top: 2px">{{m.time}}</div>
+              <div style="font-size: 12px; font-weight: 600">{{m.what}}</div><div class="muted" style="font-size: 11px">{{m.sub}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{tb.is_docs}}" hint-placeholder-val="{{ false }}">
+    <div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+      <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_files}}" class="card rise d4" style="padding: 18px 20px">
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><h2 style="font-size: 18px; margin-right: auto">{{t.files}}</h2><span class="muted" style="font-size: 12px">AOG › NORTHWIND › 2026 › EXHANA26120004</span></div>
+        <dc-import name="Upload" uid="lot" lang="{{lang}}" title="{{t.upTitle}}" hint="{{t.upHint}}" seed="Invoice NW-2612.pdf|Packing list NW-2612.xlsx|Vé VN1 Flyer.pdf|Tờ khai xuất 3051.pdf" hint-size="100%,260px"></dc-import>
+      </section>
+      </div>
+      <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_close}}" class="rise d6" style="background: var(--fill,#4d148c); color: #fff; border-radius: 18px; padding: 18px 20px">
+        <h2 style="font-size: 18px; margin-bottom: 6px">{{t.close}}</h2>
+        <p style="margin: 0 0 12px; font-size: 14px; opacity: .9">{{t.closeSub}}</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" style="background: transparent; color: #fff; border: 1px dashed #ffb27a">{{t.pod}}</button><button type="button" class="btn o" onClick="{{openClose}}">{{t.closeBtn}}</button></div>
+      </section>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{tb.is_money}}" hint-placeholder-val="{{ false }}">
+    <div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+      <div style="grid-column: span 8; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_money}}" class="card rise d5" style="padding: 18px 20px">
+        <div style="display: flex; align-items: center; margin-bottom: 6px"><h2 style="font-size: 18px; margin-right: auto">{{t.money}}</h2><span class="chip" style="background: {{dnBg}}; color: {{dnInk}}">{{dnTxt}}</span></div>
+        <sc-for list="{{costs}}" as="k" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 14px"><span>{{k.item}}</span><b>{{k.amt}}</b></div>
+        </sc-for>
+        <div style="display: flex; gap: 10px; margin-top: 10px"><button type="button" class="btn" onClick="{{addCost}}">+ {{t.addCost}}</button><button type="button" class="btn p" onClick="{{sendDn}}" style="margin-left: auto">{{t.sendDn}}</button></div>
+      </section>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{tb.is_log}}" hint-placeholder-val="{{ false }}">
+    <div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+      <div style="grid-column: span 12; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <section data-ex="{{ex.c_log}}" class="card rise d4" style="padding: 18px 20px">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px"><h2 style="font-size: 18px; margin-right: auto">{{t.log}}</h2><span class="muted" style="font-size: 12px">{{t.logSub}}</span></div>
+        <sc-for list="{{log}}" as="g" hint-placeholder-count="6">
+          <div class="rise" style="display: grid; grid-template-columns: 96px 70px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px">
+            <span class="muted" style="white-space: nowrap">{{g.time}}</span><b>{{g.who}}</b>
+            <span><b style="color: var(--br,#4d148c)">{{g.field}}:</b> <span style="text-decoration: line-through; color: var(--mut2,#8a8296)">{{g.from}}</span> → <b>{{g.to}}</b></span>
+          </div>
+        </sc-for>
+      </section>
+      </div>
+    </div>
+    </sc-if>
+  </main>
+  <sc-if value="{{closeOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="ov" style="position: absolute; inset: 0; z-index: 100; background: rgba(29,20,48,.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 160px">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="clt" style="width: 640px; background: var(--sf,#fff); border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(29,20,48,.3)">
+        <sc-if value="{{close1}}" hint-placeholder-val="{{ true }}">
+          <h2 id="clt" style="font-size: 22px">{{t.closeTitle}}</h2>
+          <p class="muted" style="margin: 6px 0 14px; font-size: 14px">{{t.closeDesc}}</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <fieldset style="margin: 0; border: 1px solid var(--ln,#e8e1f2); border-radius: 14px; padding: 12px 14px"><legend style="font-weight: 700; color: var(--br,#4d148c); padding: 0 6px">{{t.docs}}</legend>
+              <sc-for list="{{docs}}" as="d" hint-placeholder-count="5"><label style="display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px"><input type="checkbox" checked="{{d.on}}" style="width: 20px; height: 20px; accent-color: var(--br,#4d148c)">{{d.name}}<span style="margin-left: auto; font-size: 11px; font-weight: 700; color: {{d.stInk}}">{{d.st}}</span></label></sc-for>
+            </fieldset>
+            <fieldset style="margin: 0; border: 1px solid var(--ln,#e8e1f2); border-radius: 14px; padding: 12px 14px"><legend style="font-weight: 700; color: var(--br,#4d148c); padding: 0 6px">{{t.facts}}</legend>
+              <sc-for list="{{facts}}" as="d" hint-placeholder-count="5"><label style="display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px"><input type="checkbox" checked="{{ true }}" style="width: 20px; height: 20px; accent-color: var(--br,#4d148c)">{{d}}</label></sc-for>
+            </fieldset>
+          </div>
+          <div style="margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--abg,#fdecd8); color: var(--atx,#8a3b06); font-size: 13px">{{t.podMissing}}</div>
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px"><button type="button" class="btn" onClick="{{cancelClose}}">{{t.cancel}}</button><button type="button" class="btn p" onClick="{{doClose}}">{{t.closeGo}}</button></div>
+        </sc-if>
+        <sc-if value="{{close2}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c); display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 style="font-size: 22px">{{t.closedTitle}}</h2></div>
+          <p style="margin: 10px 0 0; font-size: 14px">{{t.closedDesc}}</p>
+          <div style="display: flex; justify-content: flex-end; margin-top: 16px"><button type="button" class="btn p" onClick="{{cancelClose}}">{{t.doneBtn}}</button></div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),mlang:'EN',alert:true,done:{0:1,1:1,2:1,3:1,4:1},added:[],ackL:{},skipM:{},own:[],newT:'',newD:'',next:null,wa:0,close:0,dn:false,extraCost:0};}
+/*@MIX*/
+  histKeys(){return ['done','added','ackL','skipM','own','next','extraCost','dn','close'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({tabsL:'Các phần của lô',tabHint:'phím ← → để chuyển nhanh',tOv:'Tổng quan',tMs:'Mốc & hành trình',tDocs:'Chứng từ & giao hàng',tMoney:'Chi phí & Debit Note',tLog:'Nhật ký',lessons:'Bài học cho lô này',allLessons:'Tất cả bài học',matchBy:'khớp:',gotIt:'Đã đọc',fromCaseTip:'Mốc này sinh ra từ case',files:'Chứng từ của lô',upTitle:'Tải chứng từ, ảnh, POD lên',upHint:'kéo thả hoặc bấm để chọn · PDF, Excel, ảnh, email',back:'Lô hàng',processing:'Đang làm',pieces:'12 kiện, 186 kg',redTitle:'Tờ khai luồng đỏ',redBody:'Không tự mở chì khi chưa có hải quan giám sát. Báo khách giờ kiểm hoá dự kiến.',ack:'Đã đọc',miles:'Mốc công việc OBC',milesSub:'Mốc mẫu tự sinh theo loại hình OBC và phạm vi dịch vụ đã chọn. Lô nào khác thường thì bỏ qua mốc không cần, hoặc tự thêm mốc riêng ở cuối danh sách. Tick là ghi người làm và giờ vào nhật ký.',newMs:'Thêm mốc riêng cho lô này',newMsPh:'Ví dụ: Gọi khách xác nhận người nhận tại ORD',newDue:'Hạn',addMs:'Thêm mốc',msHint:'Mốc tự thêm chỉ áp cho lô này. Nếu lặp lại ở nhiều lô, ghi thành case để Manager duyệt vào mẫu.',skip:'Bỏ qua',restore:'Khôi phục',skipT:'Bỏ qua mốc này cho riêng lô này',restoreT:'Đưa mốc trở lại',removeT:'Xoá mốc tự thêm',own:'Tự thêm',skipped:'Đã bỏ qua',proof:'cần ảnh',route:'Hành trình & mốc',routeSub:'giờ VN · giờ địa phương trong ngoặc',here:'Đang ở HAN · chờ cất cánh',log:'Nhật ký thay đổi',logSub:'mỗi thay đổi một dòng, không xoá được',nextTitle:'Việc kế tiếp (bắt buộc)',nextLbl:'Ai làm gì tiếp theo',dueLbl:'Hạn',save:'Lưu',msg:'Tin cập nhật cho khách',wa:'Soạn vào nhóm WhatsApp',group:'Nhóm: NORTHWIND × Trustana OBC',parties:'Các bên liên quan',money:'Chi phí & Debit Note',addCost:'Chi phí phát sinh',sendDn:'Gửi Debit Note',close:'Giao hàng & đóng lô',closeSub:'Mở khi xong mốc, đã đọc cảnh báo và có POD. Sau đó lô sang Gần xong để đối soát.',pod:'Tải POD',closeBtn:'Đóng lô · xem thử',closeTitle:'Đóng lô EXHANA26120004',closeDesc:'Copy tài liệu và thông tin lô sang SharePoint của CX. Bản ở AOG giữ nguyên.',docs:'Tài liệu',facts:'Thông tin lô',podMissing:'Thiếu POD: phải tải POD trước khi đóng lô.',cancel:'Huỷ',closeGo:'Copy sang CX & đóng lô',closedTitle:'Đã đóng lô',closedDesc:'Đã copy 4 tài liệu và 6 mục thông tin sang CX › Lô đã đóng › 2026 › EXHANA26120004. Nhật ký lô ghi thêm 1 dòng.',doneBtn:'Xong',tick:'Đã ghi mốc: ',untick:'Đã bỏ mốc: ',saved:'Đã lưu việc kế tiếp',copied:'Đã copy tin cho khách',mailed:'Đã mở email nháp gửi khách',dnSent:'Đã gửi Debit Note',costAdded:'Đã thêm 1 dòng chi phí',empty:'Không được để trống: mỗi lô đang chạy phải có việc kế tiếp.',ok:'Mọi người sẽ thấy việc này ở trang Điều hành và Follow-up.',waIdle:'AOG Watcher sẽ mở nhóm trên WhatsApp Web và dán sẵn tin; bạn đọc lại rồi bấm Enter.',waDone:'Đã dán tin vào nhóm trên WhatsApp Web · chờ bạn bấm Enter.',dnNo:'Chưa gửi DN',dnYes:'Đã gửi DN'},{tabsL:'Shipment sections',tabHint:'← → keys to switch',tOv:'Overview',tMs:'Milestones & route',tDocs:'Documents & delivery',tMoney:'Costs & Debit Note',tLog:'Change log',lessons:'Lessons for this shipment',allLessons:'All lessons',matchBy:'matched by:',gotIt:'Got it',fromCaseTip:'This milestone came from a case',files:'Shipment documents',upTitle:'Upload documents, photos, POD',upHint:'drag and drop or click · PDF, Excel, images, email',back:'Shipments',processing:'Processing',pieces:'12 pcs, 186 kg',redTitle:'Red-lane declaration',redBody:'Do not break the seal without customs supervision. Tell the customer the expected inspection time.',ack:'Got it',miles:'OBC milestones',milesSub:'Template milestones generated from the OBC product and the chosen scope. For unusual shipments, skip what is not needed or add your own at the end. Ticking logs who and when.',newMs:'Add a milestone for this shipment',newMsPh:'e.g. Call customer to confirm consignee at ORD',newDue:'Due',addMs:'Add',msHint:'Added milestones apply to this shipment only. If it recurs across shipments, log a case so the manager can add it to the template.',skip:'Skip',restore:'Restore',skipT:'Skip this milestone for this shipment only',restoreT:'Bring this milestone back',removeT:'Delete added milestone',own:'Added',skipped:'Skipped',proof:'photo',route:'Route & milestones',routeSub:'Vietnam time · local time in brackets',here:'At HAN · awaiting departure',log:'Change log',logSub:'one line per change, cannot be deleted',nextTitle:'Next action (required)',nextLbl:'Who does what next',dueLbl:'Due',save:'Save',msg:'Customer update',wa:'Draft into WhatsApp group',group:'Group: NORTHWIND × Trustana OBC',parties:'Parties',money:'Costs & debit note',addCost:'Incurred cost',sendDn:'Send debit note',close:'Delivery & close',closeSub:'Opens when milestones are done, the alert is read and the POD is in. The shipment then moves to Almost done for billing.',pod:'Upload POD',closeBtn:'Close shipment · preview',closeTitle:'Close EXHANA26120004',closeDesc:'Copy documents and shipment details to the CX SharePoint. The AOG copy stays.',docs:'Documents',facts:'Shipment details',podMissing:'POD missing: upload it before closing.',cancel:'Cancel',closeGo:'Copy to CX & close',closedTitle:'Shipment closed',closedDesc:'Copied 4 documents and 6 details to CX › Closed shipments › 2026 › EXHANA26120004. One line added to the log.',doneBtn:'Done',tick:'Milestone logged: ',untick:'Milestone cleared: ',saved:'Next action saved',copied:'Customer update copied',mailed:'Draft email opened',dnSent:'Debit note sent',costAdded:'Cost line added',empty:'Cannot be empty: every active shipment needs a next action.',ok:'Everyone will see this on Dashboard and Follow-up.',waIdle:'AOG Watcher opens the group in WhatsApp Web and pastes the text; you review and press Enter.',waDone:'Pasted into the group in WhatsApp Web · press Enter to send.',dnNo:'DN not sent',dnYes:'DN sent'});
+    const st=(vi,e,s,time)=>({title:en?e:vi,time,mark:s==='done'?'✓':s==='now'?'•':'',bg:s==='done'?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:s==='done'?'#fff':'var(--br,#4d148c)',line:s==='wait'?'var(--ln,#e8e1f2)':'var(--fill,#4d148c)',bar:s==='done'?'var(--br,#4d148c)':'var(--ln,#e8e1f2)'});
+    const stages=[st('Báo giá','Quote','done','30/11 09:12'),st('Chốt','Confirmed','done','30/11 11:40'),st('Làm hàng','Operations','now',L('hạn 02/12 15:30','due 02/12 15:30')),st('Vận chuyển','In transit','wait','16:55'),st('Đã giao','Delivered','wait','02/12'),st('Đối soát','Billing','wait','—')];
+    const M=[['Gửi hướng dẫn khai báo cho shipper','Customs instruction sent to shipper','ETD−24h',0],['Đủ bộ chứng từ (INV, PKL, vé, hộ chiếu)','Document set complete (INV, PKL, ticket, passport)','ETD−12h',0],['Xếp xe lấy hàng','Trucking arranged','ETD−10h',0],['Lấy hàng tại nhà máy','Cargo collected at factory','ETD−8h',1],['Đặt flyer, xác nhận ops','Flyer and ops confirmed','ETD−8h',0],['Truyền tờ khai xuất','Export declaration submitted','ETD−7h',1],['Bàn giao hàng cho flyer','Tender to flyer','ETD−4h',1],['Thanh lý tờ khai tại sân bay','Final customs at airport','ETD−4h',1],['Báo hàng đã lên máy bay','On-board update','ETD',0],['Báo transit NRT','Transit update NRT','ETA1',0],['Báo hàng đến ORD','Arrival update ORD','ETA',0],['Thông quan nhập, nộp thuế','Import clearance & duty','ETA+3h',0],['Giao hàng, ký POD','Delivery & POD signed','ETA+6h',1],['Gửi Debit Note','Debit note sent','ETA+1d',0]];
+    const done=this.state.done;const dueTone=['green','green','green','green','green','red','amber','amber','gray','gray','gray','gray','gray','gray'];
+    const chip={red:['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)'],amber:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],green:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],gray:['var(--tr,#f0eaf8)','var(--mut,#5d5470)'],purple:['var(--sel,#efe6fb)','var(--br,#4d148c)']};
+    const who=['Nancy','Nancy','Leah','Leah','Ryan'];
+    const MSTEP=['customs','docs','pickup','pickup','handover','customs','handover','customs','transit','transit','transit','customs','delivery','billing'];
+    const lot=SHIP.find(x=>x.job==='EXHANA26120004');const myL=lessonsFor(lot);
+    const acks=this.state.ackL;
+    const lessons=myL.map(l=>{const must=l.sev==='must';const ak=!!acks[l.id];return{id:l.id,title:l.title,avoid:l.avoid,sev:must?L('Bắt buộc đọc','Must read'):L('Lưu ý','Note'),sevBg:must?'var(--rbg,#fde2e2)':'var(--sel,#efe6fb)',sevInk:must?'var(--rtx,#9b1c1c)':'var(--br,#4d148c)',line:must&&!ak?'var(--rln,#f3b4b4)':'var(--ln,#e8e1f2)',bg:must&&!ak?'var(--rbg,#fff6f6)':'var(--sf,#fff)',
+      tags:l.tags.filter(t=>t[0]!=='step'&&lessonMatch({tags:[t]},lot)>0).map(t=>t[0]==='prod'?PROD[t[1]][en]:t[1]),needAck:must&&!ak,acked:must&&ak,ackTxt:L('Ryan đã đọc · 14:52','Read by Ryan · 14:52'),
+      ack:()=>{this.setState({ackL:{...acks,[l.id]:1},added:[{time:'02/12 14:52',who:'Ryan',field:L('Bài học','Lesson'),from:L('Chưa đọc','Unread'),to:L('Đã đọc · ','Read · ')+l.id},...this.state.added]});this.toast(L('Đã ghi: đã đọc ','Logged: read ')+l.id);}};});
+    const miles=M.map((m,i)=>{const d=!!done[i];const ch=d?chip.green:chip[dueTone[i]];
+      const stp=MSTEP[i];const tl=myL.filter(l=>l.tags.some(t=>t[0]==='step'&&t[1]===stp));const firstOfStep=MSTEP.indexOf(stp)===i;const cid=(LES.find(l=>l.st==='ms'&&l.ms[0]===stp&&l.ms[2]===M[i][0])||{}).id||'';
+      const sk=!!this.state.skipM[i];return{skip:sk,op:sk?0.45:1,sideTxt:sk?T.restore:T.skip,sideLbl:sk?T.restoreT:T.skipT,side:(e)=>{try{e.preventDefault();e.stopPropagation();}catch(_){}const nm={...this.state.skipM};if(sk)delete nm[i];else nm[i]=1;this.setState({skipM:nm,added:[{time:'02/12 14:5'+(this.state.added.length%10),who:'Ryan',field:L('Mốc','Milestone'),from:sk?T.skipped:L('Đang áp','Active'),to:(sk?T.restore:T.skipped)+' · '+m[en]},...this.state.added]});},tip:firstOfStep&&tl.length>0,tipTxt:tl.map(l=>l.id+' · '+l.title+': '+l.avoid).join(' | '),fromCase:!!cid,caseId:cid,title:m[en],meta:d?((who[i]||'Nancy')+' · '+(i<5?'02/12 0'+(8+i)+':1'+i:L('vừa xong','just now'))):L('Hạn ','Due ')+m[2],done:d,ink:d?'var(--mut,#5d5470)':'var(--ink,#1d1430)',strike:d?'line-through':'none',proof:!!m[3],due:d?L('Xong','Done'):m[2],bg:ch[0],fg:ch[1],cls:!d&&dueTone[i]==='red'?'hot':'',
+        toggle:()=>{const nd={...done};if(nd[i])delete nd[i];else nd[i]=1;this.setState({done:nd,added:[{time:'02/12 14:4'+(this.state.added.length%10),who:'Ryan',field:L('Mốc','Milestone'),from:nd[i]?L('Chưa','Open'):L('Xong','Done'),to:(nd[i]?L('Xong · ','Done · '):L('Bỏ tick · ','Cleared · '))+m[en]},...this.state.added]});this.toast((nd[i]?T.tick:T.untick)+m[en]);}};});
+    miles.forEach((x,i)=>{if(x.skip){x.due=T.skipped;x.bg=chip.gray[0];x.fg=chip.gray[1];x.cls='';x.strike='line-through';}});
+    this.state.own.forEach((o,k)=>{const ch=o.done?chip.green:chip.purple;miles.push({skip:false,op:1,tip:false,tipTxt:'',fromCase:false,caseId:'',proof:false,title:o.t,meta:(o.done?'Ryan · '+L('vừa xong','just now'):L('Hạn ','Due ')+(o.d||'—'))+' · '+T.own,done:o.done,ink:o.done?'var(--mut,#5d5470)':'var(--ink,#1d1430)',strike:o.done?'line-through':'none',due:o.done?L('Xong','Done'):(o.d||T.own),bg:ch[0],fg:ch[1],cls:'',
+      sideTxt:'×',sideLbl:T.removeT,side:(e)=>{try{e.preventDefault();e.stopPropagation();}catch(_){}this.setState({own:this.state.own.filter((_,j)=>j!==k)});},
+      toggle:()=>{this.setState({own:this.state.own.map((x,j)=>j===k?{...x,done:!x.done}:x)});this.toast((o.done?T.untick:T.tick)+o.t);}});});
+    const live=miles.filter(x=>!x.skip);
+    const doneN=live.filter(x=>x.done).length;
+    const LG=(tag,time,what,sub,state)=>({tag,time,what,sub,bg:state==='now'?'var(--abg,#fdecd8)':state==='done'?'var(--bg,#f6f3fb)':'var(--sf,#fff)',line:state==='now'?'#ed7d31':'var(--ln,#e8e1f2)',tagInk:state==='now'?'var(--atx,#a94308)':'var(--br,#4d148c)'});
+    const legs=[LG(L('KIỂM HOÁ','INSPECTION'),'15:00',L('Hải quan HAN','HAN customs'),L('luồng đỏ','red lane'),'now'),LG(L('CẤT CÁNH','DEPART'),'16:55','HAN · VN 1','(16:55 HAN)','wait'),LG('TRANSIT','21:25',L('Đáp NRT','Land NRT'),L('nghỉ 3 giờ · (23:25 NRT)','3 h layover · (23:25 NRT)'),'wait'),LG(L('CẤT CÁNH','DEPART'),'00:25','NRT · JL 10','02/12 · (02:25 NRT)','wait'),LG(L('HẠ CÁNH','ARRIVE'),'12:15',L('ORD · giao hàng','ORD · delivery'),'02/12 · (23:15 01/12 ORD)','wait')];
+    const G=(time,whoN,fv,fe,from,to)=>({time,who:whoN,field:en?fe:fv,from,to});
+    const log=[...this.state.added,G('02/12 14:31','Ryan','Ghi chú khách','Customer note','—','Khách đồng ý trễ 1 tiếng'),G('02/12 14:20','Nancy','Tờ khai','Declaration','Đang truyền','Luồng đỏ'),G('02/12 12:05','Ryan','Chuyến bay','Flight','Chưa có','VN 1 + JL 10'),G('30/11 11:40','Ryan','Trạng thái','Status','Chưa bắt đầu','Đang làm · WIN'),G('30/11 09:12','Ryan','Lô','Shipment','—','Tạo từ SMS')];
+    const nextTxt=this.state.next??'Nancy: truyền lại tờ khai sau kiểm hoá, báo flyer giờ bàn giao';
+    const empty=!nextTxt.trim();
+    const mLangs=['VI','EN'].map(l=>({label:l,ink:l===this.state.mlang?'#fff':'var(--mut,#5d5470)',pick:()=>this.setState({mlang:l})}));
+    const msgVi='Cập nhật lô EXHANA26120004: hàng đang kiểm hoá tại HAN, dự kiến cất cánh 16:55 hôm nay (VN 1), transit NRT, hạ cánh ORD 23:15 01/12 giờ địa phương.';
+    const msgEn='Update EXHANA26120004: cargo under customs inspection at HAN. Expected departure 16:55 today (VN 1) via NRT, arriving ORD 23:15 local time on 1 Dec.';
+    const CH={wa:['WhatsApp','var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],zalo:['Zalo','var(--bbg,#e6f0fd)','var(--btx,#1f5fbf)'],mail:['Email','var(--tr,#f0eaf8)','var(--br,#4d148c)'],wechat:['WeChat','var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],call:[L('Gọi','Call'),'var(--abg,#fdecd8)','var(--atx,#8a3b06)']};
+    const P=(role,name,whoN,chs)=>({role,name,who:whoN,ch:chs.map((k,i)=>({n:i+1,label:CH[k][0],bg:CH[k][1],fg:CH[k][2]}))});
+    const parties=[P(L('Khách','Customer'),'NORTHWIND','Ops desk',['wa','mail']),P('Shipper',L('Nhà máy A · Đồng Văn','Factory A · Dong Van'),L('Chị Huyền','Ms. Huyen'),['zalo','mail']),P('Consignee','NW Chicago','Receiving',['mail']),P('Flyer','Konstantin K.','DE',['wa','call']),P(L('Nhà cung cấp','Suppliers'),L('Xe: ACE · Hải quan: QV','Truck: ACE · Customs: QV'),'',['zalo']),P('Agent ORD','Midwest Handling','',['mail'])];
+    const base=[['Vé VN 1 + JL 10','1,298.00'],['Excess 163 kg','1,869.61'],['Flyer 2 ngày','400.00']];
+    const costs=[...base.map(([i,a])=>({item:en?i.replace('Vé','Ticket').replace('ngày','days'):i,amt:a+' USD'})),...Array.from({length:this.state.extraCost},(_,i)=>({item:L('Phí phát sinh: kiểm hoá','Incurred: inspection'),amt:'50.00 USD'}))];
+    const waTxt=[T.waIdle,T.waDone];
+    const docs=[{name:'AWB',on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:'Invoice',on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:L('Ảnh đóng gói','Packing photos'),on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:L('Tờ khai','Declaration'),on:true,st:L('Có','Yes'),stInk:'var(--gtx,#1d6b3c)'},{name:'POD',on:false,st:L('Thiếu','Missing'),stInk:'var(--rtx,#9b1c1c)'}];
+    const facts=L(['Khách, liên hệ','Tuyến, chuyến bay','Kiện, kg tính cước','Giá bán, chi phí','Flyer, ngày đi','Nhật ký thay đổi'],['Customer, contacts','Route, flights','Pieces, chargeable kg','Sell price, costs','Flyer, travel dates','Change log']);
+    const tbk=['ov','ms','docs','money','log'];const tb=this.tabBar('lot',tbk,[T.tOv,T.tMs,T.tDocs,T.tMoney,T.tLog],190,[null,doneN+'/'+live.length,4,null,log.length]);tbk.forEach(k=>tb['is_'+k]=tb.cur===k);
+    return {...B,tb,lessons,t:T,stages,alertOn:this.state.alert,ackAlert:()=>{this.setState({alert:false});this.toast(L('Đã ghi: Nancy đã đọc cảnh báo','Logged: alert read'));},
+      miles,doneN,totalN:live.length,pct:Math.round(doneN/Math.max(1,live.length)*100)+'%',newT:this.state.newT,newD:this.state.newD,onNewT:(e)=>this.setState({newT:e.target.value}),onNewD:(e)=>this.setState({newD:e.target.value}),noNewT:!this.state.newT.trim(),addMs:()=>{const t0=this.state.newT.trim();if(!t0)return;this.setState({own:[...this.state.own,{t:t0,d:this.state.newD.trim(),done:false}],newT:'',newD:'',added:[{time:'02/12 14:58',who:'Ryan',field:L('Mốc','Milestone'),from:'—',to:T.own+' · '+t0},...this.state.added]});this.toast(T.own+': '+t0);},legs,log,
+      nextTxt,onNext:(e)=>this.setState({next:e.target.value}),nextEmpty:empty,nextHint:empty?T.empty:T.ok,nextHintInk:empty?'var(--rtx,#9b1c1c)':'var(--mut,#5d5470)',dueOpts:L('Trong 30 phút|Trong 1 giờ|Trước giờ bay 4 tiếng|Hôm nay','Within 30 min|Within 1 hour|ETD − 4 h|Today'),dueVal:(L('Trong 30 phút|Trong 1 giờ|Trước giờ bay 4 tiếng|Hôm nay','Within 30 min|Within 1 hour|ETD − 4 h|Today').split('|')[this.state.dueI??1]),onDue:(v)=>{const i=[L('Trong 30 phút|Trong 1 giờ|Trước giờ bay 4 tiếng|Hôm nay','Within 30 min|Within 1 hour|ETD − 4 h|Today')].join('').split('|').indexOf(v);if(i>=0)this.setState({dueI:i});},saveNext:()=>{if(!empty)this.toast(T.saved);},
+      mLangs,mGlide:this.state.mlang==='EN'?'translateX(50px)':'none',msg:this.state.mlang==='VI'?msgVi:msgEn,copyMsg:()=>this.toast(T.copied),sendMail:()=>this.toast(T.mailed),
+      wa:{text:waTxt[this.state.wa],bg:this.state.wa?'var(--gbg,#dcf3e6)':'var(--bg,#f6f3fb)',ink:this.state.wa?'var(--gtx,#1d6b3c)':'var(--mut,#5d5470)'},sendWa:()=>this.setState({wa:1}),
+      parties,costs,addCost:()=>{this.setState({extraCost:this.state.extraCost+1});this.toast(T.costAdded);},sendDn:()=>{this.setState({dn:true});this.toast(T.dnSent);},dnTxt:this.state.dn?T.dnYes:T.dnNo,dnBg:this.state.dn?'var(--gbg,#dcf3e6)':'var(--abg,#fdecd8)',dnInk:this.state.dn?'var(--gtx,#1d6b3c)':'var(--atx,#8a3b06)',
+      docs,facts,closeOpen:this.state.close>0,close1:this.state.close===1,close2:this.state.close===2,openClose:()=>this.setState({close:1}),cancelClose:()=>this.setState({close:0}),doClose:()=>this.setState({close:2})};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Yêu cầu mới</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1320px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <div class="rise" style="grid-column: span 12; display: flex; align-items: baseline; gap: 14px">
+      <h1 style="font-size: 30px">{{t.title}}</h1><span class="muted" style="font-size: 14px">{{t.sub}}</span>
+    </div>
+    <nav class="rise tabrow" aria-label="{{t.jumpL}}" style="grid-column: span 12; position: sticky; top: 0; z-index: 60; padding: 6px 0; background: var(--bg,#f6f3fb); box-shadow: 0 6px 10px -8px rgba(29,20,48,.18)">
+      <div class="tabs"><span class="tgl" aria-hidden="true" style="width: 170px; transform: {{jmpGlide}}"></span><sc-for list="{{jumps}}" as="j" hint-placeholder-count="6"><button type="button" onClick="{{j.go}}" aria-current="{{j.cur}}" aria-disabled="{{j.dis}}" title="{{j.tip}}" style="width: 170px; color: {{j.ink}}; opacity: {{j.op}}; cursor: {{j.cur2}}; transition: color .3s, opacity .3s"><span style="width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; background: {{j.dotBg}}; color: {{j.dotInk}}">{{j.mark}}</span>{{j.label}}</button></sc-for></div>
+      <span class="muted" style="font-size: 12px">{{doneSteps}}</span>
+    </nav>
+    <section id="yc-prod" data-ex="{{ex.y_prod}}" class="card rise d1 exdn" style="grid-column: span 12; padding: 14px 18px">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px"><h2 style="font-size: 18px">{{st.prod.num}} · {{t.prod}}</h2><sc-if value="{{st.prod.done}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">✓ {{t.stDone}}</span></sc-if><span class="muted" style="font-size: 13px; margin-left: auto">{{t.prodHint}}</span></div>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{prods}}" as="p" hint-placeholder-count="8">
+          <button type="button" class="lift" aria-pressed="{{p.selStr}}" onClick="{{p.pick}}" style="height: 64px; border-radius: 14px; border: 2px solid {{p.line}}; background: {{p.bg}}; color: {{p.ink}}; font: 700 14px Montserrat, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: background .25s, color .25s, border-color .25s"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{p.icon}}"/></svg>{{p.label}}</button>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <sc-if value="{{st.info.open}}" hint-placeholder-val="{{ true }}">
+      <section id="yc-info" data-ex="{{ex.y_info}}" class="card rise d2 exdn" style="padding: 18px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <div style="grid-column: span 2; display: flex; align-items: center; gap: 10px"><h2 style="font-size: 18px">{{st.info.num}} · {{t.info}}</h2><sc-if value="{{st.info.done}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">✓ {{t.stDone}}</span></sc-if></div>
+        <div><span class="lbl">{{t.cust}}</span><dc-import name="Dropdown" label="{{t.cust}}" options="NORTHWIND|BLUEPEAK|VECTOR AERO|ORCHID TECH|KESTREL|RIVERSTONE" value="NORTHWIND" width="100%" hint-size="100%,44px"></dc-import></div>
+        <div><span class="lbl">{{t.dir}}</span><div class="seg"><span class="gl" aria-hidden="true" style="width: calc((100% - 8px) / 3); transform: {{dirGlide}}"></span><sc-for list="{{dirs}}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{d.pick}}" style="flex: 1; padding: 0 6px; color: {{d.ink}}">{{d.label}}</button></sc-for></div></div>
+        <sc-if value="{{isX}}" hint-placeholder-val="{{ false }}"><div class="rise" style="grid-column: span 2; padding: 10px 12px; border-radius: 12px; background: var(--bbg,#e6f0fd); color: var(--btx,#1f5fbf); font-size: 13px">{{t.xNote}}</div></sc-if>
+        <sc-for list="{{fields}}" as="f" hint-placeholder-count="6">
+          <div><label class="lbl" for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" class="inp" value="{{f.value}}" style="width: 100%"><div class="muted" style="font-size: 12px; margin-top: 4px">{{f.hint}}</div></div>
+        </sc-for>
+        <div style="grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+          <dc-import name="PhoneField" label="{{t.cneePhone}}" lang="{{lang}}" invalid="{{ false }}" hint-size="100%,96px"></dc-import>
+          <dc-import name="PhoneField" label="{{t.shipperPhone}}" lang="{{lang}}" invalid="{{ true }}" hint-size="100%,96px"></dc-import>
+        </div>
+        <div style="grid-column: span 2"><label class="lbl" for="req">{{t.req}}</label><textarea id="req" style="width: 100%; min-height: 64px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--ln2,#d8cdea); font: 500 14px/1.5 Montserrat, sans-serif" value="{{reqTxt}}"></textarea></div>
+        <div style="grid-column: span 2"><span class="lbl">{{t.custFiles}}</span><dc-import name="Upload" uid="req" lang="{{lang}}" title="{{t.upTitle}}" hint="{{t.upHint}}" seed="Email yêu cầu NORTHWIND.msg|Packing list.xlsx" compact="{{ true }}" hint-size="100%,170px"></dc-import></div>
+        <sc-if value="{{st.info.canNext}}" hint-placeholder-val="{{ false }}"><div style="grid-column: span 2; display: flex; justify-content: flex-end; margin-top: 12px"><button type="button" class="btn p" onClick="{{st.info.next}}">{{st.info.nextTxt}} →</button></div></sc-if>
+      </section>
+      </sc-if>
+      <sc-if value="{{st.info.locked}}" hint-placeholder-val="{{ false }}"><div class="lockc" style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 18px; border: 1.5px dashed var(--ln2,#d8cdea); background: rgba(255,255,255,.55); color: var(--mut2,#8a8296)"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--tr2,#ece6f5); display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b style="font-size: 16px">{{st.info.num}} · {{st.info.name}}</b><span style="margin-left: auto; font-size: 13px">{{st.info.lockTxt}}</span></div></sc-if>
+
+      <sc-if value="{{st.scope.open}}" hint-placeholder-val="{{ true }}">
+      <section id="yc-scope" data-ex="{{ex.y_scope}}" class="card rise d3 exdn" style="padding: 18px 20px">
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><h2 style="font-size: 18px">{{st.scope.num}} · {{t.scope}}</h2><sc-if value="{{st.scope.done}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">✓ {{t.stDone}}</span></sc-if><span style="margin-right: auto"></span><span class="muted" style="font-size: 13px">{{t.scopeSub}}</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{scope}}" as="s" hint-placeholder-count="6">
+            <button type="button" aria-pressed="{{s.onStr}}" onClick="{{s.toggle}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{s.line}}; background: {{s.bg}}; color: {{s.ink}}; font: 600 14px Montserrat, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all .2s"><span style="font-weight: 800">{{s.mark}}</span>{{s.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px">
+          <div style="padding: 12px 14px; border-radius: 14px; background: var(--bg,#f6f3fb)"><b>{{t.docsNeed}}</b><div style="font-size: 13px; margin-top: 4px; line-height: 1.6">{{docsNeed}}</div></div>
+          <div style="padding: 12px 14px; border-radius: 14px; background: var(--bg,#f6f3fb)"><b>{{t.milesGen}}</b> <span class="chip" style="background: var(--fill,#4d148c); color: #fff">{{milesN}}</span><div style="font-size: 13px; margin-top: 4px; line-height: 1.6">{{milesPreview}}</div></div>
+        </div>
+        <sc-if value="{{st.scope.canNext}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; margin-top: 12px"><button type="button" class="btn p" onClick="{{st.scope.next}}">{{st.scope.nextTxt}} →</button></div></sc-if>
+      </section>
+      </sc-if>
+      <sc-if value="{{st.scope.locked}}" hint-placeholder-val="{{ false }}"><div class="lockc" style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 18px; border: 1.5px dashed var(--ln2,#d8cdea); background: rgba(255,255,255,.55); color: var(--mut2,#8a8296)"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--tr2,#ece6f5); display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b style="font-size: 16px">{{st.scope.num}} · {{st.scope.name}}</b><span style="margin-left: auto; font-size: 13px">{{st.scope.lockTxt}}</span></div></sc-if>
+
+      <sc-if value="{{st.flights.open}}" hint-placeholder-val="{{ true }}">
+        <section id="yc-flights" data-ex="{{ex.y_flights}}" class="card rise d4 exdn" style="padding: 18px 20px">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px"><h2 style="font-size: 18px">{{st.flights.num}} · {{t.flights}}</h2><sc-if value="{{st.flights.done}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">✓ {{t.stDone}}</span></sc-if><span style="margin-right: auto"></span><button type="button" class="btn s" onClick="{{findFlights}}">{{t.find}}</button></div>
+          <sc-for list="{{flights}}" as="f" hint-placeholder-count="4">
+            <div class="row" style="display: grid; grid-template-columns: 90px minmax(0, 1fr) 130px; gap: 10px; align-items: center; padding: 9px 4px; border-top: 1px solid var(--ln,#e8e1f2); color: {{f.ink}}"><b>{{f.no}}</b><span style="font-size: 14px">{{f.time}}</span><span style="text-align: right; font-weight: 600">{{f.fare}}</span></div>
+          </sc-for>
+          <div style="margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--abg,#fdecd8); color: var(--atx,#8a3b06); font-size: 14px">{{t.excluded}}</div>
+          <sc-if value="{{st.flights.canNext}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; margin-top: 12px"><button type="button" class="btn p" onClick="{{st.flights.next}}">{{st.flights.nextTxt}} →</button></div></sc-if>
+        </section>
+      </sc-if>
+      <sc-if value="{{st.flights.locked}}" hint-placeholder-val="{{ false }}"><div class="lockc" style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 18px; border: 1.5px dashed var(--ln2,#d8cdea); background: rgba(255,255,255,.55); color: var(--mut2,#8a8296)"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--tr2,#ece6f5); display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b style="font-size: 16px">{{st.flights.num}} · {{st.flights.name}}</b><span style="margin-left: auto; font-size: 13px">{{st.flights.lockTxt}}</span></div></sc-if>
+    </div>
+
+    <div style="grid-column: span 5; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <sc-if value="{{st.quote.open}}" hint-placeholder-val="{{ true }}">
+      <section id="yc-quote" data-ex="{{ex.y_quote}}" class="card rise d2 exdn" style="padding: 18px 20px">
+        <div style="display: flex; align-items: baseline; margin-bottom: 8px"><h2 style="font-size: 18px">{{st.quote.num}} · {{t.quote}}</h2><sc-if value="{{st.quote.done}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">✓ {{t.stDone}}</span></sc-if><span style="margin-right: auto"></span><a href="CongThuc.dc.html" style="font-size: 13px; font-weight: 600; color: var(--br,#4d148c)">{{t.formula}} →</a></div>
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="6">
+          <div class="rise" style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 14px"><span>{{l.item}}</span><b>{{l.amt}}</b></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--fill,#4d148c)"><b>{{t.total}}</b><span style="font: 700 30px Quicksand, sans-serif; color: var(--br,#4d148c)">{{total}} <span style="font-size: 15px">USD</span></span></div>
+        <div class="muted" style="font-size: 12px; margin-top: 4px">{{t.quoteNote}}</div>
+        <sc-if value="{{st.quote.canNext}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; margin-top: 12px"><button type="button" class="btn p" onClick="{{st.quote.next}}">{{st.quote.nextTxt}} →</button></div></sc-if>
+      </section>
+      </sc-if>
+      <sc-if value="{{st.quote.locked}}" hint-placeholder-val="{{ false }}"><div class="lockc" style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 18px; border: 1.5px dashed var(--ln2,#d8cdea); background: rgba(255,255,255,.55); color: var(--mut2,#8a8296)"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--tr2,#ece6f5); display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b style="font-size: 16px">{{st.quote.num}} · {{st.quote.name}}</b><span style="margin-left: auto; font-size: 13px">{{st.quote.lockTxt}}</span></div></sc-if>
+      <sc-if value="{{st.msg.open}}" hint-placeholder-val="{{ true }}">
+      <section id="yc-msg" data-ex="{{ex.y_msg}}" class="card rise d3 exdn" style="padding: 16px 18px">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px"><h2 style="font-size: 18px">{{st.msg.num}} · {{t.jMsg}}</h2><sc-if value="{{st.msg.done}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">✓ {{t.stDone}}</span></sc-if></div>
+        <textarea aria-label="{{t.msg}}" style="width: 100%; min-height: 110px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--ln,#e8e1f2); font: 500 14px/1.5 Montserrat, sans-serif" value="{{msg}}"></textarea>
+        <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap">
+          <button type="button" class="btn p" onClick="{{copyQ}}">Copy</button>
+          <button type="button" class="btn" onClick="{{saveQ}}">{{t.save}}</button>
+          <button type="button" class="btn g" onClick="{{openWin}}" style="margin-left: auto"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{t.win}}</button>
+        </div>
+      </section>
+      </sc-if>
+      <sc-if value="{{st.msg.locked}}" hint-placeholder-val="{{ false }}"><div class="lockc" style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 18px; border: 1.5px dashed var(--ln2,#d8cdea); background: rgba(255,255,255,.55); color: var(--mut2,#8a8296)"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--tr2,#ece6f5); display: grid; place-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b style="font-size: 16px">{{st.msg.num}} · {{st.msg.name}}</b><span style="margin-left: auto; font-size: 13px">{{st.msg.lockTxt}}</span></div></sc-if>
+    </div>
+  </main>
+
+  <sc-if value="{{winOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="ov" style="position: absolute; inset: 0; z-index: 100; background: rgba(29,20,48,.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 150px">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="wint" style="width: 660px; background: var(--sf,#fff); border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(29,20,48,.3)">
+        <sc-if value="{{win1}}" hint-placeholder-val="{{ true }}">
+          <h2 id="wint" style="font-size: 22px">WIN · {{prodName}} · NORTHWIND</h2>
+          <p class="muted" style="margin: 4px 0 16px; font-size: 14px">{{t.winSub}}</p>
+          <div style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--ln,#e8e1f2)">
+            <span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--fill,#4d148c); color: #fff; display: grid; place-items: center; font-weight: 700">1</span>
+            <div style="flex: 1"><b>{{t.sms}}</b><div class="muted" style="font-size: 13px; margin: 2px 0 10px">{{t.smsSub}}</div>
+              <label class="lbl" for="jobno">{{t.jobNo}}</label>
+              <input id="jobno" class="inp" value="{{job}}" onInput="{{onJob}}" style="width: 100%; height: 50px; font-weight: 700; font-size: 17px; letter-spacing: .5px; border-color: {{jobLine}}">
+              <div style="font-size: 12px; margin-top: 4px; font-weight: 600; color: {{jobInk}}">{{jobMsg}}</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--ln,#e8e1f2); margin-top: 10px">
+            <span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--fill,#4d148c); color: #fff; display: grid; place-items: center; font-weight: 700">2</span>
+            <div style="flex: 1"><b>{{t.folders}}</b>
+              <div style="display: grid; gap: 6px; font-size: 13px; margin-top: 8px">
+                <div style="padding: 8px 10px; border-radius: 10px; background: var(--bg,#f6f3fb)"><b>{{t.shared}}:</b> AOG › {{t.custs}} › NORTHWIND › 2026 › <b style="color: var(--br,#4d148c)">{{job}}</b></div>
+                <div style="padding: 8px 10px; border-radius: 10px; background: var(--bg,#f6f3fb)"><b>{{t.internal}}:</b> AOG › Jobs › 2026 › <b style="color: var(--br,#4d148c)">{{job}}</b></div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px"><button type="button" class="btn" onClick="{{closeWin}}">{{t.later}}</button><button type="button" class="btn p" onClick="{{doWin}}" disabled="{{jobBad}}">{{t.create}}</button></div>
+        </sc-if>
+        <sc-if value="{{win2}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c); display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h2 style="font-size: 22px">{{t.opened}} {{job}}</h2></div>
+          <ul style="margin: 12px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.8"><li>{{t.done1}}</li><li>{{t.done2}} ({{milesN}})</li><li>{{t.done3}}</li></ul>
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px"><button type="button" class="btn" onClick="{{sendFolder}}">{{t.sendLink}}</button><a href="ChiTietLo.dc.html" class="btn p">{{t.openLot}} →</a></div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),prod:'obc',dir:'ex',off:{},win:0,job:'EXHANA26120016'};}
+/*@MIX*/
+  histKeys(){return ['prod','dir','off','dn','job'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({stDone:'Đã xong',stTodo:'Chưa xong',nextTo:'Xong, sang bước',lockAfter:'Mở sau khi xong bước',prodHint:'bấm chọn để mở bước 2',jumpL:'Các phần của yêu cầu',jProd:'Loại hình',jInfo:'Thông tin',jScope:'Phạm vi',jFlights:'Chuyến bay',jQuote:'Báo giá',jMsg:'Gửi khách',filled:'phần đã đủ',custFiles:'Tài liệu khách gửi',upTitle:'Tải email, packing list, ảnh hàng',upHint:'kéo thả hoặc bấm để chọn · dùng để điền form nhanh hơn',title:'Yêu cầu mới',sub:'chọn loại hình trước: phạm vi, chứng từ, mốc và báo giá đổi theo',prod:'Loại hình',info:'Thông tin lô',cust:'Khách hàng',dir:'Chiều',cneePhone:'SĐT người nhận',shipperPhone:'SĐT shipper (nhà máy)',req:'Yêu cầu gốc của khách (dán nguyên văn)',scope:'Phạm vi công việc',scopeSub:'bấm để bật / tắt',docsNeed:'Chứng từ cần có',milesGen:'Mốc sẽ tạo',flights:'Chuyến ứng viên',find:'Tìm lại',excluded:'1 chuyến bị loại: JL 752, transit NRT 2 giờ 10, dưới mức tối thiểu 3 giờ.',quote:'Báo giá',formula:'Bảng công thức',total:'Giá báo khách',quoteNote:'Tính bằng bảng Excel ở Quản trị › Công thức giá · số mẫu.',msg:'Tin báo giá gửi khách · EN',save:'Lưu · chờ khách',win:'Khách đồng ý · WIN',winSub:'Làm 2 bước rồi lô chuyển sang Đang làm.',sms:'Vào SMS tạo JOB, dán số JOB vào đây',smsSub:'SMS là hệ thống xuất hoá đơn, tạm làm tay.',jobNo:'Số JOB',folders:'Tạo folder lô trên SharePoint AOG',shared:'Chia sẻ với khách',internal:'Nội bộ',custs:'Khách hàng',later:'Để sau',create:'Tạo folder & mở lô',opened:'Đã mở lô',done1:'2 folder đã tạo trên SharePoint AOG.',done2:'Lô chuyển sang Đang làm, mốc đã sinh theo phạm vi',done3:'Nhật ký lô ghi: Chưa bắt đầu → Đang làm.',sendLink:'Gửi link folder cho khách',openLot:'Mở chi tiết lô',jobOk:'Đúng định dạng JOB · chưa trùng lô nào',jobBad:'Sai định dạng. Ví dụ: EXHANA26120016 (EX/IM/LO + HAN/SAN + A, hoặc TRAANA cho ngoài ↔ ngoài, + năm tháng + số)',copied:'Đã copy tin báo giá',savedQ:'Đã lưu, lô ở Follow-up chờ khách phản hồi',found:'Đã tìm lại chuyến',sent:'Đã gửi link folder cho khách',ex:'Xuất',im:'Nhập',x:'Ngoài ↔ ngoài',xNote:'Không qua hải quan Việt Nam: hải quan hai đầu do agent làm, mốc tính theo giờ địa phương của điểm đi và điểm đến.'},
+      {stDone:'Done',stTodo:'Not done yet',nextTo:'Done, go to step',lockAfter:'Opens after step',prodHint:'pick one to open step 2',jumpL:'Request sections',jProd:'Product',jInfo:'Details',jScope:'Scope',jFlights:'Flights',jQuote:'Quote',jMsg:'Send',filled:'sections complete',custFiles:'Customer files',upTitle:'Upload email, packing list, cargo photos',upHint:'drag and drop or click · speeds up filling the form',title:'New request',sub:'pick the product first: scope, documents, milestones and quote follow it',prod:'Product',info:'Shipment details',cust:'Customer',dir:'Direction',cneePhone:'Consignee phone',shipperPhone:'Shipper (factory) phone',req:'Customer\'s original request (paste as is)',scope:'Scope of work',scopeSub:'click to toggle',docsNeed:'Documents needed',milesGen:'Milestones to create',flights:'Candidate flights',find:'Search again',excluded:'1 flight excluded: JL 752, 2 h 10 transit at NRT, below the 3 h minimum.',quote:'Quote',formula:'Formula sheet',total:'Price to customer',quoteNote:'Calculated with the Excel sheet in Admin › Price formula · sample figures.',msg:'Quote message to customer · EN',save:'Save · awaiting customer',win:'Customer accepted · WIN',winSub:'Do these 2 steps and the shipment moves to Processing.',sms:'Create the JOB in SMS, paste the JOB number here',smsSub:'SMS is the invoicing system, manual for now.',jobNo:'JOB number',folders:'Create shipment folders on AOG SharePoint',shared:'Shared with customer',internal:'Internal',custs:'Customers',later:'Later',create:'Create folders & open',opened:'Opened shipment',done1:'2 folders created on AOG SharePoint.',done2:'Shipment moved to Processing, milestones created from scope',done3:'Log: Not started → Processing.',sendLink:'Send folder link to customer',openLot:'Open shipment',jobOk:'Valid JOB format · no duplicate',jobBad:'Wrong format. Example: EXHANA26120016 (EX/IM/LO + HAN/SAN + A, or TRAANA for cross-trade, + year month + number)',copied:'Quote message copied',savedQ:'Saved; it waits in Follow-up for the customer',found:'Flights refreshed',sent:'Folder link sent to customer',ex:'Export',im:'Import',x:'Cross-trade',xNote:'No Vietnam customs: agents clear at both ends, milestones use local time at origin and destination.'});
+    const ICON={obc:'M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16v14H4z',af:'M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z',tran:'M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3',rail:'M8 3h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM4 11h16M8 19l-2 3M16 19l2 3',sea:'M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1M19.4 16 21 11l-9-4-9 4 1.6 5M12 2v5',pet:'M11 5a2 2 0 1 0 0 .01M18 7a2 2 0 1 0 0 .01M20 14a2 2 0 1 0 0 .01M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z',imp:'M12 3v12M7 10l5 5 5-5M5 21h14',oth:'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'};
+    const done=(...ks)=>{const d={...(this.state.dn||{})};let ch=false;for(const x of ks)if(!d[x]){d[x]=1;ch=true;}if(ch)this.setState({dn:d});};
+    const prods=Object.keys(PROD).map(k=>{const on=k===this.state.prod;return{label:PROD[k][en],icon:ICON[k],selStr:on?'true':'false',bg:on?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:on?'#fff':'var(--br,#4d148c)',line:on?'var(--fill,#4d148c)':'var(--ln,#e8e1f2)',pick:()=>{const d={...(this.state.dn||{}),prod:1};this.setState({prod:k,off:{},dn:d});setTimeout(()=>{try{const el=document.getElementById('yc-info');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}},120);}};});
+    const SC={obc:[['Vé máy bay','Flight ticket',1180],['First mile','First mile',100],['Hải quan xuất','Export customs',70],['Flyer','Flyer',400],['Excess hành lý','Excess baggage',1869],['Hải quan nhập','Import customs',150],['Last mile','Last mile',180]],
+      af:[['Hải quan xuất','Export customs',70],['First mile','First mile',120],['Kho sân bay đi','AOL handling',60],['Cước hàng không','Airfreight',980],['Kho sân bay đến','AOD handling',80],['Last mile','Last mile',150]],
+      tran:[['Chặng 1','Leg 1',620],['Kho ngoại quan','Bonded warehouse',90],['Hải quan','Customs',120],['Chặng 2','Leg 2',540]],
+      rail:[['Thuê container','Container lease',450],['Trucking','Trucking',300],['Hải quan','Customs',120],['Cước đường sắt','Rail freight',3200],['Handling biên giới','Border handling',250]],
+      sea:[['Booking','Booking',0],['Trucking','Trucking',180],['Hải quan','Customs',90],['Hun trùng','Fumigation',60],['Kiểm dịch thực vật','Phytosanitary',50],['Cước biển','Ocean freight',1450]],
+      pet:[['Cấy microchip','Microchip',40],['Tiêm dại','Rabies vaccine',30],['Test máu','Blood test',220],['Giấy kiểm dịch','Health certificate',80],['Booking manifest','Manifest booking',950],['Nhập đầu kia','Destination import',300]],
+      imp:[['Booking','Booking',0],['Hải quan nhập','Import customs',90],['Nộp thuế','Duty payment',0],['Lấy hàng kho','Warehouse pickup',60],['Giao hàng','Delivery',150],['C/O','C/O',40]],
+      oth:[['Trucking xuyên biên giới','Cross-border trucking',2600],['Hàng TMĐT','E-commerce parcels',300],['Handling nội địa','Inland handling',200]]};
+    const DOCS={obc:L('INV, PKL, vé máy bay, hộ chiếu flyer','INV, PKL, flight ticket, flyer passport'),af:L('INV, PKL, MSDS nếu hàng DG','INV, PKL, MSDS if DG'),tran:L('Pre-alert, AWB chặng 1, INV, PKL','Pre-alert, leg 1 AWB, INV, PKL'),rail:L('Booking (NLS), INV, PKL, ảnh đóng hàng','Booking (NLS), INV, PKL, stuffing photos'),sea:L('Booking, INV, PKL, VGM, SI','Booking, INV, PKL, VGM, SI'),pet:L('Microchip, kết quả test dại, giấy kiểm dịch VN (ETD−2), giấy uỷ quyền chủ','Microchip, rabies test, VN health certificate (ETD−2), owner authorisation'),imp:L('Pre-alert, AWB/BL, INV, PKL, C/O','Pre-alert, AWB/BL, INV, PKL, C/O'),oth:L('INV, PKL, CMR','INV, PKL, CMR')};
+    const k=this.state.prod;const off=this.state.off;
+    const X=this.state.dir==='x';
+    const XL={'Hải quan xuất':['Hải quan đầu đi (agent)','Origin customs (agent)'],'Hải quan nhập':['Hải quan đầu đến (agent)','Destination customs (agent)'],'Hải quan':['Hải quan hai đầu (agent)','Customs at both ends (agent)']};
+    const SCk=SC[k].map(x=>X&&XL[x[0]]?[XL[x[0]][0],XL[x[0]][1],x[2]]:x);
+    const scope=SCk.map((s,i)=>{const on=!off[i];return{label:s[en],mark:on?'✓':'+',onStr:on?'true':'false',bg:on?'var(--sel,#efe6fb)':'var(--sf,#fff)',ink:on?'var(--br,#4d148c)':'var(--mut,#5d5470)',line:on?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',toggle:()=>{const o={...off};if(o[i])delete o[i];else o[i]=1;this.setState({off:o});}};});
+    const onS=SCk.filter((_,i)=>!off[i]);
+    const profit=k==='obc'?300:150;const fmt=(n)=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const lines=[...onS.filter(s=>s[2]>0).map(s=>({item:s[en],amt:fmt(s[2])})),{item:L('Lợi nhuận','Profit'),amt:fmt(profit)}];
+    const total=onS.reduce((a,s)=>a+s[2],0)+profit;
+    const isAir=k==='obc'||k==='af';
+    const dirs=[['ex',T.ex],['im',T.im],['x',T.x]].map(([v,l])=>({label:l,ink:v===this.state.dir?'#fff':'var(--mut,#5d5470)',pick:()=>this.setState({dir:v,job:v==='x'?'TRAANA26120023':(v==='im'?'IMHANA26120016':'EXHANA26120016')})}));
+    const fields0=[{id:'o',label:L('Điểm đi','Origin'),value:'HAN',hint:L('Hà Nội · UTC+7','Hanoi · UTC+7')},{id:'d',label:L('Điểm đến','Destination'),value:'ORD',hint:L('Chicago · UTC−6','Chicago · UTC−6')},{id:'r',label:L('Hàng sẵn sàng (giờ VN)','Cargo ready (VN time)'),value:'03/12 09:00',hint:L('= 20:00 02/12 giờ ORD','= 20:00 02/12 ORD time')},{id:'dl',label:L('Hạn giao (giờ ORD)','Deadline (ORD time)'),value:'04/12 12:00',hint:L('= 01:00 05/12 giờ VN','= 01:00 05/12 VN time')},{id:'cm',label:L('Hàng hoá','Commodity'),value:L('Linh kiện máy bay','Aircraft parts'),hint:L('không phải DG','non-DG')},{id:'wt',label:L('Kiện · kg','Pieces · kg'),value:'12 · 186',hint:L('kg tính cước 190','chargeable 190 kg')}];
+    const fields=X?fields0.map(f=>f.id==='o'?{...f,value:'PUS',hint:L('Busan · UTC+9','Busan · UTC+9')}:f.id==='d'?{...f,value:'VVO',hint:L('Vladivostok · UTC+10','Vladivostok · UTC+10')}:f.id==='r'?{...f,label:L('Hàng sẵn sàng (giờ PUS)','Cargo ready (PUS time)'),hint:L('= 07:00 giờ VN','= 07:00 VN time')}:f.id==='dl'?{...f,label:L('Hạn giao (giờ VVO)','Deadline (VVO time)'),hint:L('= 09:00 giờ VN','= 09:00 VN time')}:f):fields0;
+    const flights=[{no:'VN 1',time:'03/12 16:55 HAN → NRT → 04/12 07:40 ORD',fare:L('Vé 1,180 USD','Fare 1,180 USD'),ink:'var(--ink,#1d1430)'},{no:'CX 792',time:'03/12 18:30 HAN → HKG → 04/12 09:15 ORD',fare:L('Vé 1,320 USD','Fare 1,320 USD'),ink:'var(--ink,#1d1430)'},{no:'KE 452',time:'03/12 23:10 HAN → ICN → 04/12 10:05 ORD',fare:L('Vé 1,050 USD','Fare 1,050 USD'),ink:'var(--ink,#1d1430)'},{no:'JL 752',time:'03/12 13:00 HAN → NRT (transit 2 h 10)',fare:L('Loại','Excluded'),ink:'#a0978f'}];
+    const msg='Dear customer, our '+PROD[k][1]+' quotation for '+(X?'PUS → VVO':'HAN → ORD')+' (12 pcs, 186 kg): '+fmt(total)+' USD all-in'+(isAir?', flight VN 1 via NRT':'')+'. Scope: '+onS.map(s=>s[1]).join(', ')+'. Valid for 2 hours. Please confirm to proceed.';
+    const job=this.state.job;const ok=/^((EX|IM|LO)(HAN|SAN)A|TRAANA)\d{8}$/.test(job.trim());
+    const dn=this.state.dn||{};
+    const JK=[['prod','yc-prod',T.jProd],['info','yc-info',T.jInfo],['scope','yc-scope',T.jScope]].concat(isAir?[['flights','yc-flights',T.jFlights]]:[]).concat([['quote','yc-quote',T.jQuote],['msg','yc-msg',T.jMsg]]);
+    const unlocked=i=>JK.slice(0,i).every(j=>dn[j[0]]);
+    const ji=Math.max(0,JK.findIndex(j=>j[1]===this.state.jump));
+    const goTo=(id)=>{this.setState({jump:id});setTimeout(()=>{try{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}},80);};
+    const st={flights:{open:false,locked:false,done:false,canNext:false,num:'',name:T.jFlights}};
+    JK.forEach(([k,id,label],i)=>{const op=unlocked(i);const nx=JK[i+1];st[k]={num:String(i+1),name:label,open:op,locked:!op,done:!!dn[k],canNext:op&&!dn[k]&&k!=='prod'&&k!=='msg',nextTxt:nx?T.nextTo+' '+(i+2)+' · '+nx[2]:'',lockTxt:T.lockAfter+' '+i,next:()=>{this.setState({dn:{...(this.state.dn||{}),[k]:1}});if(nx)goTo(nx[1]);}};});
+    const jumps=JK.map(([k,id,label],i)=>{const op=unlocked(i),ok=!!dn[k],cur=i===ji;return{label,cur:cur?'step':'false',dis:op?'false':'true',op:op?1:.45,cur2:op?'pointer':'not-allowed',ink:cur?'#fff':'var(--mut,#5d5470)',mark:ok?'✓':String(i+1),tip:ok?T.stDone:(op?T.stTodo:T.lockAfter+' '+i),dotBg:cur?(ok?'#2fa36b':'rgba(255,255,255,.25)'):ok?'var(--gbg,#dcf3e6)':'var(--sel2,#e2d6f3)',dotInk:cur?'#fff':ok?'var(--gtx,#1d6b3c)':'var(--br,#4d148c)',go:()=>{if(op)goTo(id);}};});
+    const doneN=JK.filter(j=>dn[j[0]]).length;
+    return {...B,jumps,jmpGlide:'translateX('+(ji*170)+'px)',doneSteps:doneN+'/'+JK.length+' '+T.filled,st,t:T,prods,dirs,dirGlide:'translateX('+(['ex','im','x'].indexOf(this.state.dir)*100)+'%)',isX:this.state.dir==='x',fields,reqTxt:'Need '+PROD[k][1]+' '+(X?'PUS-VVO':'HAN-ORD')+' for 12 boxes, ready tomorrow 9am, must arrive before Thu noon local.',
+      scope,docsNeed:DOCS[k],milesN:onS.length*2+3,milesPreview:onS.slice(0,4).map(s=>s[en]).join(' → ')+(onS.length>4?' …':''),isAir,flights,findFlights:()=>this.toast(T.found),
+      lines,total:fmt(total),msg,copyQ:()=>{this.toast(T.copied);done('msg');},saveQ:()=>this.toast(T.savedQ),prodName:PROD[k][en],
+      winOpen:this.state.win>0,win1:this.state.win===1,win2:this.state.win===2,openWin:()=>this.setState({win:1}),closeWin:()=>this.setState({win:0}),doWin:()=>{if(ok){this.setState({win:2});done('msg');}},
+      job,onJob:(e)=>this.setState({job:e.target.value.toUpperCase()}),jobBad:!ok,jobMsg:ok?T.jobOk:T.jobBad,jobInk:ok?'var(--gtx,#1d6b3c)':'var(--rtx,#9b1c1c)',jobLine:ok?'var(--fill,#4d148c)':'#d93a3a',sendFolder:()=>this.toast(T.sent)};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản trị · Công thức giá</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1240px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="admin" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <nav class="rise tabrow" aria-label="{{t.admin}}" style="grid-column: span 12">
+      <div class="tabs"><span class="tgl" aria-hidden="true" style="width: 200px; transform: translateX(200px)"></span>
+        <a href="Report.dc.html" onClick="{{goRep}}" style="position: relative; width: 200px; height: 38px; display: inline-flex; align-items: center; justify-content: center; color: var(--mut,#5d5470); font: 600 14px Montserrat, sans-serif; text-decoration: none">{{t.aRep}}</a>
+        <span aria-current="page" style="position: relative; width: 200px; height: 38px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font: 600 14px Montserrat, sans-serif">{{t.formula}}</span>
+        <a href="Report.dc.html" onClick="{{goMs}}" style="position: relative; width: 200px; height: 38px; display: inline-flex; align-items: center; justify-content: center; color: var(--mut,#5d5470); font: 600 14px Montserrat, sans-serif; text-decoration: none">{{t.aMs}}</a>
+        <a href="Report.dc.html" onClick="{{goUsers}}" style="position: relative; width: 200px; height: 38px; display: inline-flex; align-items: center; justify-content: center; color: var(--mut,#5d5470); font: 600 14px Montserrat, sans-serif; text-decoration: none">{{t.aUsers}}</a>
+      </div>
+    </nav>
+    <div style="grid-column: span 8; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div class="tabrow"><div role="tablist" aria-label="{{t.tabsL}}" class="tabs"><span class="tgl" aria-hidden="true" style="width: {{tb.w}}px; transform: {{tb.glide}}"></span><sc-for list="{{tb.items}}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.onStr}}" onClick="{{b.pick}}" onKeyDown="{{b.key}}" style="width: {{tb.w}}px; color: {{b.ink}}">{{b.label}}<sc-if value="{{b.hasN}}" hint-placeholder-val="{{ false }}"><span class="tbn" style="background: {{b.nBg}}">{{b.n}}</span></sc-if></button></sc-for></div></div>
+      <sc-if value="{{tb.is_sheet}}" hint-placeholder-val="{{ true }}"><div class="tabpane">
+    <section data-ex="{{ex.q_sheet}}" class="card rise d1" style="padding: 18px 20px; position: relative; z-index: 5">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 12px">
+        <div style="margin-right: auto"><h1 style="font-size: 26px">{{t.title}}</h1><div class="muted" style="font-size: 13px">{{t.sub}}</div></div>
+        <div><span class="lbl">Preset</span><dc-import name="Dropdown" label="Preset" options="{{presets}}" value="{{preset0}}" on-change="{{onPreset}}" width="230px" hint-size="230px,44px"></dc-import></div>
+        <button type="button" class="btn" onClick="{{savePreset}}">{{t.saveNew}}</button>
+      </div>
+      <div style="display: flex; align-items: center; border: 1px solid var(--ln2,#d8cdea); border-radius: 12px; overflow: hidden; margin-bottom: 10px">
+        <span style="width: 64px; height: 42px; display: grid; place-items: center; background: var(--tr,#f0eaf8); color: var(--br,#4d148c); font: 700 14px Montserrat, sans-serif; border-right: 1px solid var(--ln2,#d8cdea)">{{cur.ref}}</span>
+        <span style="width: 40px; height: 42px; display: grid; place-items: center; color: var(--mut,#5d5470); font-style: italic; border-right: 1px solid var(--ln2,#d8cdea)">fx</span>
+        <input aria-label="{{t.fbar}} {{cur.ref}}" value="{{cur.f}}" readonly style="flex: 1; height: 42px; border: 0; outline: 0; padding: 0 12px; font: 600 14px ui-monospace, Consolas, monospace; color: var(--ink,#1d1430); background: var(--sf,#fff)">
+      </div>
+      <div style="border: 1px solid var(--ln2,#d8cdea); border-radius: 12px; overflow: hidden; font-size: 13px">
+        <div style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) 120px 62px 60px 66px 110px minmax(0, 1fr); background: var(--tr,#f0eaf8); color: var(--mut,#5d5470); font: 700 11px Montserrat, sans-serif">
+          <span style="padding: 8px 0"></span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea)">A · {{t.item}}</span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea); text-align: right">B · {{t.unit}}</span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea)">C · {{t.cur}}</span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea); text-align: right">D · {{t.qty}}</span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea); text-align: right">E · {{t.factor}}</span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea); text-align: right">F · USD</span><span style="padding: 8px; border-left: 1px solid var(--ln2,#d8cdea)">G · {{t.assign}}</span>
+        </div>
+        <sc-for list="{{sheet}}" as="x" hint-placeholder-count="20">
+          <div style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) 120px 62px 60px 66px 110px minmax(0, 1fr); border-top: 1px solid var(--ln,#ece6f4); background: {{x.rowBg}}; align-items: stretch">
+            <span style="padding: 7px 0; text-align: center; font-size: 11px; color: var(--mut2,#8a8296); background: var(--sf2,#faf8fd)">{{x.n}}</span>
+            <span style="padding: 7px 8px; border-left: 1px solid var(--ln,#ece6f4); font-weight: {{x.aw}}; color: {{x.aInk}}; font-size: {{x.afs}}">{{x.a}}</span>
+            <input aria-label="B{{x.n}}" value="{{x.b}}" readOnly="{{x.ro}}" onInput="{{x.setB}}" onFocus="{{x.pickB}}" style="border: 0; border-left: 1px solid var(--ln,#ece6f4); padding: 0 8px; text-align: right; font: 600 13px Montserrat, sans-serif; background: {{x.bBg}}; color: var(--ink,#1d1430); min-width: 0">
+            <span style="padding: 7px 8px; border-left: 1px solid var(--ln,#ece6f4); color: var(--mut,#5d5470)">{{x.c}}</span>
+            <input aria-label="D{{x.n}}" value="{{x.d}}" readOnly="{{x.ro2}}" onInput="{{x.setD}}" onFocus="{{x.pickD}}" style="border: 0; border-left: 1px solid var(--ln,#ece6f4); padding: 0 8px; text-align: right; font: 600 13px Montserrat, sans-serif; background: transparent; min-width: 0">
+            <input aria-label="E{{x.n}}" value="{{x.e}}" readOnly="{{x.ro2}}" onInput="{{x.setE}}" onFocus="{{x.pickE}}" style="border: 0; border-left: 1px solid var(--ln,#ece6f4); padding: 0 8px; text-align: right; font: 600 13px Montserrat, sans-serif; background: transparent; min-width: 0">
+            <button type="button" class="xc" onClick="{{x.pickF}}" aria-label="F{{x.n}}" style="padding: 7px 8px; border: 0; border-left: 1px solid var(--ln,#ece6f4); background: {{x.fBg}}; box-shadow: {{x.fRing}}; text-align: right; font: 700 13px Montserrat, sans-serif; color: {{x.fInk}}; cursor: pointer">{{x.f}}</button>
+            <span style="padding: 5px 8px; border-left: 1px solid var(--ln,#ece6f4); display: flex; align-items: center"><span class="chip" style="font-size: 11px; background: {{x.gBg}}; color: {{x.gInk}}">{{x.g}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--sf2,#faf7fe); border: 1px solid var(--ln,#e8e1f2)">
+        <b>{{t.cell}} {{cur.ref}}</b><span class="muted">{{t.assignTo}}</span>
+        <dc-import name="Dropdown" label="{{t.assign}}" options="{{targets}}" value="{{cur.target}}" width="230px" hint-size="230px,44px"></dc-import>
+        <button type="button" class="btn p" onClick="{{apply}}">{{t.apply}}</button>
+        <span class="muted" style="font-size: 12px; flex-basis: 100%">{{t.help}}</span>
+      </div>
+    </section>
+      </div></sc-if>
+      <sc-if value="{{tb.is_hist}}" hint-placeholder-val="{{ false }}"><div class="tabpane">
+      <section class="card" style="padding: 18px 20px">
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px"><h2 style="font-size: 20px; flex: 1">{{t.histT}}</h2><span class="muted" style="font-size: 12px">{{t.histSub}}</span></div>
+        <sc-for list="{{hist}}" as="h" hint-placeholder-count="6">
+          <div class="row" style="display: grid; grid-template-columns: 56px 130px minmax(0, 1fr) 110px; gap: 10px; align-items: center; padding: 10px 6px; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px">
+            <span class="chip" style="background: {{h.bg}}; color: {{h.ink}}">{{h.v}}</span>
+            <span class="muted">{{h.when}} · {{h.who}}</span>
+            <span>{{h.what}}</span>
+            <sc-if value="{{h.old}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn s" onClick="{{h.restore}}">{{t.restore}}</button></sc-if>
+          </div>
+        </sc-for>
+      </section>
+      </div></sc-if>
+    </div>
+    <aside style="grid-column: span 4; display: flex; flex-direction: column; gap: 14px">
+      <section data-ex="{{ex.q_result}}" class="rise d2" style="background: var(--fill,#4d148c); color: #fff; border-radius: 18px; padding: 20px">
+        <div style="font-size: 13px; opacity: .85">{{t.result}}</div>
+        <div style="font: 700 44px Quicksand, sans-serif; margin: 6px 0">{{total}} <span style="font-size: 18px">USD</span></div>
+        <div style="font-size: 13px; opacity: .85">{{t.ver}}</div>
+      </section>
+      <section class="card rise d3" style="padding: 16px 18px">
+        <b style="display: block; font: 700 16px Quicksand, sans-serif; margin-bottom: 8px">{{t.importT}}</b>
+        <dc-import name="Upload" uid="xls" lang="{{lang}}" title="{{t.upTitle}}" hint="{{t.upHint}}" seed="" accept=".xlsx,.xls,.csv" compact="{{ true }}" hint-size="100%,70px"></dc-import>
+      </section>
+      <section data-ex="{{ex.q_preview}}" class="card rise d3" style="padding: 18px 20px">
+        <div class="muted" style="font-size: 11px; font-weight: 700; letter-spacing: .5px">TRUSTANA VIETNAM · aog@trustana.vn</div>
+        <h3 style="font-size: 18px; margin: 6px 0 2px">Quotation for OBC Service HAN-SIN</h3>
+        <div class="muted" style="font-size: 12px; margin-bottom: 8px">386 kg · 22 pcs · SQ191 04/11 HAN 12:45 → SIN 17:20</div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--ln,#e8e1f2)"><b>Price</b><b>{{total}} USD</b></div>
+        <div class="muted" style="font-size: 12px">Subject to inspection · customs at destination excluded, broker required.</div>
+        <button type="button" class="btn s" onClick="{{copyQuote}}" style="margin-top: 10px">{{t.copyQuote}}</button>
+      </section>
+      <section data-ex="{{ex.q_legend}}" class="card rise d4" style="padding: 16px 18px">
+        <h3 style="font-size: 16px; margin-bottom: 8px">{{t.legend}}</h3>
+        <div style="display: grid; gap: 8px; font-size: 13px"><span><span class="chip" style="background: var(--bbg,#e6f0fd); color: var(--btx,#1f5fbf)">{{t.lot}}</span> {{t.lotD}}</span><span><span class="chip" style="background: var(--sel,#efe6fb); color: var(--br,#4d148c)">{{t.set}}</span> {{t.setD}}</span><span><span class="chip" style="background: var(--abg,#fdecd8); color: var(--atx,#a94308)">{{t.out}}</span> {{t.outD}}</span></div>
+      </section>
+      <p class="muted" style="margin: 0; font-size: 12px">{{t.note}}</p>
+    </aside>
+  </main>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),cell:'F20',v:{}};}
+/*@MIX*/
+  histKeys(){return ['v'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;
+    const T=L({tabsL:'Công thức giá',tSheet:'Bảng tính',tHist:'Lịch sử phiên bản',aRep:'Báo cáo',aMs:'Mẫu mốc',aUsers:'Người dùng & quyền',histT:'Lịch sử phiên bản',histSub:'mỗi lần lưu là một phiên bản; báo giá đã gửi giữ phiên bản lúc gửi',restore:'Khôi phục',restored:'Đã khôi phục phiên bản ',importT:'Nhập bảng giá từ Excel',upTitle:'Tải file Excel báo giá đang dùng',upHint:'giữ nguyên công thức, ô tham chiếu sẽ tự nhận',admin:'Quản trị',formula:'Công thức giá',setup:'Khởi tạo',title:'Bảng tính giá OBC',sub:'gõ như Excel: sửa ô B, D, E là cột F tự tính lại; mọi trang của web dùng bảng này',saveNew:'Lưu thành preset mới',fbar:'Công thức ô',item:'Khoản mục',unit:'Đơn giá',cur:'Tiền',qty:'SL',factor:'Hệ số',assign:'Gán cho web',cell:'Ô',assignTo:'gán vào',apply:'Áp dụng cho công thức',help:'Ô xanh lấy từ lô, ô tím là cài đặt. Tiền VND tự đổi theo tỷ giá ở B6. Dán bảng từ Excel vào được.',result:'Giá báo khách · lô mẫu HAN → SIN',ver:'Preset OBC chuẩn · v2 · sửa bởi Ryan 02/12',copyQuote:'Copy báo giá cho khách',legend:'Màu của ô',lot:'Dữ liệu lô',lotD:'tự điền khi chọn lô',set:'Cài đặt',setD:'Pricing sửa, có lịch sử',out:'Kết quả',outD:'web dùng để báo giá',note:'Cách tính lấy theo file Guideline-OBC-Operation của team (sheet Quotation). Chờ Pricing chốt tỷ giá và hệ số.',applied:'Đã gán ô ',to:' vào ',savedP:'Đã lưu preset mới · v3',copied:'Đã copy báo giá',switched:'Đã mở preset ',none:'—'},
+      {tabsL:'Price formula',tSheet:'Sheet',tHist:'Version history',aRep:'Reports',aMs:'Milestone templates',aUsers:'Users & roles',histT:'Version history',histSub:'every save is a version; sent quotes keep the version they were sent with',restore:'Restore',restored:'Restored version ',importT:'Import a price sheet from Excel',upTitle:'Upload the Excel quotation in use',upHint:'formulas are kept; referenced cells are picked up',admin:'Admin',formula:'Price formula',setup:'Setup',title:'OBC price sheet',sub:'works like Excel: edit cells B, D, E and column F recalculates; every page of the web uses this sheet',saveNew:'Save as new preset',fbar:'Formula of cell',item:'Item',unit:'Unit price',cur:'Cur.',qty:'Qty',factor:'Factor',assign:'Used by web as',cell:'Cell',assignTo:'assign to',apply:'Apply to formula',help:'Blue cells come from the shipment, purple are settings. VND converts at the rate in B6. You can paste a range from Excel.',result:'Price to customer · sample HAN → SIN',ver:'Preset OBC standard · v2 · edited by Ryan 02/12',copyQuote:'Copy quote for customer',legend:'Cell colours',lot:'Shipment data',lotD:'filled when a shipment is picked',set:'Settings',setD:'edited by Pricing, with history',out:'Result',outD:'used by the web to quote',note:'Logic taken from the team\'s Guideline-OBC-Operation file (Quotation sheet). Pricing to confirm FX and factors.',applied:'Assigned cell ',to:' to ',savedP:'New preset saved · v3',copied:'Quote copied',switched:'Opened preset ',none:'—'});
+    const v=this.state.v;const num=(k,d)=>{const x=v[k];if(x===undefined)return d;const n=parseFloat(String(x).replace(/,/g,''));return isNaN(n)?0:n;};
+    const raw=(k,d)=>v[k]!==undefined?v[k]:String(d);
+    const fx=num('B6',25500);
+    const H=(a)=>({kind:'head',a});const I=(a,b,k)=>({kind:k,a,b});
+    const R=(a,b,c,d,e,g)=>({kind:'line',a,b,c,d,e,g});
+    const rows=[H(L('ĐẦU VÀO TỪ LÔ','SHIPMENT INPUT')),I(L('Tuyến','Route'),'HAN → SIN','lot'),I(L('Trọng lượng (kg) · số kiện','Gross kg · pieces'),'386 · 22','lot'),I(L('Chuyến bay','Flight'),'SQ191 04/11','lot'),
+      H(L('CÀI ĐẶT','SETTINGS')),{kind:'set',a:L('Tỷ giá VND / USD','FX VND per USD'),b:25500,key:'B6'},{kind:'set',a:L('Hệ số VAT, phí','VAT, fee factor'),b:1.08,key:'B7'},
+      H(L('KHOẢN MỤC','LINE ITEMS')),
+      R(L('Vé điều flyer SGN → HAN','Repo ticket SGN → HAN'),0,'VND',1,1,''),R(L('Vé máy bay','Flight ticket'),9000000,'VND',3,1,L('Tiền vé','Ticket')),R(L('Vé chiều về','Return flight'),6500000,'VND',3,1.08,L('Tiền vé','Ticket')),R(L('Ngày công flyer','Flyer working days'),200,'USD',3,1.25,L('Phí flyer','Flyer fee')),R(L('Khách sạn + taxi','Hotel + taxi'),100,'USD',3,1.2,L('Phí flyer','Flyer fee')),R('Last mile',1800000,'VND',0,1,''),R('Trucking',180,'USD',1,1,''),R(L('Hải quan','Customs'),70,'USD',1,1,''),R(L('Cuối tuần + ngoài giờ','Weekend + overtime'),150,'USD',1,1,''),R(L('Excess hành lý','Excess baggage'),18000000,'VND',1,1.08,'Excess'),R(L('Lợi nhuận','Profit'),300,'USD',1,1,L('Lợi nhuận','Profit')),
+      {kind:'out',a:L('GIÁ BÁO KHÁCH','PRICE TO CUSTOMER')}];
+    const fmt=(n)=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    let sum=0;const firstLine=rows.findIndex(r=>r.kind==='line')+1;const lastLine=rows.length-1;
+    const sheet=rows.map((r,i)=>{const n=i+1;const sel=(c)=>this.state.cell===c+n;const pick=(c)=>()=>this.setState({cell:c+n});
+      const base={n,a:r.a,aw:r.kind==='head'||r.kind==='out'?700:500,aInk:r.kind==='head'?'var(--mut,#5d5470)':'var(--ink,#1d1430)',afs:r.kind==='head'?'11px':'13px',rowBg:r.kind==='head'?'var(--sf2,#faf8fd)':'var(--sf,#fff)',g:'',gBg:'transparent',gInk:'var(--mut,#5d5470)',fBg:'var(--sf,#fff)',fRing:'none',fInk:'var(--ink,#1d1430)',f:'',ro:true,ro2:true,b:'',c:'',d:'',e:'',bBg:'var(--sf,#fff)',setB:()=>{},setD:()=>{},setE:()=>{},pickB:pick('B'),pickD:pick('B'),pickE:pick('B'),pickF:pick('F')};
+      if(r.kind==='lot')return{...base,b:r.b,bBg:'var(--bbg,#f3f8fe)',g:L('Dữ liệu lô','Shipment'),gBg:'var(--bbg,#e6f0fd)',gInk:'var(--btx,#1f5fbf)'};
+      if(r.kind==='set'){const bb=raw(r.key,r.b);return{...base,ro:false,ro2:true,b:bb,c:'',d:'',e:'',bBg:sel('B')?'var(--sel,#efe6fb)':'var(--sf2,#faf7fe)',g:L('Cài đặt','Setting'),gBg:'var(--sel,#efe6fb)',gInk:'var(--br,#4d148c)',setB:(e)=>this.setState({v:{...v,[r.key]:e.target.value}}),setD:()=>{},setE:()=>{},pickB:pick('B'),pickD:pick('B'),pickE:pick('B')};}
+      if(r.kind==='line'){const bv=num('B'+n,r.b),dv=num('D'+n,r.d),ev=num('E'+n,r.e);const usd=(r.c==='VND'?bv/fx:bv)*dv*ev;sum+=usd;
+        return{...base,ro:false,ro2:false,b:raw('B'+n,r.b),c:r.c,d:raw('D'+n,r.d),e:raw('E'+n,r.e),bBg:sel('B')?'var(--sel,#efe6fb)':'var(--sf,#fff)',f:fmt(usd),fBg:sel('F')?'var(--sel,#efe6fb)':'var(--sf,#fff)',fRing:sel('F')?'inset 0 0 0 2px var(--fill,#4d148c)':'none',g:r.g||T.none,gBg:r.g?'var(--abg,#fdecd8)':'transparent',gInk:r.g?'var(--atx,#a94308)':'var(--mut2,#8a8296)',
+          setB:(e)=>this.setState({v:{...v,['B'+n]:e.target.value}}),setD:(e)=>this.setState({v:{...v,['D'+n]:e.target.value}}),setE:(e)=>this.setState({v:{...v,['E'+n]:e.target.value}}),pickB:pick('B'),pickD:pick('D'),pickE:pick('E'),
+          formula:r.c==='VND'?'=B'+n+'/$B$6*D'+n+'*E'+n:'=B'+n+'*D'+n+'*E'+n};}
+      if(r.kind==='out')return{...base,f:fmt(sum),fBg:sel('F')?'var(--abg,#ffe9d6)':'var(--abg,#fff6ee)',fRing:sel('F')?'inset 0 0 0 2px var(--fill,#4d148c)':'none',fInk:'var(--atx,#a94308)',g:L('Giá bán báo khách','Price to customer'),gBg:'var(--abg,#fdecd8)',gInk:'var(--atx,#a94308)',formula:'=SUM(F'+firstLine+':F'+(lastLine)+')'};
+      return base;});
+    const cellRef=this.state.cell;const col=cellRef[0];const rn=parseInt(cellRef.slice(1),10);const row=sheet[rn-1]||{};const rr=rows[rn-1]||{};
+    let f='';if(col==='F')f=row.formula||'';else if(col==='B')f=row.b;else if(col==='D')f=row.d;else if(col==='E')f=row.e;
+    const targets=L('Giá bán báo khách|Tiền vé|Phí flyer|Excess|Lợi nhuận|Không gán','Price to customer|Ticket|Flyer fee|Excess|Profit|Not used');
+    const curTarget=rr.kind==='out'?targets.split('|')[0]:(rr.g||targets.split('|')[5]);
+    const presets=L('OBC chuẩn · v2|OBC 2 flyer · v1|Hàng không NFO · v1|Biển FCL · v1|Thú cưng · v1','OBC standard · v2|OBC 2 flyers · v1|Air NFO · v1|Sea FCL · v1|Pet · v1');
+    const tb=this.tabBar('fx',['sheet','hist'],[T.tSheet,T.tHist],190,[null,7]);['sheet','hist'].forEach(k=>tb['is_'+k]=tb.cur===k);
+    const HS=[['v7','02/12 10:20','Pricing Manager',L('Đổi hệ số OBC cuối tuần 1.25 → 1.2','Weekend OBC factor 1.25 → 1.2')],['v6','28/11 16:05','Pricing Manager',L('Thêm dòng phí xe sân bay','Added airport trucking line')],['v5','25/11 09:12','Ryan',L('Tỷ giá 25,400 → 25,500','FX 25,400 → 25,500')],['v4','20/11 14:30','Pricing Manager',L('Lợi nhuận cố định 250 → 300','Flat profit 250 → 300')],['v3','14/11 11:00','Ryan',L('Nhập bảng giá từ Excel Guideline-OBC','Imported Guideline-OBC Excel')],['v2','10/11 17:45','Ryan',L('Gán F20 làm tổng giá cho web','Assigned F20 as the web total')]];
+    const hist=HS.map((h,i)=>({v:h[0],when:h[1],who:h[2],what:h[3],old:i>0,bg:i===0?'var(--gbg,#dcf3e6)':'var(--tr,#f0eaf8)',ink:i===0?'var(--gtx,#1d6b3c)':'var(--mut,#5d5470)',restore:()=>this.toast(T.restored+h[0])}));
+    const goTab=(k)=>()=>{try{localStorage.setItem('ct-admintab',k);}catch(_){}};
+    return {...B,tb,hist,goRep:goTab('rep'),goMs:goTab('ms'),goUsers:goTab('users'),t:T,sheet,total:fmt(sum),cur:{ref:cellRef,f:String(f),target:curTarget},targets,presets,preset0:presets.split('|')[0],onPreset:(p)=>this.toast(T.switched+p),
+      apply:()=>this.toast(T.applied+cellRef+T.to+curTarget),savePreset:()=>this.toast(T.savedP),copyQuote:()=>this.toast(T.copied)};
+  }
+}
+</script>
+</body>
+</html>

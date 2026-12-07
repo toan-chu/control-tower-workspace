@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Follow-up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1080px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="follow" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px">
+    <div class="rise" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 16px">
+      <div style="margin-right: auto"><h1 style="font-size: 30px">{{t.title}}</h1><div class="muted" style="font-size: 14px; margin-top: 2px">{{t.sub}}</div></div>
+      <div class="seg"><span class="gl" aria-hidden="true" style="width: 130px; transform: {{whoGlide}}"></span><sc-for list="{{whos}}" as="w" hint-placeholder-count="2"><button type="button" onClick="{{w.pick}}" style="width: 130px; color: {{w.ink}}">{{w.label}}</button></sc-for></div>
+      <div><span class="lbl">{{t.prod}}</span><dc-import name="Dropdown" label="{{t.prod}}" options="{{prodOpts}}" value="{{allLbl}}" on-change="{{onProd}}" width="170px" hint-size="170px,44px"></dc-import></div>
+      <button type="button" class="btn p" onClick="{{weekly}}">{{t.weekly}}</button>
+    </div>
+    <sc-if value="{{warnOn}}" hint-placeholder-val="{{ true }}">
+      <div class="rise d1" role="alert" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: var(--rbg,#fde2e2); color: var(--rtx,#7a1414); margin-bottom: 16px"><b>{{warnN}}</b> {{t.warn}}<button type="button" class="btn s" onClick="{{showMissing}}" style="margin-left: auto; background: #9b1c1c; border-color: #9b1c1c; color: #fff">{{t.see}}</button></div>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start">
+      <sc-for list="{{cols}}" as="col" hint-placeholder-count="4">
+        <section data-ex="{{ex.f_col}}" class="rise" onDragOver="{{col.over}}" onDragLeave="{{col.leave}}" onDrop="{{col.drop}}" style="background: {{col.bg}}; outline: 2px dashed {{col.dash}}; outline-offset: -2px; border-radius: 18px; padding: 12px; min-height: 420px; transition: background .2s, outline-color .2s">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 4px 6px 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{col.dot}}"></span><b>{{col.label}}</b><span class="chip" style="margin-left: auto; background: var(--sf,#fff); color: var(--br,#4d148c)">{{col.n}}</span></div>
+          <sc-for list="{{col.cards}}" as="k" hint-placeholder-count="3">
+            <article class="card lift rise" draggable="{{k.dragOk}}" onDragStart="{{k.dragStart}}" onDragEnd="{{dragEnd}}" title="{{k.dragTip}}" style="padding: 12px 14px; margin-bottom: 10px; border-color: {{k.line}}; cursor: {{k.cursor}}; opacity: {{k.op}}">
+              <div style="display: flex; align-items: center; gap: 6px"><a href="ChiTietLo.dc.html" style="font-weight: 700; color: var(--br,#4d148c); text-decoration: none; font-size: 14px">{{k.job}}</a><span class="chip" style="margin-left: auto; font-size: 11px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{k.prod}}</span></div>
+              <div style="font-size: 13px; font-weight: 600; margin-top: 4px">{{k.cust}} <span class="muted" style="font-weight: 500">· {{k.route}}</span></div>
+              <div class="muted" style="font-size: 12px; margin-top: 4px">{{k.cur}}</div>
+              <div style="margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: {{k.nBg}}; color: {{k.nInk}}; font-size: 13px"><b>{{k.nextLbl}}</b> {{k.next}}</div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px">
+                <span title="{{k.pic}}" style="width: 28px; height: 28px; border-radius: 50%; background: var(--fill,#4d148c); color: #fff; display: grid; place-items: center; font: 700 11px Quicksand, sans-serif">{{k.ini}}</span>
+                <span class="chip {{k.cls}}" style="background: {{k.dBg}}; color: {{k.dInk}}">{{k.left}}</span>
+                <sc-if value="{{k.canBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn s" onClick="{{k.back}}" aria-label="{{k.backLbl}}" title="{{k.backLbl}}" style="margin-left: auto; width: 34px; padding: 0">←</button></sc-if>
+                <button type="button" class="btn s" onClick="{{k.act}}" style="margin-left: {{k.actMl}}">{{k.actLbl}}</button>
+              </div>
+            </article>
+          </sc-for>
+        </section>
+      </sc-for>
+    </div>
+  </main>
+  <sc-if value="{{undoOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="display: flex; align-items: center; gap: 14px; animation: pop .3s both">{{undoMsg}}<button type="button" onClick="{{undo}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: #ed7d31; color: #1d1430; font: 700 13px Montserrat, sans-serif; cursor: pointer">{{t.undo}}</button></div></sc-if>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),who:'all',prod:'all',moved:{},onlyMissing:false,drag:null,over:-1,undo:null};}
+  unmount2(){clearTimeout(this._u);}
+  mv(job,from,to,msg){this.setState({moved:{...this.state.moved,[job]:to},undo:{job,from,msg},drag:null,over:-1});clearTimeout(this._u);this._u=setTimeout(()=>this.setState({undo:null}),6000);}
+/*@MIX*/
+  histKeys(){return ['moved'];}
+  histExtra(){return {undo:null};}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({title:'Follow-up',sub:'bảng việc hằng ngày của CX: mọi lô chưa xong, xếp theo trạng thái',all:'Tất cả',mine:'Của tôi (Nancy)',prod:'Loại hình',weekly:'Tạo báo cáo tuần',undo:'Hoàn tác (Ctrl+Z)',backTo:'Lùi về ',dragTip:'Kéo sang cột khác để đổi trạng thái',warn:'lô đang chạy chưa có việc kế tiếp. Mỗi lô phải có người cầm việc tiếp theo.',see:'Xem các lô này',quotes:'Báo giá chờ khách',next:'Tiếp:',missing:'Chưa có việc kế tiếp',remind:'Nhắc khách',move:'Chuyển tiếp →',done:'Xong',moved:'Đã chuyển ',to:' sang ',reminded:'Đã soạn tin nhắc khách ',weeklyDone:'Đã tạo báo cáo tuần 49 từ nhật ký, xem ở Quản trị › Report',showAll:'Hiện tất cả'},
+      {title:'Follow-up',sub:'CX daily board: every unfinished shipment, grouped by status',all:'All',mine:'Mine (Nancy)',prod:'Product',weekly:'Build weekly report',warn:'active shipments have no next action. Every shipment needs an owner for the next step.',see:'Show them',quotes:'Quotes awaiting customer',next:'Next:',missing:'No next action',remind:'Remind',move:'Move on →',undo:'Undo (Ctrl+Z)',backTo:'Back to ',dragTip:'Drag to another column to change status',done:'Done',moved:'Moved ',to:' to ',reminded:'Reminder drafted for ',weeklyDone:'Week 49 report built from the log; see Admin › Report',showAll:'Show all'});
+    const chip={red:['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)'],amber:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],green:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],gray:['var(--tr,#f0eaf8)','var(--mut,#5d5470)']};
+    const flow=['ns','pr','ad','dn'];
+    const stOf=(s)=>this.state.moved[s.job]||s.st;
+    const missing=(s)=>!s.nextVi&&stOf(s)!=='dn';
+    const keep=SHIP.filter(s=>(this.state.who==='all'||s.pic==='Nancy')&&(this.state.prod==='all'||s.prod===this.state.prod)&&(!this.state.onlyMissing||missing(s)));
+    const card=(s)=>{const st=stOf(s);const m=missing(s);const d=chip[s.tone==='gray'?'red':s.tone];const ni=flow.indexOf(st)+1;
+      return{job:s.job,prod:PROD[s.prod][en],cust:s.cust,route:s.route.join('→'),cur:s.curVi,nextLbl:m?'':T.next,next:m?T.missing:s.nextVi,nBg:m?'var(--rbg,#fde2e2)':'var(--bg,#f6f3fb)',nInk:m?'var(--rtx,#9b1c1c)':'var(--ink,#1d1430)',line:m?'var(--rln,#f3b4b4)':'var(--ln,#e8e1f2)',
+        pic:s.pic,ini:s.pic.slice(0,2).toUpperCase(),left:m?'!':(en?s.leftEn:s.leftVi),dBg:d[0],dInk:d[1],cls:s.tone==='red'?'hot':'',actLbl:ni>=3?T.done:T.move,
+        act:()=>{const nx=flow[Math.min(ni,3)];this.mv(s.job,st,nx,T.moved+s.job+T.to+STAT[nx][en]);},
+        canBack:ni>1,actMl:ni>1?'0':'auto',backLbl:ni>1?T.backTo+STAT[flow[ni-2]][en]:'',back:()=>{const pv=flow[Math.max(ni-2,0)];this.mv(s.job,st,pv,T.moved+s.job+T.to+STAT[pv][en]);},
+        dragOk:'true',cursor:'grab',op:this.state.drag===s.job?0.45:1,dragTip:T.dragTip,dragStart:(e)=>{try{e.dataTransfer.setData('text/plain',s.job);e.dataTransfer.effectAllowed='move';}catch(_){}this.setState({drag:s.job});}};};
+    const quoteCards=[{job:'Q-2612-021',prod:PROD.af[en],cust:'VECTOR AERO',route:'HAN→SIN',cur:'Đã gửi 3,960 USD lúc 13:20',nextLbl:T.next,next:'Nhắc khách nếu 15:20 chưa trả lời',nBg:'var(--bg,#f6f3fb)',nInk:'var(--ink,#1d1430)',line:'var(--ln,#e8e1f2)',pic:'Ethan',ini:'ET',left:L('chờ 1 giờ 20','waiting 1 h 20'),dBg:'var(--abg,#fdecd8)',dInk:'var(--atx,#8a3b06)',cls:'',dragOk:'false',cursor:'default',op:1,dragTip:'',canBack:false,actMl:'auto',actLbl:T.remind,act:()=>this.toast(T.reminded+'VECTOR AERO')},
+      {job:'Q-2612-019',prod:PROD.sea[en],cust:'DELTA HOME',route:'HPH→PEN',cur:'Đã gửi cước tháng 12',nextLbl:T.next,next:'Khách xác nhận ETD 08/12',nBg:'var(--bg,#f6f3fb)',nInk:'var(--ink,#1d1430)',line:'var(--ln,#e8e1f2)',pic:'Aliva',ini:'AL',left:L('chờ 1 ngày','waiting 1 day'),dBg:'var(--tr,#f0eaf8)',dInk:'var(--mut,#5d5470)',cls:'',dragOk:'false',cursor:'default',op:1,dragTip:'',canBack:false,actMl:'auto',actLbl:T.remind,act:()=>this.toast(T.reminded+'DELTA HOME')}];
+    const C=[[T.quotes,'var(--ln3,#b79be0)',quoteCards],[STAT.ns[en],'var(--mut2,#9a92a6)',keep.filter(s=>stOf(s)==='ns').map(card)],[STAT.pr[en],'var(--br,#4d148c)',keep.filter(s=>stOf(s)==='pr').map(card)],[STAT.ad[en],'#ed7d31',keep.filter(s=>stOf(s)==='ad').map(card)]];
+    const CS=[null,'ns','pr','ad'];
+    const cols=C.map(([label,dot,cards],i)=>{const key=CS[i];const ok=!!key&&!!this.state.drag;const hot=ok&&this.state.over===i;return{label,dot,cards,n:cards.length,bg:hot?'var(--sel2,#e2d6f3)':'var(--sel,#efe9f7)',dash:hot?'var(--br,#4d148c)':(ok?'#c9b8e6':'transparent'),
+      over:(e)=>{if(!key)return;e.preventDefault();if(this.state.over!==i)this.setState({over:i});},leave:()=>{if(this.state.over===i)this.setState({over:-1});},
+      drop:(e)=>{if(!key)return;e.preventDefault();const job=this.state.drag;const sh=SHIP.find(x=>x.job===job);if(!sh){this.setState({drag:null,over:-1});return;}const from=stOf(sh);if(from===key){this.setState({drag:null,over:-1});return;}this.mv(job,from,key,T.moved+job+T.to+STAT[key][en]);}};});
+    const pk=['all',...Object.keys(PROD)];const prodOpts=[T.all,...Object.keys(PROD).map(k=>PROD[k][en])].join('|');
+    const whos=[['all',T.all],['me',T.mine]].map(([v,l])=>({label:l,ink:v===this.state.who?'#fff':'var(--mut,#5d5470)',pick:()=>this.setState({who:v})}));
+    const warnN=SHIP.filter(missing).length;
+    return {...B,dragEnd:()=>this.setState({drag:null,over:-1}),undoOn:!!this.state.undo,undoMsg:this.state.undo?this.state.undo.msg:'',undo:()=>{clearTimeout(this._u);this.undo();},t:T,cols,whos,whoGlide:this.state.who==='me'?'translateX(130px)':'none',prodOpts,allLbl:T.all,onProd:(v)=>{const k=Object.keys(PROD).find(k=>PROD[k][en]===v);this.setState({prod:k||'all'});},
+      warnOn:warnN>0,warnN,showMissing:()=>this.setState({onlyMissing:!this.state.onlyMissing}),weekly:()=>this.toast(T.weeklyDone)};
+  }
+}
+</script>
+</body>
+</html>

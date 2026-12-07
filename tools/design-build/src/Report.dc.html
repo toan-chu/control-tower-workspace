@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quản trị · Report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1240px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="admin" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <nav class="rise tabrow" aria-label="{{t.admin}}" style="grid-column: span 12">
+      <div role="tablist" aria-label="{{t.tabsL}}" class="tabs"><span class="tgl" aria-hidden="true" style="width: {{tb.w}}px; transform: {{tb.glide}}"></span><sc-for list="{{tb.items}}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.onStr}}" onClick="{{b.pick}}" onKeyDown="{{b.key}}" style="width: {{tb.w}}px; color: {{b.ink}}">{{b.label}}<sc-if value="{{b.hasN}}" hint-placeholder-val="{{ false }}"><span class="tbn" style="background: {{b.nBg}}">{{b.n}}</span></sc-if></button></sc-for></div>
+      <a href="CongThuc.dc.html" class="btn" style="height: 46px; border-color: var(--ln2,#d8cdea); color: var(--br,#4d148c)">{{t.formula}} ↗</a>
+      <sc-if value="{{tb.is_rep}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; gap: 10px; align-items: center">
+      <div class="seg"><span class="gl" aria-hidden="true" style="width: 110px; transform: {{wGlide}}"></span><sc-for list="{{weeks}}" as="w" hint-placeholder-count="3"><button type="button" onClick="{{w.pick}}" style="width: 110px; color: {{w.ink}}">{{w.label}}</button></sc-for></div>
+      <button type="button" class="btn" onClick="{{exportX}}">{{t.export}}</button></span></sc-if>
+    </nav>
+    <sc-if value="{{tb.is_rep}}" hint-placeholder-val="{{ true }}"><div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+      <section data-ex="{{ex.r_kpi}}" class="card lift rise" style="grid-column: span 2; padding: 16px 18px">
+        <div class="muted" style="font-size: 13px">{{k.label}}</div>
+        <div style="font: 700 34px Quicksand, sans-serif; color: {{k.color}}; margin: 2px 0">{{k.value}}</div>
+        <div class="muted" style="font-size: 12px">{{k.delta}}</div>
+      </section>
+    </sc-for>
+    <section data-ex="{{ex.r_prod}}" class="card rise d2" style="grid-column: span 7; padding: 18px 20px">
+      <h2 style="font-size: 18px; margin-bottom: 14px">{{t.byProd}}</h2>
+      <div style="display: flex; align-items: flex-end; gap: 14px; height: 220px; padding: 0 6px; border-bottom: 1px solid var(--ln,#e8e1f2)">
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="8">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+            <b style="font-size: 13px">{{b.n}}</b>
+            <div style="width: 100%; display: flex; flex-direction: column; justify-content: flex-end; height: {{b.h}}; border-radius: 8px 8px 0 0; overflow: hidden" class="bar">
+              <span style="display: block; height: {{b.hd}}; background: var(--fill,#4d148c)"></span><span style="display: block; height: {{b.ha}}; background: #ed7d31"></span><span style="display: block; height: {{b.hp}}; background: #b79be0"></span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 14px; padding: 6px 6px 0"><sc-for list="{{bars}}" as="b" hint-placeholder-count="8"><span style="flex: 1; text-align: center; font-size: 12px; font-weight: 600">{{b.label}}</span></sc-for></div>
+      <div style="display: flex; gap: 14px; margin-top: 12px; font-size: 12px"><span><span style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--fill,#4d148c); vertical-align: -2px"></span> {{t.done}}</span><span><span style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #ed7d31; vertical-align: -2px"></span> {{t.almost}}</span><span><span style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #b79be0; vertical-align: -2px"></span> {{t.proc}}</span></div>
+    </section>
+    <section data-ex="{{ex.r_cx}}" class="card rise d3" style="grid-column: span 5; padding: 18px 20px">
+      <h2 style="font-size: 18px; margin-bottom: 12px">{{t.byCx}}</h2>
+      <div style="display: grid; grid-template-columns: 70px repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 12px; font-weight: 700; color: var(--mut,#5d5470); padding-bottom: 6px"><span></span><span>{{t.proc}}</span><span>{{t.almost}}</span><span>{{t.done}}</span><span>{{t.noNext}}</span></div>
+      <sc-for list="{{cx}}" as="x" hint-placeholder-count="6">
+        <div style="display: grid; grid-template-columns: 70px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 14px">
+          <b>{{x.who}}</b><span>{{x.p}}</span><span>{{x.a}}</span><span>{{x.d}}</span><span class="chip" style="justify-self: start; background: {{x.mBg}}; color: {{x.mInk}}">{{x.m}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <section data-ex="{{ex.r_week}}" class="card rise d4" style="grid-column: span 12; padding: 18px 20px; position: relative; z-index: 4">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 10px">
+        <div style="margin-right: auto"><h2 style="font-size: 18px">{{t.weekly}} {{weekLbl}}</h2><div class="muted" style="font-size: 13px">{{t.weeklySub}}</div></div>
+        <div><span class="lbl">CX</span><dc-import name="Dropdown" label="CX" options="{{cxOpts}}" value="{{cxAll}}" on-change="{{onCx}}" width="160px" hint-size="160px,44px"></dc-import></div>
+      </div>
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+        <thead><tr style="text-align: left; color: var(--mut,#5d5470); font-size: 12px"><th style="padding: 10px 8px">{{t.week}}</th><th style="padding: 10px 8px">CX</th><th style="padding: 10px 8px">JOB</th><th style="padding: 10px 8px">{{t.cust}}</th><th style="padding: 10px 8px">{{t.status}}</th><th style="padding: 10px 8px">{{t.prod}}</th><th style="padding: 10px 8px">{{t.cur}}</th></tr></thead>
+        <tbody><sc-for list="{{lines}}" as="l" hint-placeholder-count="8"><tr class="row" style="border-top: 1px solid var(--ln,#e8e1f2)"><td style="padding: 10px 8px">{{l.wk}}</td><td style="padding: 10px 8px; font-weight: 600">{{l.cx}}</td><td style="padding: 10px 8px"><a href="ChiTietLo.dc.html" style="color: var(--br,#4d148c); font-weight: 700; text-decoration: none">{{l.job}}</a></td><td style="padding: 10px 8px">{{l.cust}}</td><td style="padding: 10px 8px"><span class="chip" style="background: {{l.bg}}; color: {{l.fg}}">{{l.status}}</span></td><td style="padding: 10px 8px">{{l.prod}}</td><td style="padding: 10px 8px; font-size: 13px">{{l.cur}}</td></tr></sc-for></tbody>
+      </table>
+    </section>
+    </div></sc-if>
+    <sc-if value="{{tb.is_ms}}" hint-placeholder-val="{{ false }}"><div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; align-items: start">
+      <section data-ex="{{ex.r_msprod}}" class="card" style="padding: 8px">
+        <sc-for list="{{mp}}" as="m" hint-placeholder-count="8">
+          <button type="button" aria-pressed="{{m.onStr}}" onClick="{{m.pick}}" class="row" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; border-left: 4px solid {{m.edge}}; border-radius: 10px; background: {{m.bg}}; color: var(--ink,#1d1430); font: 600 14px Montserrat, sans-serif; cursor: pointer; text-align: left; margin-bottom: 2px; transition: background .2s, border-color .2s">
+            <span style="flex: 1">{{m.label}}</span><span class="chip" style="font-size: 11px; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">{{m.n}}</span>
+          </button>
+        </sc-for>
+      </section>
+      <section data-ex="{{ex.r_ms}}" class="card" style="padding: 18px 20px; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="font-size: 20px">{{t.msT}} · {{msProd}}</h2><span class="chip" style="background: var(--sel,#efe6fb); color: var(--br,#4d148c)">{{t.ver}} {{msVer}}</span><span class="muted" style="font-size: 12px">{{t.msSub}}</span></div>
+        <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr) 150px 120px 70px 110px 96px; gap: 8px; align-items: center; margin-top: 14px; padding: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--mut,#5d5470); border-bottom: 1px solid var(--ln,#e8e1f2)">
+          <span>#</span><span>{{t.cName}}</span><span>{{t.cStep}}</span><span>{{t.cDue}}</span><span>{{t.cProof}}</span><span>{{t.cSrc}}</span><span></span>
+        </div>
+        <sc-for list="{{msRows}}" as="r" hint-placeholder-count="10">
+          <div class="row" style="display: grid; grid-template-columns: 34px minmax(0, 1fr) 150px 120px 70px 110px 96px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--ln,#f0eaf8); font-size: 13px">
+            <b class="muted">{{r.n}}</b>
+            <input class="inp" value="{{r.name}}" onInput="{{r.setName}}" aria-label="{{t.cName}} {{r.n}}" style="height: 36px; font-size: 13px">
+            <span class="chip clip" style="background: var(--abg,#fdecd8); color: var(--atx,#8a3b06)">{{r.step}}</span>
+            <input class="inp" value="{{r.due}}" onInput="{{r.setDue}}" aria-label="{{t.cDue}} {{r.n}}" style="height: 36px; font-size: 13px">
+            <input type="checkbox" checked="{{r.proof}}" onChange="{{r.toggleProof}}" aria-label="{{t.cProof}} {{r.n}}" style="width: 20px; height: 20px; accent-color: var(--br,#4d148c)">
+            <span class="chip clip" style="background: {{r.srcBg}}; color: {{r.srcInk}}">{{r.src}}</span>
+            <span style="display: flex; gap: 2px"><button type="button" onClick="{{r.up}}" aria-label="{{t.up}}" title="{{t.up}}" class="xc" style="width: 28px; height: 28px; border: 1px solid var(--ln,#e8e1f2); border-radius: 8px; background: var(--sf,#fff); color: var(--br,#4d148c); font: 700 13px Montserrat, sans-serif; cursor: pointer">↑</button><button type="button" onClick="{{r.down}}" aria-label="{{t.down}}" title="{{t.down}}" class="xc" style="width: 28px; height: 28px; border: 1px solid var(--ln,#e8e1f2); border-radius: 8px; background: var(--sf,#fff); color: var(--br,#4d148c); font: 700 13px Montserrat, sans-serif; cursor: pointer">↓</button><button type="button" onClick="{{r.del}}" aria-label="{{t.del}}" title="{{t.del}}" class="xc" style="width: 28px; height: 28px; border: 1px solid var(--ln,#e8e1f2); border-radius: 8px; background: var(--sf,#fff); color: var(--br,#4d148c); font: 700 13px Montserrat, sans-serif; cursor: pointer">×</button></span>
+          </div>
+        </sc-for>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 190px 140px auto; gap: 8px; align-items: end; margin-top: 12px">
+          <div><label class="lbl" for="nms">{{t.addName}}</label><input id="nms" class="inp" value="{{newName}}" onInput="{{onNewName}}" placeholder="{{t.addPh}}" style="width: 100%"></div>
+          <div><span class="lbl">{{t.cStep}}</span><dc-import name="Dropdown" label="{{t.cStep}}" options="{{stepOpts}}" value="{{newStepVal}}" on-change="{{onNewStep}}" width="190px" hint-size="190px,44px"></dc-import></div>
+          <div><label class="lbl" for="nmd">{{t.cDue}}</label><input id="nmd" class="inp" value="{{newDue}}" onInput="{{onNewDue}}" placeholder="ETD − 3 h" style="width: 100%"></div>
+          <button type="button" class="btn p" onClick="{{addRow}}" disabled="{{noNewName}}">+ {{t.add}}</button>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ln2,#d8cdea)"><span class="muted" style="flex: 1; font-size: 12px">{{t.saveNote}}</span><button type="button" class="btn o" onClick="{{saveMs}}">{{t.save}}</button></div>
+      </section>
+    </div></sc-if>
+    <sc-if value="{{tb.is_users}}" hint-placeholder-val="{{ false }}"><div class="tabpane" style="grid-column: span 12; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: start">
+      <section data-ex="{{ex.r_users}}" class="card" style="padding: 18px 20px; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px"><h2 style="font-size: 20px; flex: 1">{{t.usersT}}</h2><button type="button" class="btn s" onClick="{{invite}}">+ {{t.invite}}</button></div>
+        <sc-for list="{{users}}" as="u" hint-placeholder-count="8">
+          <div class="row" style="display: grid; grid-template-columns: 36px minmax(0, 1fr) 160px 64px; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--ln,#e8e1f2); opacity: {{u.op}}">
+            <span style="width: 36px; height: 36px; border-radius: 50%; background: var(--fill,#4d148c); color: #fff; display: grid; place-items: center; font: 700 12px Quicksand, sans-serif">{{u.ini}}</span>
+            <span style="min-width: 0"><b style="display: block">{{u.name}}</b><span class="muted clip" style="display: block; font-size: 12px">{{u.mail}} · {{u.seen}}</span></span>
+            <dc-import name="Dropdown" label="{{t.role}}" options="{{roleOpts}}" value="{{u.role}}" on-change="{{u.setRole}}" width="160px" hint-size="160px,44px"></dc-import>
+            <button type="button" onClick="{{u.toggle}}" aria-pressed="{{u.onStr}}" aria-label="{{t.active}} {{u.name}}" style="width: 56px; height: 32px; border-radius: 999px; border: 0; padding: 3px; background: {{u.swBg}}; cursor: pointer; display: flex; justify-content: {{u.swSide}}; transition: background .3s"><span style="width: 26px; height: 26px; border-radius: 50%; background: var(--sf,#fff); box-shadow: 0 2px 6px rgba(0,0,0,.2)"></span></button>
+          </div>
+        </sc-for>
+        <div class="muted" style="font-size: 12px; margin-top: 10px">{{t.signNote}}</div>
+      </section>
+      <section data-ex="{{ex.r_perm}}" class="card" style="padding: 18px 20px; min-width: 0">
+        <h2 style="font-size: 20px; margin-bottom: 10px">{{t.permT}}</h2>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 54px); gap: 4px; align-items: center; font-size: 12px">
+          <span></span><sc-for list="{{roles}}" as="r" hint-placeholder-count="5"><b style="text-align: center; color: var(--br,#4d148c); overflow-wrap: anywhere">{{r}}</b></sc-for>
+          <sc-for list="{{perm}}" as="p" hint-placeholder-count="8"><span style="padding: 7px 0; border-top: 1px solid var(--ln,#f0eaf8); font-size: 13px">{{p.label}}</span><sc-for list="{{p.cells}}" as="c" hint-placeholder-count="5"><span style="text-align: center; padding: 7px 0; border-top: 1px solid var(--ln,#f0eaf8); font-weight: 700; color: {{c.ink}}">{{c.v}}</span></sc-for></sc-for>
+        </div>
+      </section>
+    </div></sc-if>
+  </main>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),wk:2,cx:'all',msP:'obc',tpl:null,newName:'',newDue:'',newStep:'customs',ver:7,roleOf:{},off:{}};let at=null;try{at=localStorage.getItem('ct-admintab');localStorage.removeItem('ct-admintab');}catch(_){}if(at)this.state.tab_adm=at;}
+/*@MIX*/
+  histKeys(){return ['tpl','ver','roleOf','off'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({tabsL:'Quản trị',tRep:'Báo cáo',tMs:'Mẫu mốc',tUsers:'Người dùng & quyền',msT:'Mẫu mốc',ver:'Phiên bản',msSub:'Mỗi lô mới của loại hình này tự sinh các mốc dưới đây. Lô đang chạy không bị đổi.',cName:'Nội dung mốc',cStep:'Bước',cDue:'Hạn',cProof:'Bằng chứng',cSrc:'Nguồn',up:'Lên',down:'Xuống',del:'Xoá',addName:'Thêm mốc vào mẫu',addPh:'Ví dụ: Xác nhận kho lấy hàng với shipper',add:'Thêm',saveNote:'Lưu sẽ tạo phiên bản mới. Lô tạo từ bây giờ dùng phiên bản mới; lô cũ giữ mẫu cũ.',save:'Lưu mẫu',saved:'Đã lưu mẫu, phiên bản ',srcX:'Excel gốc',srcU:'Admin thêm',usersT:'Người dùng',invite:'Mời người dùng',role:'Vai trò',active:'Đang hoạt động',signNote:'Đăng nhập bằng tài khoản Microsoft của Trustana. Tắt công tắc là khoá truy cập, không xoá lịch sử.',permT:'Quyền theo vai trò',invited:'Đã gửi lời mời (mockup)',roleSet:'Đã đổi vai trò: ',admin:'Quản trị',formula:'Công thức giá',setup:'Khởi tạo',export:'Xuất Excel',byProd:'Số lô theo loại hình',byCx:'Theo CX',done:'Xong',almost:'Gần xong',proc:'Đang làm',noNext:'Thiếu việc kế tiếp',weekly:'Báo cáo tuần',weeklySub:'tự sinh từ nhật ký thay đổi, thay cho sheet Report làm tay',week:'Tuần',cust:'Khách',status:'Trạng thái',prod:'Loại hình',cur:'Tình hình',exported:'Đã xuất báo cáo tuần ra Excel',all:'Tất cả'},
+      {tabsL:'Admin',tRep:'Reports',tMs:'Milestone templates',tUsers:'Users & roles',msT:'Milestone template',ver:'Version',msSub:'Every new shipment of this product gets the milestones below. Running shipments are not changed.',cName:'Milestone',cStep:'Step',cDue:'Due',cProof:'Proof',cSrc:'Source',up:'Up',down:'Down',del:'Delete',addName:'Add a milestone to the template',addPh:'e.g. Confirm pickup warehouse with shipper',add:'Add',saveNote:'Saving creates a new version. Shipments created from now on use it; existing ones keep theirs.',save:'Save template',saved:'Template saved, version ',srcX:'Original Excel',srcU:'Added by admin',usersT:'Users',invite:'Invite user',role:'Role',active:'Active',signNote:'Sign-in with Trustana Microsoft accounts. Switching off blocks access without deleting history.',permT:'Permissions by role',invited:'Invitation sent (mockup)',roleSet:'Role changed: ',admin:'Admin',formula:'Price formula',setup:'Setup',export:'Export Excel',byProd:'Shipments by product',byCx:'By CX',done:'Done',almost:'Almost done',proc:'Processing',noNext:'Missing next action',weekly:'Weekly report',weeklySub:'built from the change log, replacing the manual Report sheet',week:'Week',cust:'Customer',status:'Status',prod:'Product',cur:'Current info',exported:'Weekly report exported to Excel',all:'All'});
+    const W=[['W47',0.85],['W48',0.95],['W49',1]];const f=W[this.state.wk][1];
+    const weeks=W.map(([l],i)=>({label:l,ink:i===this.state.wk?'#fff':'var(--mut,#5d5470)',pick:()=>this.setState({wk:i})}));
+    const r=(n)=>Math.round(n*f);
+    const kpis=[[L('Lô đang chạy','Active shipments'),r(64),L('trên 8 loại hình','across 8 products'),'var(--br,#4d148c)'],[L('Thiếu việc kế tiếp','Missing next action'),r(30),L('cần CX bổ sung ngay','CX to fill in now'),'var(--rtx,#9b1c1c)'],[L('Gần xong · chờ DN','Almost done · DN open'),r(11),L('tiền chưa về, hàng đã xong','cargo done, money not yet'),'var(--atx,#a94308)'],[L('Đúng hạn','On time'),Math.round(88*f)+'%',L('mốc xong trước hạn','milestones before deadline'),'var(--gtx,#1d6b3c)'],[L('Tỉ lệ thắng','Win rate'),Math.round(60*f)+'%',L('báo giá → WIN','quote → WIN'),'var(--br,#4d148c)'],[L('Ra báo giá','Quote time'),Math.round(22/f)+L(' phút',' min'),L('trung vị · SOP 15–20 phút','median · SOP 15–20 min'),'var(--br,#4d148c)']].map(([label,value,delta,color])=>({label,value,delta,color}));
+    const PD={obc:[11,0,1],af:[22,4,7],tran:[4,0,1],rail:[0,0,3],sea:[4,1,11],pet:[2,0,5],imp:[11,4,14],oth:[10,3,7]};
+    const mx=Math.max(...Object.values(PD).map(v=>v[0]+v[1]+v[2]));
+    const bars=Object.keys(PD).map(k=>{const [d,a,p]=PD[k].map(r);const s=d+a+p||1;const h=Math.round(s/mx*170);return{label:PROD[k][en],n:d+a+p,h:h+'px',hd:Math.round(d/s*h)+'px',ha:Math.round(a/s*h)+'px',hp:Math.round(p/s*h)+'px'};});
+    const CX=[['Nancy',12,3,18,6],['Julia',10,4,15,5],['Leah',11,2,12,7],['Aliva',9,2,9,4],['Bilbo',4,1,6,3],['Ethan',3,0,4,5]];
+    const cx=CX.map(([who,p,a,d,m])=>({who,p:r(p),a:r(a),d:r(d),m:r(m),mBg:m>4?'var(--rbg,#fde2e2)':'var(--abg,#fdecd8)',mInk:m>4?'var(--rtx,#9b1c1c)':'var(--atx,#8a3b06)'}));
+    const chip={gray:['var(--tr,#f0eaf8)','var(--mut,#5d5470)'],purple:['var(--sel,#efe6fb)','var(--br,#4d148c)'],amber:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],green:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],red:['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)']};
+    const lines=SHIP.filter(s=>this.state.cx==='all'||s.pic===this.state.cx).map(s=>{const st=STAT[s.st];return{wk:W[this.state.wk][0].slice(1),cx:s.pic,job:s.job,cust:s.cust,status:st[en],bg:chip[st[2]][0],fg:chip[st[2]][1],prod:PROD[s.prod][en],cur:s.curVi};});
+    const pics=['Nancy','Julia','Leah','Aliva','Bilbo','Ethan'];
+
+    const tb=this.tabBar('adm',['rep','ms','users'],[T.tRep,T.tMs,T.tUsers],200,[null,null,null]);['rep','ms','users'].forEach(k=>tb['is_'+k]=tb.cur===k);
+    const TPL0={obc:[['Gửi hướng dẫn khai báo cho shipper','customs','ETD − 24 h',0,'x'],['Đủ bộ chứng từ (INV, PKL, vé, hộ chiếu)','docs','ETD − 12 h',0,'x'],['Xếp xe lấy hàng','pickup','ETD − 10 h',0,'x'],['Xác nhận kho lấy hàng với shipper','pickup','ETD − 10 h',0,'L-029'],['Lấy hàng tại nhà máy','pickup','ETD − 8 h',1,'x'],['Đặt flyer, xác nhận ops','handover','ETD − 8 h',0,'x'],['Truyền tờ khai xuất','customs','ETD − 7 h',1,'L-018'],['Bàn giao hàng cho flyer','handover','ETD − 4 h',1,'x'],['Thanh lý tờ khai tại sân bay','customs','ETD − 4 h',1,'x'],['Báo hàng đã lên máy bay','transit','ETD',0,'x'],['Báo transit','transit','ETA1',0,'x'],['Báo hàng đến','transit','ETA',0,'x'],['Thông quan nhập, nộp thuế','customs','ETA + 3 h',0,'x'],['Giao hàng, ký POD','delivery','ETA + 6 h',1,'x'],['Gửi Debit Note','billing','ETA + 1 ngày',0,'x']],
+      af:[['Gửi báo giá, chốt chuyến','quote','Lúc báo giá',0,'x'],['Book chỗ với hãng','docs','ETD − 2 ngày',0,'x'],['Nhận hàng tại kho','pickup','ETD − 1 ngày',1,'x'],['Truyền tờ khai xuất','customs','ETD − 12 h',1,'x'],['Gửi pre-alert cho agent','docs','ETD',0,'x'],['Báo hàng đến','transit','ETA',0,'x'],['Giao hàng, ký POD','delivery','ETA + 1 ngày',1,'x'],['Gửi Debit Note','billing','ETA + 2 ngày',0,'x']],
+      tran:[['Nhận pre-alert từ agent','docs','ETA − 1 ngày',0,'x'],['Khai báo chuyển tải','customs','ETA',1,'x'],['Book chặng tiếp','docs','ETA',0,'x'],['Báo hàng rời','transit','ETD2',0,'x'],['Gửi Debit Note','billing','ETD2 + 1 ngày',0,'x']],
+      rail:[['Book toa','docs','ETD − 5 ngày',0,'x'],['Đóng hàng, niêm phong','pickup','ETD − 2 ngày',1,'x'],['Khai báo xuất','customs','ETD − 1 ngày',1,'x'],['Báo toa rời ga','transit','ETD',0,'x'],['Báo hàng đến ga đích','transit','ETA',0,'x'],['Gửi Debit Note','billing','ETA + 2 ngày',0,'x']],
+      sea:[['Book tàu, lấy booking','docs','ETD − 7 ngày',0,'x'],['Đóng hàng, hạ cont','pickup','ETD − 2 ngày',1,'x'],['Khai báo xuất','customs','ETD − 1 ngày',1,'x'],['Gửi SI, kiểm tra B/L nháp','docs','ETD',0,'x'],['Nhắc shipper thanh toán để release telex','billing','ETD + 1 ngày',0,'L-027'],['Báo tàu đến','transit','ETA',0,'x'],['Gửi Debit Note','billing','ETA + 2 ngày',0,'x']],
+      pet:[['Tẩy giun','docs','ETD − 5 ngày',1,'L-024'],['Có giấy kiểm dịch thú cưng','docs','ETD − 2 ngày',1,'L-024'],['Book chỗ thú cưng với hãng','docs','ETD − 3 ngày',0,'x'],['Đón thú cưng','pickup','ETD − 6 h',1,'x'],['Bàn giao tại sân bay','handover','ETD − 3 h',1,'x'],['Báo đã đến, bàn giao chủ','delivery','ETA + 2 h',1,'x'],['Gửi Debit Note','billing','ETA + 1 ngày',0,'x']],
+      imp:[['Nhận pre-alert, kiểm tra chứng từ','docs','ETA − 2 ngày',0,'x'],['Khai báo nhập','customs','ETA',1,'x'],['Nộp thuế','customs','ETA + 4 h',1,'x'],['Giao hàng, ký POD','delivery','ETA + 1 ngày',1,'x'],['Gửi Debit Note','billing','ETA + 2 ngày',0,'x']],
+      oth:[['Xác nhận phạm vi với khách','quote','Lúc báo giá',0,'x'],['Xác nhận giấy phép tuyến với nhà xe','transit','Lúc book xe',0,'L-033'],['Báo xe chạy','transit','ETD',0,'x'],['Giao hàng, ký POD','delivery','ETA',1,'x'],['Gửi Debit Note','billing','ETA + 1 ngày',0,'x']]};
+    const tpl=this.state.tpl||JSON.parse(JSON.stringify(TPL0));const msP=this.state.msP;const rows0=tpl[msP]||[];
+    const setT=(rows)=>this.setState({tpl:{...tpl,[msP]:rows}});
+    const mp=Object.keys(PROD).map(k=>{const on=k===msP;return{label:PROD[k][en],n:(tpl[k]||[]).length,onStr:on?'true':'false',bg:on?'var(--sel,#efe6fb)':'transparent',edge:on?'var(--fill,#4d148c)':'transparent',pick:()=>this.setState({msP:k})};});
+    const msRows=rows0.map((r,i)=>({n:i+1,name:r[0],step:STEP[r[1]][en],due:r[2],proof:!!r[3],src:r[4]==='x'?T.srcX:r[4]==='u'?T.srcU:r[4],srcBg:r[4]==='x'?'var(--tr,#f0eaf8)':r[4]==='u'?'var(--bbg,#e3ecfd)':'var(--gbg,#dcf3e6)',srcInk:r[4]==='x'?'var(--mut,#5d5470)':r[4]==='u'?'var(--btx,#1d3f8a)':'var(--gtx,#1d6b3c)',
+      setName:(e)=>setT(rows0.map((x,j)=>j===i?[e.target.value,x[1],x[2],x[3],x[4]]:x)),setDue:(e)=>setT(rows0.map((x,j)=>j===i?[x[0],x[1],e.target.value,x[3],x[4]]:x)),toggleProof:()=>setT(rows0.map((x,j)=>j===i?[x[0],x[1],x[2],x[3]?0:1,x[4]]:x)),
+      up:()=>{if(i===0)return;const a=[...rows0];[a[i-1],a[i]]=[a[i],a[i-1]];setT(a);},down:()=>{if(i===rows0.length-1)return;const a=[...rows0];[a[i+1],a[i]]=[a[i],a[i+1]];setT(a);},del:()=>setT(rows0.filter((_,j)=>j!==i))}));
+    const sk=Object.keys(STEP);
+    const RL=[L('CX','CX'),'Pricing','Sales','Manager','Admin'];
+    const U=[['Nancy','nancy@trustana.vn',0,'5 phút'],['Ethan','ethan@trustana.vn',0,'1 giờ'],['Leah','leah@trustana.vn',0,'hôm nay'],['Bilbo','bilbo@trustana.vn',0,'hôm nay'],['Julia','julia@trustana.vn',0,'hôm qua'],['Aliva','aliva@trustana.vn',0,'hôm qua'],['Margaret','margaret@trustana.vn',2,'2 ngày'],['Monica','monica@trustana.vn',3,'hôm nay'],['Ryan','ryan@trustana.vn',4,'vừa xong']];
+    const users=U.map(([name,mail,r,seen])=>{const ri=this.state.roleOf[name]??r;const on=!this.state.off[name];return{name,mail,ini:name.slice(0,2).toUpperCase(),seen:L('hoạt động ','active ')+(en?({'5 phút':'5 min ago','1 giờ':'1 h ago','hôm nay':'today','hôm qua':'yesterday','2 ngày':'2 days ago','vừa xong':'just now'})[seen]:seen+(seen.match(/phút|giờ|ngày/)?' trước':'')),role:RL[ri],op:on?1:0.5,onStr:on?'true':'false',swBg:on?'#1d6b3c':'#cfc7dc',swSide:on?'flex-end':'flex-start',
+      setRole:(v)=>{const k=RL.indexOf(v);if(k>=0){this.setState({roleOf:{...this.state.roleOf,[name]:k}});this.toast(T.roleSet+name+' → '+v);}},toggle:()=>this.setState({off:{...this.state.off,[name]:on}})};});
+    const PM=[[L('Xem mọi lô','View all shipments'),[1,1,1,1,1]],[L('Sửa lô, tick mốc','Edit shipments, tick milestones'),[1,0,0,1,1]],[L('Tạo yêu cầu, báo giá','Create requests, quotes'),[1,1,1,1,1]],[L('Sửa công thức giá','Edit price formula'),[0,1,0,1,1]],[L('Ghi case','Log cases'),[1,1,1,1,1]],[L('Duyệt case, sửa mẫu mốc','Approve cases, edit templates'),[0,0,0,1,1]],[L('Xem Báo cáo','View reports'),[0,1,0,1,1]],[L('Quản lý người dùng','Manage users'),[0,0,0,0,1]]];
+    const perm=PM.map(([label,c])=>({label,cells:c.map(v=>({v:v?'✓':'–',ink:v?'var(--gtx,#1d6b3c)':'#cfc7dc'}))}));
+    return {...B,tb,mp,msRows,msProd:PROD[msP][en],msVer:'v'+this.state.ver,stepOpts:sk.map(k=>STEP[k][en]).join('|'),newStepVal:STEP[this.state.newStep][en],onNewStep:(v)=>{const k=sk.find(k=>STEP[k][en]===v);if(k)this.setState({newStep:k});},newName:this.state.newName,newDue:this.state.newDue,onNewName:(e)=>this.setState({newName:e.target.value}),onNewDue:(e)=>this.setState({newDue:e.target.value}),noNewName:!this.state.newName.trim(),addRow:()=>{const n=this.state.newName.trim();if(!n)return;setT([...rows0,[n,this.state.newStep,this.state.newDue.trim()||'—',0,'u']]);this.setState({newName:'',newDue:''});},saveMs:()=>{const v=this.state.ver+1;this.setState({ver:v});this.toast(T.saved+'v'+v+' · '+PROD[msP][en]);},users,roleOpts:RL.join('|'),roles:RL,perm,invite:()=>this.toast(T.invited),t:T,weeks,wGlide:'translateX('+(this.state.wk*110)+'px)',kpis,bars,cx,lines,weekLbl:W[this.state.wk][0],cxOpts:[T.all,...pics].join('|'),cxAll:T.all,onCx:(v)=>this.setState({cx:pics.includes(v)?v:'all'}),exportX:()=>this.toast(T.exported)};
+  }
+}
+</script>
+</body>
+</html>

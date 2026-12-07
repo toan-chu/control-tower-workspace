@@ -92,6 +92,7 @@ File `.dc.html` là HTML có thêm vài thẻ riêng. Trình duyệt không tự
 | `data/` | Dữ liệu giả. Không có dữ liệu khách hàng. |
 | `assets/` | Font và dữ liệu bản đồ. |
 | `tests/` | Bộ test. `tests/ref/` là ảnh chuẩn chụp từ artifact; `tests/output/` là ảnh test sinh ra (không commit). |
+| `tools/` | `design-build/`: nguồn Claude dùng để sửa artifact Claude Design; `checks/`: chụp ảnh chuẩn và rà soát. Web không dùng thư mục này. |
 | `handoff/` | Phiếu giao việc và luật làm việc giữa Claude và Codex; `handoff/MAP.md` là bản đồ code. |
 
 ### ▶️ Chạy và kiểm thử

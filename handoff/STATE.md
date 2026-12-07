@@ -1,31 +1,28 @@
-Cập nhật: 2026-12-03 Asia/Saigon - bởi codex
+Cập nhật: 2026-12-07 Asia/Saigon - bởi claude
 
 ## Việc đang mở
-CW-13 - người làm codex (trợ lý), claude chịu trách nhiệm - chờ-soát - vòng 1/2: bộ chạy 19 trang, 17/17 ảnh đạt ≤1,5%, 17/17 nhóm thao tác đạt, hướng dẫn test đã viết. Chờ Claude soát.
+Không có phiếu Codex nào đang mở. Bản test giao diện (dữ liệu giả) đang chạy trên GitHub Pages; `ui/` giống từng byte artifact (kiểm sha256 ngày 2026-12-07).
 
-## Hôm qua
-CW-01 đã có nền web và Graph. CW-02 đã thêm luồng P2, kiểm Playwright trên máy thật, cập nhật README và tài liệu tham khảo.
+Việc claude làm tiếp, theo thứ tự (chi tiết ở `handoff/docs/BAN-GIAO-claude-2026-12-07.md`):
+1. Bản đồ Globe trang Điều hành: lớp tô màu nước lệch so với nền và điểm (ORD rơi vào khối hình như Úc). Chi tiết trong file bàn giao. So web với artifact, rồi sửa.
+2. Bộ đọc hỏi máy chủ bản mới mỗi lần mở trang (tránh trình duyệt giữ bản cũ ~10 phút sau mỗi lần push).
+3. Gửi link và `docs/HUONG-DAN-TEST.md` cho team test; nhận tệp góp ý JSON.
+4. Sau khi team duyệt: phiếu tách dữ liệu/logic khỏi file giao diện, rồi nối SharePoint và đăng nhập Microsoft.
 
 ## Vừa đóng
-CW-12 - codex làm, claude soát - đóng-đạt: bộ chạy đọc thẳng mockup và Dashboard laptop/điện thoại. So ảnh theo DOM chuẩn chụp lại cùng trình duyệt: claude đo 0,098–0,644 %, dưới ngưỡng 1,5 %.
-CW-09 - đóng-huỷ: giao diện viết lại lệch mockup, hỏng 2 vòng; thay bằng CW-12.
-CW-10 - đóng-huỷ: chưa làm giao diện; cw10/ và 9 file data/ giữ lại cho CW-13.
-CW-01, CW-06 - codex - đóng-đạt theo lệnh user vì CW-09 thay thế bản Graph và giao diện Công thức cũ; tag `cw08-graph-baseline` giữ bản trước.
-CW-08 - codex làm, claude soát - đóng-đạt: Title TEST/THẬT tách đúng, lọc Dọn chỉ "TEST " in hoa, công thức điện thoại thu gọn.
-CW-07 - codex làm, claude soát - đóng-đạt cho TEST. AUDIT về Title TEST, công thức điện thoại và lọc dọn được xử lý trong CW-08, đang chờ claude soát.
-CW-05 - codex làm, claude soát - đóng-đạt: đủ để Ethan test ở môi trường TEST. Chưa được chạy Dọn TEST trước khi sửa bộ lọc /TEST/i (xem AUDIT CW-05).
-CW-02 - codex - đóng-đạt: Playwright Graph thật 2/2 khung; laptop 1569/792 ms, điện thoại 3054/682 ms; 9 phép logic đạt. User giao toàn quyền hoàn thiện và push, không chờ claude.
-CW-03 - codex - đóng-đạt: theme SPRING, logo và font lưu tại chỗ; đã kiểm cùng suite CW-02.
-CW-04 - codex - đóng-đạt: dán bảng Excel, lưu nguyên văn, copy/bàn giao; 4/4 Playwright Graph thật, 10 phép parser, 11 phép logic; laptop 1420/884 ms, điện thoại 1626/1070 ms.
-
+CW-13 - codex làm, claude soát - đóng-đạt: 19 trang chạy như artifact; sau đó claude chép 2 đợt góp ý của Ryan (tìm lô, menu tài khoản, Yêu cầu mới mở dần, Danh bạ kiểu ERP, chế độ tối, Ctrl+Z/Y, điện thoại lite) và chụp lại ảnh chuẩn, 16/16 trang đạt.
+CW-12 - codex làm, claude soát - đóng-đạt: bộ đọc chạy thẳng file artifact.
+CW-09, CW-10 - đóng-huỷ: giao diện viết tay lệch mockup; thay bằng CW-12.
+CW-01 đến CW-08: bản Graph cũ, giữ ở tag `cw08-graph-baseline`.
 
 ## Đang treo, cần user
 Quy tắc giá thật vẫn cần CX/Pricing/Sales chốt theo `handoff/docs/CW-05_cau-hoi-nghiep-vu.md` trước khi dùng vận hành.
 
 ## Bẫy đã biết
-2026-12-03 claude dọn repo: `cw10/` → `logic/` (test ở `tests/logic.test.mjs`); xoá `js/`, `css/`, `assets/_goc/`, `handoff/shots/`, bản sao `SPEC-CW09-mockup-*` (nguồn duy nhất là `ui/`), 3 file `data/` không dùng; địa chỉ trang đổi sang tiếng Anh trong `runtime/routes.js` (địa chỉ cũ vẫn mở); test bỏ tiền tố cw13 và ghi ảnh vào `tests/output/`. Xem `handoff/MAP.md`.
-2026-12-02: user đã xoá các list SharePoint cũ của Control Tower Workspace; web cũ đọc các list đó nên đang hỏng. Không đụng các list `AOG_` (AOG Watcher đang dùng).
-Phiên đăng nhập Playwright nằm trong `.local/auth.json`, không được commit. Lô TEST từ các vòng kiểm CW-02–07 và file bằng chứng/POD TEST còn trên SharePoint; không xoá. Bài kiểm tự tắt luật TEST mới sau khi đạt. TEST mới dùng CTTEST_ và thư viện CTTEST_Documents; nút dọn chỉ được xem trước, chưa chạy.
+2026-12-07 claude dọn repo: nguồn sửa artifact cất ở `tools/design-build/` (xem README trong đó), công cụ kiểm ở `tools/checks/`; ghi chú cũ chuyển vào `handoff/archive/`.
+Bản điện thoại là bản lite (6 trang). Case, Quản trị, Bảng tính giá chỉ có trên laptop.
+2026-12-02: user đã xoá các list SharePoint cũ của Control Tower Workspace. Không đụng các list `AOG_` (AOG Watcher đang dùng). Không chạy "Dọn môi trường test".
+Repo công khai: không commit dữ liệu khách hàng, token, `.local/`, file Excel trong `handoff/docs/current-workspace/`.
 
 ## Báo lỗi giả
 Tháng này: 0 lần

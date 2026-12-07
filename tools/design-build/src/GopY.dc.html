@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Góp ý</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1100px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="feedback" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <div class="rise" style="grid-column: span 12; display: flex; align-items: center; gap: 12px">
+      <div style="margin-right: auto"><h1 style="font-size: 30px">{{t.title}}</h1><div class="muted" style="font-size: 14px">{{t.sub}}</div></div>
+      <button type="button" class="btn" onClick="{{exportCsv}}">{{t.csv}}</button>
+    </div>
+    <form data-ex="{{ex.g_form}}" class="card rise d1" style="grid-column: span 4; padding: 20px; display: flex; flex-direction: column; gap: 14px; align-self: start; position: relative; z-index: 5">
+      <h2 style="font-size: 18px">{{t.send}}</h2>
+      <div><span class="lbl">{{t.screen}}</span><dc-import name="Dropdown" label="{{t.screen}}" options="{{screens}}" value="{{screen0}}" on-change="{{onScreen}}" width="100%" hint-size="100%,44px"></dc-import></div>
+      <div><span class="lbl">{{t.kind}}</span><div class="seg"><span class="gl" aria-hidden="true" style="width: calc((100% - 8px) / 3); transform: {{kGlide}}"></span><sc-for list="{{kinds}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" style="flex: 1; color: {{o.ink}}">{{o.label}}</button></sc-for></div></div>
+      <div><label class="lbl" for="fb">{{t.note}}</label><textarea id="fb" value="{{note}}" onInput="{{onNote}}" placeholder="{{t.notePh}}" style="width: 100%; min-height: 100px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--ln2,#d8cdea); font: 500 14px/1.5 Montserrat, sans-serif"></textarea></div>
+      <div><span class="lbl">#Hashtag</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{tagPick}}" as="g" hint-placeholder-count="7"><button type="button" aria-pressed="{{g.onStr}}" onClick="{{g.pick}}" style="height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid {{g.line}}; background: {{g.bg}}; color: {{g.ink}}; font: 600 12px Montserrat, sans-serif; cursor: pointer; transition: all .2s">#{{g.tag}}</button></sc-for></div></div>
+      <div><span class="lbl">{{t.shot}}</span><dc-import name="Upload" uid="fb" lang="{{lang}}" title="{{t.upTitle}}" hint="{{t.upHint}}" seed="" accept="image/*" compact="{{ true }}" hint-size="100%,70px"></dc-import></div>
+      <button type="button" class="btn p" onClick="{{submit}}" disabled="{{noNote}}">{{t.submit}}</button>
+    </form>
+    <section data-ex="{{ex.g_list}}" class="card rise d2" style="grid-column: span 8; padding: 8px 20px">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 10px 0"><b style="margin-right: auto">{{rowsN}} {{t.items}}</b><sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn s" onClick="{{clearTag}}">#{{tagF}} ✕</button></sc-if></div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div class="rise" style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--ln,#e8e1f2)">
+          <span class="chip" style="background: {{r.bg}}; color: {{r.ink}}; flex: none">{{r.d}}</span>
+          <div style="flex: 1"><b>{{r.page}}</b><div style="font-size: 14px; margin-top: 2px">{{r.text}}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px"><sc-for list="{{r.tags}}" as="g" hint-placeholder-count="2"><button type="button" onClick="{{g.pick}}" class="chip" style="border: 0; cursor: pointer; background: var(--tr,#f0eaf8); color: var(--br,#4d148c)">#{{g.tag}}</button></sc-for></div></div>
+          <span class="muted" style="font-size: 12px; white-space: nowrap">{{r.who}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <section data-ex="{{ex.g_rules}}" class="card rise d3" style="grid-column: 5 / span 8; padding: 18px 20px">
+      <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px"><h2 style="font-size: 18px; margin-right: auto">{{t.rulesT}}</h2><span class="muted" style="font-size: 12px">{{t.rulesSub}}</span></div>
+      <sc-for list="{{rules}}" as="u" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: 150px 120px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--ln,#e8e1f2)">
+          <b style="color: var(--br,#4d148c)">#{{u.tag}}</b>
+          <div><div style="height: 8px; border-radius: 4px; background: var(--tr,#f0eaf8); overflow: hidden"><div class="barx" style="height: 100%; width: {{u.pct}}; background: {{u.bar}}; border-radius: 4px"></div></div><div class="muted" style="font-size: 12px; margin-top: 3px">{{u.n}} {{t.times}} · {{u.who}} {{t.people}}</div></div>
+          <div style="font-size: 14px">{{u.rule}}</div>
+          <sc-if value="{{u.can}}" hint-placeholder-val="{{ false }}"><a href="Case.dc.html" class="btn p s">{{t.approve}}</a></sc-if>
+          <sc-if value="{{u.has}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--gbg,#dcf3e6); color: var(--gtx,#1d6b3c)">{{t.has}}</span></sc-if>
+          <sc-if value="{{u.wait}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background: var(--tr,#f0eaf8); color: var(--mut,#5d5470)">{{t.wait}}</span></sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),kind:2,tags:['transit-ngan'],note:'',added:[],tagF:null,screen:0};}
+/*@MIX*/
+  histKeys(){return ['tags','added','kind'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+    const T=L({shot:'Ảnh chụp màn hình',upTitle:'Đính kèm ảnh chụp chỗ cần góp ý',upHint:'dán, kéo thả hoặc bấm để chọn ảnh',title:'Góp ý',sub:'ai cũng gửi được; #hashtag lặp lại sẽ thành đề xuất quy luật',csv:'Xuất CSV',send:'Gửi góp ý',screen:'Màn hình',kind:'Đề xuất',note:'Ghi chú',notePh:'Muốn đổi gì, vì sao',submit:'Gửi góp ý',items:'góp ý',rulesT:'Hashtag lặp lại → quy luật cảnh báo',rulesSub:'ngưỡng tạm: 5 lần trong 30 ngày, chờ CX chốt',times:'lần',people:'người',approve:'Duyệt → tạo Case',has:'Đã có quy luật',wait:'Chưa đủ ngưỡng',sent:'Đã gửi góp ý',csvDone:'Đã xuất CSV',kinds:['Giữ','Bỏ','Sửa'],screens:['Điều hành','Lô hàng','Chi tiết lô','Yêu cầu mới','Danh bạ','Follow-up','Công thức giá'],me:'Ryan · vừa xong'},
+      {shot:'Screenshot',upTitle:'Attach a screenshot of the spot',upHint:'paste, drag and drop or click to pick an image',title:'Feedback',sub:'anyone can send; repeated #hashtags become rule suggestions',csv:'Export CSV',send:'Send feedback',screen:'Screen',kind:'Suggestion',note:'Note',notePh:'What to change and why',submit:'Send feedback',items:'items',rulesT:'Repeated hashtags → alert rules',rulesSub:'draft threshold: 5 times in 30 days, CX to confirm',times:'times',people:'people',approve:'Approve → new case',has:'Rule exists',wait:'Below threshold',sent:'Feedback sent',csvDone:'CSV exported',kinds:['Keep','Drop','Fix'],screens:['Dashboard','Shipments','Shipment detail','New request','Contacts','Follow-up','Price formula'],me:'Ryan · just now'});
+    const TAGS={'luong-do':L('luồng-đỏ','red-lane'),'transit-ngan':L('transit-ngắn','short-transit'),'pin-lithium':L('pin-lithium','lithium-battery'),'gio-giao':L('giờ-giao','delivery-time'),'telex':'telex','giay-kiem-dich':L('giấy-kiểm-dịch','health-cert'),'giao-dien':L('giao-diện','ui')};
+    const tone=[['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],['var(--rbg,#fde2e2)','var(--rtx,#9b1c1c)'],['var(--abg,#fdecd8)','var(--atx,#8a3b06)']];
+    const raw=[...this.state.added,[2,1,'Lô Biển chưa có telex release lúc ETA−3, khách gọi hỏi.','Aliva · 02/12 10:05',['telex']],[2,2,'Transit NRT chỉ 2 tiếng, suýt lỡ chuyến nối.','Nancy · 01/12 15:04',['transit-ngan']],[0,2,'Cảnh báo luồng đỏ phải bấm Đã đọc: rất ổn.','Nancy · 01/12 15:10',['luong-do']],[2,3,'Khách hỏi pin lithium trong hành lý, chưa có hướng dẫn.','Ethan · 01/12 15:12',['pin-lithium']],[2,3,'Hiện rõ hơn lý do chuyến bị loại.','Leah · 01/12 15:20',['transit-ngan','giao-dien']],[1,1,'Cột Khách chiếm chỗ, đã có trong chi tiết.','Ethan · 30/11 16:12',['giao-dien']]];
+    const tf=this.state.tagF;
+    const rows=raw.filter(r=>!tf||r[4].includes(tf)).map(r=>({d:T.kinds[r[0]],bg:tone[r[0]][0],ink:tone[r[0]][1],page:T.screens[r[1]],text:r[2],who:r[3],tags:r[4].map(g=>({tag:TAGS[g]||g,pick:()=>this.setState({tagF:g})}))}));
+    const tg=this.state.tags;
+    const tagPick=Object.keys(TAGS).map(g=>{const on=tg.includes(g);return{tag:TAGS[g],onStr:on?'true':'false',bg:on?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:on?'#fff':'var(--br,#4d148c)',line:on?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',pick:()=>this.setState({tags:on?tg.filter(x=>x!==g):[...tg,g]})};});
+    const U=(g,n,who,rule,st)=>({tag:TAGS[g],n,who,rule,pct:Math.min(100,n*10)+'%',bar:n>=5?'var(--br,#4d148c)':'var(--ln3,#b79be0)',can:st==='can',has:st==='has',wait:st==='wait'});
+    const rules=[U('luong-do',9,4,L('Tờ khai luồng đỏ → chặn bước, bắt bấm Đã đọc','Red lane → block, require Got it'),'has'),U('transit-ngan',6,3,L('Đề xuất: loại chuyến có transit dưới 3 giờ','Suggest: exclude flights with transit under 3 h'),'can'),U('telex',5,2,L('Đề xuất: ETA−3 ngày chưa có telex → nhắc CX','Suggest: no telex at ETA−3 days → remind CX'),'can'),U('pin-lithium',3,2,L('Chưa đề xuất: cần thêm góp ý','Not yet: needs more feedback'),'wait')];
+    const kinds=T.kinds.map((l,i)=>({label:l,ink:i===this.state.kind?'#fff':'var(--mut,#5d5470)',pick:()=>this.setState({kind:i})}));
+    const screens=T.screens.join('|');
+    return {...B,t:T,kinds,kGlide:'translateX('+(this.state.kind*100)+'%)',screens,screen0:T.screens[0],onScreen:(v)=>this.setState({screen:Math.max(0,T.screens.indexOf(v))}),note:this.state.note,onNote:(e)=>this.setState({note:e.target.value}),noNote:!this.state.note.trim(),
+      tagPick,rows,rowsN:rows.length,filtered:!!tf,tagF:tf?(TAGS[tf]||tf):'',clearTag:()=>this.setState({tagF:null}),rules,
+      submit:()=>{if(!this.state.note.trim())return;this.setState({added:[[this.state.kind,this.state.screen,this.state.note.trim(),T.me,tg.slice()],...this.state.added],note:''});this.toast(T.sent);},exportCsv:()=>this.toast(T.csvDone)};
+  }
+}
+</script>
+</body>
+</html>

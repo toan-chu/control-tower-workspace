@@ -92,6 +92,7 @@ A `.dc.html` file is HTML with a few extra tags. A browser cannot show it on its
 | `data/` | Sample data. No customer data. |
 | `assets/` | Fonts and map data. |
 | `tests/` | Tests. `tests/ref/` = reference captures from the artifact; `tests/output/` = generated screenshots (not committed). |
+| `tools/` | `design-build/`: sources Claude uses to edit the Claude Design artifact; `checks/`: reference capture and audits. Not used by the web app. |
 | `handoff/` | Tickets and working rules between Claude and Codex; `handoff/MAP.md` is the code map. |
 
 ### ▶️ Run and test

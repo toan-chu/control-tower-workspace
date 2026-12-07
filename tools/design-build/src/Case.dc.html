@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Case · Bài học</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; min-height: 1480px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 15px">
+<!--LOADER-->
+  <dc-import name="Header" dark="{{dark}}" show-dark="{{ true }}" on-dark="{{onDark}}" active="case" lang="{{lang}}" on-lang="{{onLang}}" hint-size="100%,140px"></dc-import>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 22px 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px">
+    <div class="rise" style="grid-column: span 12; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <div style="margin-right: auto; min-width: 0"><h1 style="font-size: 30px">{{t.title}}</h1><div class="muted" style="font-size: 14px">{{t.sub}}</div></div>
+      <button type="button" class="btn o" onClick="{{newCase}}">+ {{t.add}}</button>
+    </div>
+
+    <section data-ex="{{ex.k_flow}}" class="card rise d1" style="grid-column: span 12; padding: 14px 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{flow}}" as="w" hint-placeholder-count="4">
+        <div style="display: flex; gap: 10px; align-items: flex-start; min-width: 0">
+          <span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: {{w.bg}}; color: {{w.ink}}; display: grid; place-items: center; font: 700 13px Quicksand, sans-serif">{{w.n}}</span>
+          <div style="min-width: 0"><b style="font-size: 14px">{{w.title}}</b><div class="muted" style="font-size: 12px; margin-top: 2px">{{w.sub}}</div></div>
+        </div>
+      </sc-for>
+    </section>
+
+    <div class="rise d1" style="grid-column: span 12; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
+      <div style="flex: 1; min-width: 240px"><label class="lbl" for="lq">{{t.search}}</label><input id="lq" class="inp" value="{{q}}" onInput="{{onQ}}" placeholder="{{t.searchPh}}" style="width: 100%"></div>
+      <div><span class="lbl">{{t.prod}}</span><dc-import name="Dropdown" label="{{t.prod}}" options="{{prodOpts}}" value="{{prodVal}}" on-change="{{onProd}}" width="200px" hint-size="200px,44px"></dc-import></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{stF}}" as="g" hint-placeholder-count="5"><button type="button" aria-pressed="{{g.onStr}}" onClick="{{g.pick}}" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{g.line}}; background: {{g.bg}}; color: {{g.ink}}; font: 600 13px Montserrat, sans-serif; cursor: pointer; transition: all .2s">{{g.label}} <b style="opacity: .75">{{g.n}}</b></button></sc-for>
+      </div>
+    </div>
+
+    <section data-ex="{{ex.k_list}}" class="card rise d2" style="grid-column: span 5; padding: 8px; align-self: start">
+      <sc-for list="{{items}}" as="c" hint-placeholder-count="6">
+        <button type="button" class="row" onClick="{{c.pick}}" aria-pressed="{{c.onStr}}" style="width: 100%; display: block; text-align: left; padding: 12px 14px; border: 0; border-left: 4px solid {{c.sevC}}; border-radius: 12px; background: {{c.bg}}; color: var(--ink,#1d1430); font-family: Montserrat, sans-serif; cursor: pointer; margin-bottom: 4px">
+          <div style="display: flex; align-items: center; gap: 8px; min-width: 0"><span class="muted" style="font-size: 12px; font-weight: 700; flex: none">{{c.id}}</span><b class="clip" style="flex: 1">{{c.title}}</b><span class="chip" style="flex: none; background: {{c.sb}}; color: {{c.si}}">{{c.state}}</span></div>
+          <div class="muted clip" style="font-size: 12px; margin-top: 3px">{{c.meta}}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{c.tags}}" as="g" hint-placeholder-count="3"><span class="chip" style="font-size: 11px; padding: 2px 8px; background: {{g.bg}}; color: {{g.ink}}">{{g.label}}</span></sc-for></div>
+        </button>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="muted" style="padding: 18px; font-size: 14px">{{t.empty}}</div></sc-if>
+    </section>
+
+    <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 14px; min-width: 0; align-self: start">
+      <div class="tabrow"><div role="tablist" aria-label="{{t.tabsL}}" class="tabs"><span class="tgl" aria-hidden="true" style="width: {{tb.w}}px; transform: {{tb.glide}}"></span><sc-for list="{{tb.items}}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.onStr}}" onClick="{{b.pick}}" onKeyDown="{{b.key}}" style="width: {{tb.w}}px; color: {{b.ink}}">{{b.label}}<sc-if value="{{b.hasN}}" hint-placeholder-val="{{ false }}"><span class="tbn" style="background: {{b.nBg}}">{{b.n}}</span></sc-if></button></sc-for></div></div>
+      <sc-if value="{{tb.is_c}}" hint-placeholder-val="{{ true }}"><div class="tabpane">
+      <section data-ex="{{ex.k_detail}}" class="card rise d3" style="padding: 20px 22px">
+        <div style="display: flex; align-items: center; gap: 10px; min-width: 0"><span class="muted" style="font-weight: 700">{{cur.id}}</span><h2 style="font-size: 22px; flex: 1; min-width: 0">{{cur.title}}</h2><span class="chip" style="background: {{cur.sb}}; color: {{cur.si}}">{{cur.state}}</span></div>
+        <div class="muted" style="font-size: 13px; margin: 4px 0 14px">{{cur.meta}}</div>
+        <div style="display: grid; gap: 10px">
+          <div style="padding: 12px 14px; border-radius: 12px; background: var(--rbg,#fde2e2)"><b style="color: var(--rtx,#9b1c1c)">{{t.what}}</b><div style="font-size: 14px; margin-top: 2px">{{cur.what}}</div></div>
+          <div style="padding: 12px 14px; border-radius: 12px; background: var(--gbg,#dcf3e6)"><b style="color: var(--gtx,#1d6b3c)">{{t.fix}}</b><div style="font-size: 14px; margin-top: 2px">{{cur.fix}}</div></div>
+          <div style="padding: 12px 14px; border-radius: 12px; background: var(--sel,#efe6fb)"><b style="color: var(--br,#4d148c)">{{t.avoid}}</b><div style="font-size: 14px; margin-top: 2px">{{cur.avoid}}</div></div>
+        </div>
+        <div style="margin-top: 14px"><span class="lbl">{{t.evidence}}</span><dc-import name="Upload" uid="case" lang="{{lang}}" title="{{t.upTitle}}" hint="{{t.upHint}}" seed="{{cur.files}}" compact="{{ true }}" hint-size="100%,120px"></dc-import></div>
+      </section>
+      </div></sc-if>
+      <sc-if value="{{tb.is_t}}" hint-placeholder-val="{{ false }}"><div class="tabpane">
+      <section data-ex="{{ex.k_tags}}" class="card rise d4" style="padding: 20px 22px">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px"><h2 style="font-size: 18px; flex: 1">{{t.tagsT}}</h2>
+          <div class="seg" style="padding: 3px"><span class="gl" aria-hidden="true" style="top: 3px; left: 3px; width: 130px; height: 34px; transform: {{sevGlide}}"></span><sc-for list="{{sevs}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.onStr}}" onClick="{{v.pick}}" style="position: relative; width: 130px; height: 34px; border: 0; background: transparent; color: {{v.ink}}; font: 600 13px Montserrat, sans-serif; cursor: pointer">{{v.label}}</button></sc-for></div>
+        </div>
+        <div class="muted" style="font-size: 12px; margin-bottom: 12px">{{t.tagsSub}}</div>
+        <sc-for list="{{tagRows}}" as="r" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 190px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--ln,#e8e1f2)">
+            <b style="font-size: 13px; color: var(--br,#4d148c)">{{r.label}}</b>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; min-width: 0">
+              <sc-for list="{{r.chips}}" as="g" hint-placeholder-count="2"><span class="chip" style="background: {{r.bg}}; color: {{r.ink}}; gap: 4px">{{g.label}}<button type="button" onClick="{{g.remove}}" aria-label="{{t.removeTag}} {{g.label}}" style="width: 18px; height: 18px; border: 0; border-radius: 50%; background: transparent; color: inherit; font: 700 13px Montserrat, sans-serif; cursor: pointer; padding: 0">×</button></span></sc-for>
+              <sc-if value="{{r.none}}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 12px">{{t.anyTag}}</span></sc-if>
+            </div>
+            <dc-import name="Dropdown" label="{{r.label}}" options="{{r.opts}}" value="{{t.addTag}}" on-change="{{r.add}}" width="190px" hint-size="190px,44px"></dc-import>
+          </div>
+        </sc-for>
+        <div style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg,#f6f3fb)">
+          <div style="font-size: 13px"><b>{{matchN}}</b> {{t.matchTxt}}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px"><sc-for list="{{matchLots}}" as="m" hint-placeholder-count="3"><a href="ChiTietLo.dc.html" class="chip lift" style="background: var(--sf,#fff); color: var(--br,#4d148c); border: 1px solid var(--ln2,#d8cdea); text-decoration: none">{{m.job}} · {{m.cust}}</a></sc-for></div>
+        </div>
+      </section>
+      </div></sc-if>
+      <sc-if value="{{tb.is_d}}" hint-placeholder-val="{{ false }}"><div class="tabpane">
+      <section data-ex="{{ex.k_rule}}" class="card rise d5" style="padding: 20px 22px">
+        <h2 style="font-size: 18px; margin-bottom: 10px">{{t.decide}}</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{modes}}" as="d" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{d.onStr}}" onClick="{{d.pick}}" class="lift" style="text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid {{d.line}}; background: {{d.bg}}; color: var(--ink,#1d1430); font-family: Montserrat, sans-serif; cursor: pointer; min-width: 0">
+              <b style="display: block; font-size: 14px">{{d.title}}</b><span class="muted" style="display: block; font-size: 12px; margin-top: 3px">{{d.sub}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{isMs}}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px">
+            <div><span class="lbl">{{t.msStep}}</span><dc-import name="Dropdown" label="{{t.msStep}}" options="{{stepOpts}}" value="{{msStepVal}}" width="100%" hint-size="100%,44px"></dc-import></div>
+            <div><label class="lbl" for="msd">{{t.msDue}}</label><input id="msd" class="inp" value="{{cur.msDue}}" style="width: 100%"></div>
+            <div style="grid-column: span 2"><label class="lbl" for="mst">{{t.msText}}</label><input id="mst" class="inp" value="{{cur.msText}}" style="width: 100%"></div>
+          </div>
+          <div style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg,#f6f3fb); font-size: 13px; display: flex; gap: 10px; align-items: center">
+            <input type="checkbox" disabled style="width: 20px; height: 20px; accent-color: var(--br,#4d148c); flex: none">
+            <span style="flex: 1; min-width: 0"><b>{{cur.msText}}</b> <span class="muted">· {{cur.msDue}} · {{msProd}}</span></span>
+            <span class="chip" style="background: var(--sel,#efe6fb); color: var(--br,#4d148c)">{{cur.id}}</span>
+          </div>
+          <div class="muted" style="font-size: 12px; margin-top: 6px">{{t.msNote}}</div>
+        </sc-if>
+        <sc-if value="{{isLesson}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--bg,#f6f3fb); font-size: 13px">{{t.lessonNote}}</div>
+        </sc-if>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px"><button type="button" class="btn p" onClick="{{apply}}">{{applyLbl}}</button></div>
+      </section>
+      </div></sc-if>
+    </div>
+  </main>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1480}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),sel:'L-021',q:'',prodF:'all',stF:'all',ed:{},mode:{}};}
+/*@MIX*/
+  histKeys(){return ['ed'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({tabsL:'Các phần của case',tC:'Nội dung',tT:'Gắn vào lô',tD:'Duyệt',title:'Bài học từ case',sub:'sự cố thật → bài học gắn đúng lô, đúng bước → mốc checklist nếu cần',add:'Ghi case mới',search:'Tìm',searchPh:'Tên case, số lô, nội dung…',prod:'Loại hình',all:'Tất cả',empty:'Không có case nào khớp bộ lọc.',
+      what:'Chuyện gì xảy ra',fix:'Đã xử lý thế nào',avoid:'Lần sau tránh bằng cách',evidence:'Bằng chứng',upTitle:'Tải ảnh, email, chứng từ của case',upHint:'kéo thả hoặc bấm để chọn · ảnh, PDF, email',
+      tagsT:'Gắn vào lô nào',tagsSub:'Chọn thẻ để máy tìm lô khớp. Lô phải khớp mọi loại thẻ đã chọn; trong cùng một loại, khớp một giá trị là đủ. Thẻ "Bước" quyết định bài học hiện cạnh mốc nào.',removeTag:'Bỏ thẻ',anyTag:'không giới hạn',addTag:'+ Thêm',matchTxt:'lô đang chạy khớp, bài học sẽ hiện ở đầu các lô này',
+      decide:'Duyệt case',msStep:'Thuộc bước',msDue:'Hạn (so với ETD/ETA)',msText:'Nội dung mốc',msNote:'Mốc này được thêm vào checklist của mọi lô cùng loại hình. Chỉ khi mốc quá hạn mà chưa tick, hệ thống mới gửi nhắc cho người phụ trách lô.',lessonNote:'Bài học hiện ở khối "Bài học cho lô này" trong Chi tiết lô và hiện 💡 cạnh mốc thuộc bước đã chọn. Không gửi tin ra ngoài.',
+      newC:'Mở form ghi case mới',done:{lesson:'Đã duyệt thành bài học',ms:'Đã thêm mốc vào checklist',rej:'Đã ghi: không duyệt'}},
+      {tabsL:'Case sections',tC:'Content',tT:'Apply to shipments',tD:'Review',title:'Lessons from cases',sub:'real incidents → lessons attached to the right shipment and step → checklist milestone when needed',add:'Log new case',search:'Search',searchPh:'Case title, shipment, text…',prod:'Product',all:'All',empty:'No case matches the filters.',
+      what:'What happened',fix:'How it was handled',avoid:'Avoid next time by',evidence:'Evidence',upTitle:'Upload photos, emails, documents for this case',upHint:'drag and drop or click · images, PDF, email',
+      tagsT:'Which shipments it applies to',tagsSub:'Pick tags so the system finds matching shipments. A shipment must match every tag type chosen; within one type, matching one value is enough. The "Step" tag decides which milestone the lesson sits next to.',removeTag:'Remove tag',anyTag:'any',addTag:'+ Add',matchTxt:'active shipments match; the lesson shows at the top of each',
+      decide:'Review case',msStep:'Step',msDue:'Deadline (vs ETD/ETA)',msText:'Milestone text',msNote:'This milestone joins the checklist of every shipment of this product. Only when it is overdue and unticked does the system remind the shipment owner.',lessonNote:'The lesson shows in "Lessons for this shipment" on Shipment detail, with a 💡 next to milestones of the chosen step. Nothing is sent out.',
+      newC:'Open the new case form',done:{lesson:'Approved as a lesson',ms:'Milestone added to the checklist',rej:'Logged: not approved'}});
+    const STT={pending:[L('Chờ duyệt','Pending'),'var(--abg,#fdecd8)','var(--atx,#8a3b06)'],lesson:[L('Bài học','Lesson'),'var(--sel,#efe6fb)','var(--br,#4d148c)'],ms:[L('Đã thành mốc','Milestone'),'var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],rej:[L('Không duyệt','Not approved'),'var(--tr,#f0eaf8)','var(--mut,#5d5470)']};
+    const TC={prod:['var(--sel,#efe6fb)','var(--br,#4d148c)'],step:['var(--abg,#fdecd8)','var(--atx,#8a3b06)'],cust:['var(--bbg,#e3ecfd)','var(--btx,#1d3f8a)'],carrier:['var(--gbg,#dcf3e6)','var(--gtx,#1d6b3c)'],place:['var(--tr,#f0eaf8)','var(--mut,#5d5470)']};
+    const ed=this.state.ed;
+    const lesOf=(l)=>({...l,...(ed[l.id]||{})});
+    const ALL=LES.map(lesOf);
+    const tagLabel=([ty,v])=>ty==='prod'?PROD[v][en]:ty==='step'?STEP[v][en]:v;
+    const q=this.state.q.trim().toLowerCase();
+    const pk=Object.keys(PROD);
+    const base0=ALL.filter(l=>(this.state.prodF==='all'||l.tags.some(t=>t[0]==='prod'&&t[1]===this.state.prodF))&&(!q||(l.id+' '+l.title+' '+l.meta+' '+l.what+' '+l.avoid).toLowerCase().includes(q)));
+    const SF=['all','pending','lesson','ms','must'];
+    const inF=(l,f)=>f==='all'||(f==='must'?l.sev==='must':l.st===f);
+    const stF=SF.map(f=>{const on=this.state.stF===f;return{label:f==='all'?T.all:f==='must'?L('Bắt buộc đọc','Must read'):STT[f][0],n:base0.filter(l=>inF(l,f)).length,onStr:on?'true':'false',bg:on?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:on?'#fff':'var(--br,#4d148c)',line:on?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',pick:()=>this.setState({stF:f})};});
+    const shown=base0.filter(l=>inF(l,this.state.stF));
+    const cur=shown.find(l=>l.id===this.state.sel)||shown[0]||ALL[0];
+    const items=shown.map(l=>{const s=STT[l.st];const on=l.id===cur.id;return{id:l.id,title:l.title,meta:l.meta,state:s[0],sb:s[1],si:s[2],sevC:l.sev==='must'?'#d93a3a':'var(--ln2,#d8cdea)',onStr:on?'true':'false',bg:on?'var(--sel,#efe6fb)':'transparent',
+      tags:l.tags.map(t=>({label:tagLabel(t),bg:TC[t[0]][0],ink:TC[t[0]][1]})),pick:()=>this.setState({sel:l.id})};});
+    const setEd=(patch)=>this.setState({ed:{...ed,[cur.id]:{...(ed[cur.id]||{}),...patch}}});
+    const custs=[...new Set(SHIP.map(s=>s.cust))];const places=[...new Set(SHIP.flatMap(s=>s.route))];const cars=[...new Set(Object.values(LOTCAR))];
+    const OPT={prod:pk.map(k=>[k,PROD[k][en]]),step:Object.keys(STEP).map(k=>[k,STEP[k][en]]),cust:custs.map(v=>[v,v]),carrier:cars.map(v=>[v,v]),place:places.map(v=>[v,v])};
+    const tagRows=Object.keys(TAGT).map(ty=>{const have=cur.tags.filter(t=>t[0]===ty);const free=OPT[ty].filter(o=>!have.some(h=>h[1]===o[0]));
+      return{label:TAGT[ty][en],bg:TC[ty][0],ink:TC[ty][1],none:have.length===0,chips:have.map(t=>({label:tagLabel(t),remove:()=>setEd({tags:cur.tags.filter(x=>!(x[0]===t[0]&&x[1]===t[1]))})})),
+        opts:[T.addTag,...free.map(o=>o[1])].join('|'),add:(v)=>{const o=free.find(x=>x[1]===v);if(o)setEd({tags:[...cur.tags,[ty,o[0]]]});}};});
+    const act=SHIP.filter(s=>s.st!=='dn'&&s.st!=='cx');
+    const ml=act.filter(s=>lessonMatch(cur,s)>0);
+    const sevs=[['note',L('Lưu ý','Note')],['must',L('Bắt buộc đọc','Must read')]].map(([k,l])=>({label:l,onStr:cur.sev===k?'true':'false',ink:cur.sev===k?'#fff':'var(--mut,#5d5470)',pick:()=>setEd({sev:k})}));
+    const md=this.state.mode[cur.id]||(cur.st==='ms'?'ms':cur.st==='rej'?'rej':'lesson');
+    const MODES=[['lesson',L('Thành bài học','Make it a lesson'),L('Hiện ở đầu lô và cạnh bước. Không gửi tin.','Shown on matching shipments and steps. No messages.')],['ms',L('Thành mốc checklist','Make it a milestone'),L('Thêm một mốc phải tick. Quá hạn mới nhắc.','Adds a tick-off step. Reminds only when overdue.')],['rej',L('Không duyệt','Do not approve'),L('Lưu lại để tham khảo, không hiện ở lô.','Kept for reference, not shown on shipments.')]];
+    const modes=MODES.map(([k,t1,t2])=>{const on=md===k;return{title:t1,sub:t2,onStr:on?'true':'false',line:on?'var(--fill,#4d148c)':'var(--ln,#e8e1f2)',bg:on?'var(--sel,#efe6fb)':'var(--sf,#fff)',pick:()=>this.setState({mode:{...this.state.mode,[cur.id]:k}})};});
+    const stepOpts=Object.keys(STEP).map(k=>STEP[k][en]).join('|');
+    const flow=[[L('Ghi case','Log the case'),L('Chuyện gì, xử lý ra sao, lần sau tránh thế nào, kèm bằng chứng.','What happened, the fix, how to avoid it, with evidence.')],[L('Gắn thẻ','Tag it'),L('Loại hình, bước, khách, hãng, nơi. Người gắn, máy chỉ lọc.','Product, step, customer, carrier, place. People tag; the system only filters.')],[L('Hiện đúng chỗ','Show it in context'),L('Tối đa 3 bài học ở đầu lô, 💡 cạnh mốc của bước đó.','Up to 3 lessons on top of the shipment, 💡 beside that step.')],[L('Thành mốc nếu cần','Milestone if needed'),L('Máy chỉ kiểm tra được tick và giờ: quá hạn mới nhắc.','The system can only check ticks and time: reminds when overdue.')]]
+      .map(([a,b],i)=>({n:i+1,title:a,sub:b,bg:i===3?'#ed7d31':'var(--fill,#4d148c)',ink:i===3?'var(--ink,#1d1430)':'#fff'}));
+    const s0=STT[cur.st];
+    const prodTag=cur.tags.find(t=>t[0]==='prod');
+    const tb=this.tabBar('case',['c','t','d'],[T.tC,T.tT,T.tD],180,[null,ml.length,cur.st==='pending'?'!':null]);['c','t','d'].forEach(k=>tb['is_'+k]=tb.cur===k);
+    return {...B,tb,t:T,flow,q:this.state.q,onQ:(e)=>this.setState({q:e.target.value}),prodOpts:[T.all,...pk.map(k=>PROD[k][en])].join('|'),prodVal:this.state.prodF==='all'?T.all:PROD[this.state.prodF][en],onProd:(v)=>{const k=pk.find(k=>PROD[k][en]===v);this.setState({prodF:k||'all'});},
+      stF,items,empty:items.length===0,
+      cur:{id:cur.id,title:cur.title,meta:cur.meta,what:cur.what,fix:cur.fix,avoid:cur.avoid,files:cur.files,state:s0[0],sb:s0[1],si:s0[2],msDue:cur.ms[1],msText:cur.ms[2]},
+      tagRows,matchN:ml.length,matchLots:ml.map(s=>({job:s.job,cust:s.cust})),sevs,sevGlide:cur.sev==='must'?'translateX(130px)':'none',
+      modes,isMs:md==='ms',isLesson:md==='lesson',stepOpts,msStepVal:STEP[cur.ms[0]][en],msProd:prodTag?PROD[prodTag[1]][en]:T.all,
+      applyLbl:md==='ms'?L('Thêm mốc vào checklist','Add milestone to checklist'):md==='rej'?L('Lưu: không duyệt','Save: not approved'):L('Duyệt thành bài học','Approve as lesson'),
+      apply:()=>{setEd({st:md});this.toast(T.done[md]+' · '+cur.id);},newCase:()=>this.toast(T.newC)};
+  }
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@ Mạch: CW - Control Tower Workspace
 Nối tiếp: CW-12
 Người làm: codex
 Người soát: claude
-Trạng thái: chờ-soát
+Trạng thái: đóng-đạt
 Vòng: 1/2
 
 ## ĐỀ BÀI
@@ -114,6 +114,10 @@ Sau soát: claude chép thay đổi chuông nhắc việc từ artifact vào `ui
 -- claude - 2026-12-03 14:45 Asia/Saigon
 
 ## HISTORY
+### 2026-12-07
+Đóng-đạt theo soát 2026-12-03 14:45. Sau đó claude chép tiếp 2 đợt góp ý của Ryan (tìm lô, menu tài khoản, Yêu cầu mới mở dần, Danh bạ kiểu ERP, chế độ tối, Ctrl+Z/Y, bản điện thoại lite còn 6 trang) và chụp lại ảnh chuẩn; 16/16 trang đạt. Phần này không qua phiếu vì claude tự làm.
+-- claude - 2026-12-07 09:30 Asia/Saigon
+
 ### 2026-12-03 (codex bàn giao)
 Đã sửa bộ chạy, kiểm ảnh và thao tác trên Chrome, viết hướng dẫn team, chuyển chờ-soát.
 -- codex - 2026-12-03 11:33 Asia/Saigon

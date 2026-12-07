@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Yêu cầu mới điện thoại</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!--HELMET-->
+<div class="{{exCls}}" style="position: relative; width: 390px; height: 844px; background: var(--bg,#f6f3fb); color: var(--ink,#1d1430); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: column; overflow: hidden">
+<!--LOADER-->
+  <header style="padding: 12px 14px; background: var(--sf,#fff); border-bottom: 1px solid var(--ln,#e8e1f2)">
+    <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 22px; margin-right: auto">{{t.title}}</h1><span class="muted" style="font-size: 13px">{{t.step}} {{step}}/3</span><button type="button" onClick="{{onDark}}" class="btn s" aria-label="{{dkLabel}}" title="{{dkLabel}}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dkIcon}}"/></svg></button><button type="button" onClick="{{flipLang}}" class="btn s" style="width: 56px; padding: 0; font-weight: 700">{{otherLang}}</button></div>
+    <div style="display: flex; gap: 6px; margin-top: 10px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="3"><span style="flex: 1; height: 6px; border-radius: 3px; background: {{b.c}}; transition: background .4s"></span></sc-for></div>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+      <span class="lbl">{{t.prod}}</span>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{prods}}" as="p" hint-placeholder-count="8"><button type="button" aria-pressed="{{p.selStr}}" onClick="{{p.pick}}" style="height: 52px; border-radius: 12px; border: 2px solid {{p.line}}; background: {{p.bg}}; color: {{p.ink}}; font: 700 12px Montserrat, sans-serif; transition: all .2s">{{p.label}}</button></sc-for>
+      </div>
+      <span class="lbl" style="margin-top: 6px">{{t.scope}}</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{scope}}" as="s" hint-placeholder-count="6"><button type="button" aria-pressed="{{s.onStr}}" onClick="{{s.toggle}}" style="height: 38px; padding: 0 12px; border-radius: 999px; border: 1.5px solid {{s.line}}; background: {{s.bg}}; color: {{s.ink}}; font: 600 13px Montserrat, sans-serif">{{s.mark}} {{s.label}}</button></sc-for></div>
+    </sc-if>
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{fields}}" as="f" hint-placeholder-count="5"><div><label class="lbl" for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" class="inp" value="{{f.v}}" style="width: 100%; height: 50px; font-size: 16px"><div class="muted" style="font-size: 12px; margin-top: 3px">{{f.h}}</div></div></sc-for>
+      <dc-import name="PhoneField" label="{{t.phone}}" lang="{{lang}}" invalid="{{ true }}" hint-size="100%,96px"></dc-import>
+      <dc-import name="Upload" uid="preq" lang="{{lang}}" title="{{t.upTitle}}" hint="{{t.upHint}}" seed="Packing list.xlsx" compact="{{ true }}" hint-size="100%,110px"></dc-import>
+    </sc-if>
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <section class="card" style="padding: 12px 14px">
+        <b>{{t.quote}} · {{prodName}}</b>
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--ln,#e8e1f2); font-size: 13px; margin-top: 4px"><span>{{l.item}}</span><b>{{l.amt}}</b></div></sc-for>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 2px solid var(--fill,#4d148c)"><b>{{t.total}}</b><span style="font: 700 26px Quicksand, sans-serif; color: var(--br,#4d148c)">{{total}} USD</span></div>
+      </section>
+      <button type="button" class="btn p" onClick="{{copyQ}}">{{t.copy}}</button>
+      <button type="button" class="btn g" onClick="{{openWin}}" style="height: 48px">{{t.win}}</button>
+    </sc-if>
+  </main>
+  <div style="display: flex; gap: 10px; padding: 12px 14px 18px; background: var(--sf,#fff); border-top: 1px solid var(--ln,#e8e1f2)">
+    <button type="button" class="btn" onClick="{{back}}" style="flex: 1; height: 48px">{{t.back}}</button>
+    <button type="button" class="btn o" onClick="{{next}}" style="flex: 2; height: 48px">{{nextLabel}}</button>
+  </div>
+  <sc-if value="{{winOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="ov" style="position: absolute; inset: 0; z-index: 50; background: rgba(29,20,48,.45); display: flex; align-items: flex-end">
+      <div role="dialog" aria-modal="true" aria-label="WIN" class="sheet" style="width: 100%; background: var(--sf,#fff); border-radius: 20px 20px 0 0; padding: 16px 16px 22px">
+        <div style="width: 44px; height: 5px; border-radius: 3px; background: var(--ln,#e8e1f2); margin: 0 auto 12px"></div>
+        <sc-if value="{{win1}}" hint-placeholder-val="{{ true }}">
+          <b style="font: 700 19px Quicksand, sans-serif">{{t.winT}}</b>
+          <div class="muted" style="font-size: 13px; margin: 4px 0 10px">{{t.sms}}</div>
+          <label class="lbl" for="pjob">{{t.jobNo}}</label>
+          <input id="pjob" class="inp" value="{{job}}" onInput="{{onJob}}" style="width: 100%; height: 52px; font-weight: 700; font-size: 17px; border-color: {{jobLine}}">
+          <div style="font-size: 12px; font-weight: 600; margin-top: 4px; color: {{jobInk}}">{{jobMsg}}</div>
+          <div style="font-size: 12px; padding: 8px 10px; border-radius: 10px; background: var(--bg,#f6f3fb); margin-top: 10px">AOG › {{t.custs}} › NORTHWIND › 2026 › <b>{{job}}</b></div>
+          <div style="display: flex; gap: 8px; margin-top: 14px"><button type="button" class="btn" onClick="{{closeWin}}" style="flex: 1; height: 48px">{{t.later}}</button><button type="button" class="btn p" onClick="{{doWin}}" disabled="{{jobBad}}" style="flex: 2; height: 48px">{{t.create}}</button></div>
+        </sc-if>
+        <sc-if value="{{win2}}" hint-placeholder-val="{{ false }}">
+          <b style="font: 700 19px Quicksand, sans-serif; color: var(--gtx,#1d6b3c)">{{t.opened}} {{job}}</b>
+          <div style="font-size: 14px; margin: 8px 0 14px">{{t.openedSub}}</div>
+          <a href="PChiTiet.dc.html" class="btn p" style="width: 100%; height: 48px">{{t.openLot}} →</a>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toastMsg}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:this.langInit(),step:1,prod:'obc',off:{},win:0,job:'EXHANA26120016'};}
+/*@MIX*/
+  histKeys(){return ['prod','off','job'];}
+  renderVals(){
+    const B=this.base();const {lang,L}=B;const en=lang==='en'?1:0;
+/*@DATA*/
+    const T=L({upTitle:'Chụp ảnh hàng hoặc chọn file',upHint:'email, packing list, ảnh kiện hàng',title:'Yêu cầu mới',step:'Bước',prod:'Loại hình',scope:'Phạm vi công việc',phone:'SĐT người nhận',quote:'Báo giá',total:'Giá báo khách',copy:'Copy tin báo giá · EN',win:'Khách đồng ý · WIN',back:'Quay lại',next:'Tiếp',done:'Xong',winT:'WIN · mở lô',sms:'Vào SMS tạo JOB, dán số JOB vào đây.',jobNo:'Số JOB',custs:'Khách hàng',later:'Để sau',create:'Tạo folder & mở lô',opened:'Đã mở lô',openedSub:'2 folder đã tạo, lô chuyển sang Đang làm.',openLot:'Mở chi tiết lô',jobOk:'Đúng định dạng JOB',jobBad:'Sai định dạng, ví dụ EXHANA26120016 hoặc TRAANA26120023',copied:'Đã copy tin báo giá'},
+      {upTitle:'Take a cargo photo or pick files',upHint:'email, packing list, piece photos',title:'New request',step:'Step',prod:'Product',scope:'Scope of work',phone:'Consignee phone',quote:'Quote',total:'Price to customer',copy:'Copy quote message · EN',win:'Customer accepted · WIN',back:'Back',next:'Next',done:'Done',winT:'WIN · open shipment',sms:'Create the JOB in SMS, paste the JOB number here.',jobNo:'JOB number',custs:'Customers',later:'Later',create:'Create folders & open',opened:'Opened',openedSub:'2 folders created, shipment moved to Processing.',openLot:'Open shipment',jobOk:'Valid JOB format',jobBad:'Wrong format, e.g. EXHANA26120016 or TRAANA26120023',copied:'Quote message copied'});
+    const SC={obc:[['Vé máy bay','Flight ticket',1180],['First mile','First mile',100],['Hải quan xuất','Export customs',70],['Flyer','Flyer',400],['Excess','Excess baggage',1869],['Last mile','Last mile',180]],af:[['Hải quan xuất','Export customs',70],['First mile','First mile',120],['Cước hàng không','Airfreight',980],['Last mile','Last mile',150]],tran:[['Chặng 1','Leg 1',620],['Kho ngoại quan','Bonded warehouse',90],['Chặng 2','Leg 2',540]],rail:[['Thuê cont','Container lease',450],['Trucking','Trucking',300],['Cước đường sắt','Rail freight',3200]],sea:[['Trucking','Trucking',180],['Hải quan','Customs',90],['Hun trùng','Fumigation',60],['Cước biển','Ocean freight',1450]],pet:[['Microchip','Microchip',40],['Tiêm dại','Rabies vaccine',30],['Giấy kiểm dịch','Health certificate',80],['Booking manifest','Manifest booking',950]],imp:[['Hải quan nhập','Import customs',90],['Lấy hàng kho','Warehouse pickup',60],['Giao hàng','Delivery',150]],oth:[['Trucking xuyên biên giới','Cross-border trucking',2600],['Handling nội địa','Inland handling',200]]};
+    const k=this.state.prod,off=this.state.off,s=this.state.step;
+    const prods=Object.keys(PROD).map(x=>{const on=x===k;return{label:PROD[x][en],selStr:on?'true':'false',bg:on?'var(--fill,#4d148c)':'var(--sf,#fff)',ink:on?'#fff':'var(--br,#4d148c)',line:on?'var(--fill,#4d148c)':'var(--ln,#e8e1f2)',pick:()=>this.setState({prod:x,off:{}})};});
+    const scope=SC[k].map((x,i)=>{const on=!off[i];return{label:x[en],mark:on?'✓':'+',onStr:on?'true':'false',bg:on?'var(--sel,#efe6fb)':'var(--sf,#fff)',ink:on?'var(--br,#4d148c)':'var(--mut,#5d5470)',line:on?'var(--fill,#4d148c)':'var(--ln2,#d8cdea)',toggle:()=>{const o={...off};if(o[i])delete o[i];else o[i]=1;this.setState({off:o});}};});
+    const onS=SC[k].filter((_,i)=>!off[i]);const profit=k==='obc'?300:150;const fmt=(n)=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const lines=[...onS.map(x=>({item:x[en],amt:fmt(x[2])})),{item:L('Lợi nhuận','Profit'),amt:fmt(profit)}];const total=fmt(onS.reduce((a,x)=>a+x[2],0)+profit);
+    const fields=[{id:'po',label:L('Khách hàng','Customer'),v:'NORTHWIND',h:''},{id:'pr',label:L('Tuyến','Route'),v:'HAN → ORD',h:L('UTC+7 → UTC−6','UTC+7 → UTC−6')},{id:'pd',label:L('Hàng sẵn sàng (giờ VN)','Cargo ready (VN time)'),v:'03/12 09:00',h:L('= 20:00 02/12 giờ ORD','= 20:00 02/12 ORD time')},{id:'pw',label:L('Kiện · kg','Pieces · kg'),v:'12 · 186',h:L('kg tính cước 190','chargeable 190 kg')}];
+    const job=this.state.job;const ok=/^((EX|IM|LO)(HAN|SAN)A|TRAANA)\d{8}$/.test(job.trim());
+    return {...B,t:T,step:s,s1:s===1,s2:s===2,s3:s===3,bars:[1,2,3].map(i=>({c:i<=s?'var(--br,#4d148c)':'var(--ln,#e8e1f2)'})),prods,scope,fields,lines,total,prodName:PROD[k][en],
+      back:()=>this.setState({step:Math.max(1,s-1)}),next:()=>this.setState({step:Math.min(3,s+1)}),nextLabel:s===3?T.done:T.next,copyQ:()=>this.toast(T.copied),
+      winOpen:this.state.win>0,win1:this.state.win===1,win2:this.state.win===2,openWin:()=>this.setState({win:1}),closeWin:()=>this.setState({win:0}),doWin:()=>{if(ok)this.setState({win:2});},
+      job,onJob:(e)=>this.setState({job:e.target.value.toUpperCase()}),jobBad:!ok,jobMsg:ok?T.jobOk:T.jobBad,jobInk:ok?'var(--gtx,#1d6b3c)':'var(--rtx,#9b1c1c)',jobLine:ok?'var(--fill,#4d148c)':'#d93a3a',otherLang:en?'VI':'EN',flipLang:()=>this.setLang(en?'vi':'en')};
+  }
+}
+</script>
+</body>
+</html>
